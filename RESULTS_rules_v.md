@@ -1,9 +1,10 @@
-# Route 19g results after gate probes G1 and G2: divisor-ladder menus
+# Route 19g results: divisor-ladder menus (complete)
 
-Graded 2026-11-28 about 21:00 UTC against [PREREG_rules_v.md](PREREG_rules_v.md), after probe G2 as
-pre-registered. The long run is not finished; this file gets a second section when it is. MV2,
-Munim, Inc. (mv2@munimtech.com). Made with AI agents working in MV2's name; no human expert has
-checked it. Text CC BY 4.0, code Apache-2.0 (top_g.py, release v0.26.0).
+Graded against [PREREG_rules_v.md](PREREG_rules_v.md). Section 1 was written after gate probes G1
+and G2 (28 Nov about 21:00 UTC). Section 2 was added on 28 Nov about 22:50 UTC, after the long run
+had ended with every tier decided. MV2, Munim, Inc. (mv2@munimtech.com). Made with AI agents
+working in MV2's name; no human expert has checked it. Text CC BY 4.0, code Apache-2.0 (top_g.py,
+release v0.26.0).
 
 ## What ran
 
@@ -13,6 +14,8 @@ removed, untouched or rephased with s0 in {0, 1/2}; added speeds the divisors of
 at s0 in {1/4, 3/4}; offsets beta in halves of delta = 1/(N+1) on [-2, 2]. Every INFEASIBLE below
 means only "no rule of gain >= g in menu g(D) at base N"; it is not a statement about the shifted
 Lonely Runner Conjecture.
+
+# Section 1: after gate probes G1 and G2
 
 ## Sanity tier
 
@@ -52,12 +55,48 @@ both probes).
   **yes** already after G2 (25).
 - **G-R2** a certified rule for a new n (8%): **not so far**; graded again when the long run ends.
 
+# Section 2: the long run (complete, every tier decided)
+
+## What ran
+
+top_g.py main on MV2's Dell desktop (Windows, Idle CPU priority, 4 workers, cap 900 s per turn,
+18 h allowed), started 28 Nov 2026 20:20:59 UTC from the gate's state, ended 21:28:09 UTC with
+"all decided" after 67 minutes. Raw output: [runs/g1/progress.log](runs/g1/progress.log) and
+[runs/g1/report.txt](runs/g1/report.txt) (GIT tokens: F/I/U, CEGAR iterations, seconds).
+
+## Result
+
+**100 tiers, 100 decided: 1 FOUND (the sanity tier g80d45, certified again: 79 runners, four exact
+checks, stand-alone check true), 99 INFEASIBLE, 0 UNKNOWN.** 66 INFEASIBLE (six ladders times eleven targets)
+were decided directly by the solver and 33 by implication (D = 9, 15, 27 inside D = 45 or 81). Solver time 3,498 s over 71
+CEGAR iterations, 49.3 s per iteration (the long run's SPEED line, which includes its long D = 135
+calls).
+
+| D | added speeds (largest ladder) | 11 targets |
+|---|---|---|
+| 45 | 1, 3, 5, 9, 15, 45 | all I |
+| 81 | 1, 3, 9, 27, 81 | all I |
+| 135 | 1, 3, 5, 9, 15, 27, 45, 135 | all I (g72d135 after a second turn, 1,095 s in all) |
+| 75 | 1, 3, 5, 15, 25, 75 | all I (1-5 s each) |
+| 63 | 1, 3, 7, 9, 21, 63 | all I (1-11 s each) |
+| 105 | 1, 3, 5, 7, 15, 21, 35, 105 | all I (2-62 s each) |
+| 9, 15, 27 | inside 45 or 81 | all implied I |
+
+The 11 targets are the bases N = 72, 60, 75, 81, 90 at gain 1 (n = 71, 59, 74, 80, 89), N = 80,
+64, 96 at gain 2 (n = 78, 62, 94) and N = 63, 70, 84 at gain 1 (n = 62, 69, 83). Divisors above
+2N + 1 are not available at a base and are dropped there.
+
+## G-R2, graded as written
+
+- **G-R2** a certified rule for a new n (8%): **no.** No target tier in any of the nine ladders
+  gives a rule.
+
 ## What it means
 
-Restricting the menu to the shape every known gain-1 rule shares turns hour-long undecided solver
-calls into decisions in seconds. The answer it gives so far is negative: neither the n = 79
-ladder (divisors of 45) nor Callens's n = 63 ladder (divisors of 81) gives a rule at any of the
-eleven target bases, at gain 1 or gain 2. That points either to bigger ladders (D = 135 is still
-open at five targets) or to ingredients outside this shape. Route 19h
-([PREREG_rules_w.md](PREREG_rules_w.md)) tests the first: menus that hold both known ladders at
-once.
+Within the shape that every known gain-1 rule shares (one ladder of divisors of an odd D added at
+a quarter lap, base speeds only rephased at 0 or a half lap, offsets in halves of delta), no
+ladder with D in {9, 15, 27, 45, 63, 75, 81, 105, 135} gives a rule at any of the eleven target
+bases, at gain 1 or (for 80, 64, 96) gain 2. This is a complete, exact negative for that finite
+family, not a statement about the conjecture: rules outside it (two ladders, other shifts, finer
+offsets, other bases) are untouched. Route 19h ([PREREG_rules_w.md](PREREG_rules_w.md)) tests two
+ladders at once (D = 405, 225, 2025).

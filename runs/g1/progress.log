@@ -1,0 +1,103 @@
+START 2026-11-28T20:20:59Z ortools=True cached ext=29 tiers=100 cap=900 workers=4 hours=18.0
+2026-11-28T20:21:04Z D g80d45 FOUN turn=1 seeded=109 it=1 cls=112 added=6 solve=1.8 sec=3.9
+2026-11-28T20:21:28Z D g72d45 INFE turn=1 seeded=94 it=1 cls=94 added=6 solve=20.6 sec=23.3
+2026-11-28T20:21:28Z IMPLIED g72d9 INFEASIBLE g72d45
+2026-11-28T20:21:28Z IMPLIED g72d15 INFEASIBLE g72d45
+2026-11-28T20:21:47Z D g60d45 INFE turn=1 seeded=99 it=1 cls=101 added=6 solve=16.6 sec=18.8
+2026-11-28T20:21:47Z IMPLIED g60d9 INFEASIBLE g60d45
+2026-11-28T20:21:47Z IMPLIED g60d15 INFEASIBLE g60d45
+2026-11-28T20:22:26Z D g75d45 INFE turn=1 seeded=110 it=1 cls=113 added=6 solve=37.2 sec=39.3
+2026-11-28T20:22:26Z IMPLIED g75d9 INFEASIBLE g75d45
+2026-11-28T20:22:26Z IMPLIED g75d15 INFEASIBLE g75d45
+2026-11-28T20:22:54Z D g81d45 INFE turn=1 seeded=114 it=1 cls=116 added=6 solve=22.0 sec=27.2
+2026-11-28T20:22:54Z IMPLIED g81d9 INFEASIBLE g81d45
+2026-11-28T20:22:54Z IMPLIED g81d15 INFEASIBLE g81d45
+2026-11-28T20:23:10Z D g90d45 INFE turn=1 seeded=127 it=1 cls=132 added=6 solve=7.5 sec=13.3
+2026-11-28T20:23:10Z IMPLIED g90d9 INFEASIBLE g90d45
+2026-11-28T20:23:10Z IMPLIED g90d15 INFEASIBLE g90d45
+2026-11-28T20:23:29Z D g80g2d45 INFE turn=1 seeded=130 it=1 cls=135 added=6 solve=15.8 sec=18.8
+2026-11-28T20:23:29Z IMPLIED g80g2d9 INFEASIBLE g80g2d45
+2026-11-28T20:23:29Z IMPLIED g80g2d15 INFEASIBLE g80g2d45
+2026-11-28T20:23:51Z D g64g2d45 INFE turn=1 seeded=110 it=1 cls=114 added=6 solve=17.2 sec=22.0
+2026-11-28T20:23:54Z IMPLIED g64g2d9 INFEASIBLE g64g2d45
+2026-11-28T20:23:55Z IMPLIED g64g2d15 INFEASIBLE g64g2d45
+2026-11-28T20:24:08Z D g96g2d45 INFE turn=1 seeded=130 it=1 cls=130 added=6 solve=5.6 sec=11.7
+2026-11-28T20:24:08Z IMPLIED g96g2d9 INFEASIBLE g96g2d45
+2026-11-28T20:24:08Z IMPLIED g96g2d15 INFEASIBLE g96g2d45
+2026-11-28T20:25:19Z D g63d45 INFE turn=1 seeded=170 it=1 cls=176 added=6 solve=66.5 sec=70.8
+2026-11-28T20:25:19Z IMPLIED g63d9 INFEASIBLE g63d45
+2026-11-28T20:25:19Z IMPLIED g63d15 INFEASIBLE g63d45
+2026-11-28T20:25:46Z D g70d45 INFE turn=1 seeded=169 it=1 cls=180 added=6 solve=22.7 sec=27.0
+2026-11-28T20:25:46Z IMPLIED g70d9 INFEASIBLE g70d45
+2026-11-28T20:25:46Z IMPLIED g70d15 INFEASIBLE g70d45
+2026-11-28T20:26:07Z D g84d45 INFE turn=1 seeded=181 it=1 cls=188 added=6 solve=15.2 sec=20.4
+2026-11-28T20:26:07Z IMPLIED g84d9 INFEASIBLE g84d45
+2026-11-28T20:26:07Z IMPLIED g84d15 INFEASIBLE g84d45
+2026-11-28T20:26:20Z D g72d81 INFE turn=1 seeded=94 it=1 cls=94 added=5 solve=8.4 sec=12.8
+2026-11-28T20:26:20Z IMPLIED g72d27 INFEASIBLE g72d81
+2026-11-28T20:26:27Z D g60d81 INFE turn=1 seeded=99 it=1 cls=101 added=5 solve=3.9 sec=6.5
+2026-11-28T20:26:27Z IMPLIED g60d27 INFEASIBLE g60d81
+2026-11-28T20:26:41Z D g75d81 INFE turn=1 seeded=110 it=1 cls=113 added=5 solve=11.3 sec=13.8
+2026-11-28T20:26:41Z IMPLIED g75d27 INFEASIBLE g75d81
+2026-11-28T20:26:58Z D g81d81 INFE turn=1 seeded=114 it=1 cls=116 added=5 solve=13.7 sec=17.3
+2026-11-28T20:26:59Z IMPLIED g81d27 INFEASIBLE g81d81
+2026-11-28T20:27:08Z D g90d81 INFE turn=1 seeded=127 it=1 cls=132 added=5 solve=3.3 sec=8.8
+2026-11-28T20:27:08Z IMPLIED g90d27 INFEASIBLE g90d81
+2026-11-28T20:27:20Z D g80g2d81 INFE turn=1 seeded=130 it=2 cls=151 added=5 solve=8.6 sec=12.8
+2026-11-28T20:27:20Z IMPLIED g80g2d27 INFEASIBLE g80g2d81
+2026-11-28T20:27:35Z D g64g2d81 INFE turn=1 seeded=110 it=1 cls=114 added=5 solve=11.0 sec=14.4
+2026-11-28T20:27:38Z IMPLIED g64g2d27 INFEASIBLE g64g2d81
+2026-11-28T20:27:42Z D g96g2d81 INFE turn=1 seeded=130 it=1 cls=130 added=5 solve=1.0 sec=3.5
+2026-11-28T20:27:42Z IMPLIED g96g2d27 INFEASIBLE g96g2d81
+2026-11-28T20:27:54Z D g63d81 INFE turn=1 seeded=170 it=1 cls=176 added=5 solve=9.0 sec=11.9
+2026-11-28T20:27:54Z IMPLIED g63d27 INFEASIBLE g63d81
+2026-11-28T20:28:10Z D g70d81 INFE turn=1 seeded=169 it=1 cls=180 added=5 solve=8.2 sec=15.8
+2026-11-28T20:28:10Z IMPLIED g70d27 INFEASIBLE g70d81
+2026-11-28T20:28:29Z D g84d81 INFE turn=1 seeded=181 it=1 cls=188 added=5 solve=10.8 sec=18.1
+2026-11-28T20:28:29Z IMPLIED g84d27 INFEASIBLE g84d81
+2026-11-28T20:43:49Z D g72d135 UNKN turn=1 seeded=94 it=1 cls=94 added=8 solve=911.9 sec=914.2
+2026-11-28T20:50:47Z D g60d135 INFE turn=1 seeded=99 it=1 cls=101 added=7 solve=198.7 sec=404.0
+2026-11-28T20:53:38Z D g75d135 INFE turn=1 seeded=110 it=1 cls=113 added=8 solve=167.0 sec=169.8
+2026-11-28T20:54:51Z D g81d135 INFE turn=1 seeded=114 it=1 cls=116 added=8 solve=70.8 sec=73.0
+2026-11-28T20:58:33Z D g90d135 INFE turn=1 seeded=127 it=1 cls=132 added=8 solve=219.0 sec=222.3
+2026-11-28T21:02:32Z D g80g2d135 INFE turn=1 seeded=130 it=1 cls=136 added=8 solve=236.7 sec=239.3
+2026-11-28T21:04:32Z D g64g2d135 INFE turn=1 seeded=110 it=1 cls=114 added=7 solve=117.7 sec=119.0
+2026-11-28T21:06:13Z D g96g2d135 INFE turn=1 seeded=130 it=2 cls=136 added=8 solve=96.8 sec=100.6
+2026-11-28T21:12:57Z D g63d135 INFE turn=1 seeded=170 it=1 cls=176 added=7 solve=399.4 sec=403.6
+2026-11-28T21:17:13Z D g70d135 INFE turn=1 seeded=169 it=1 cls=180 added=8 solve=242.1 sec=248.3
+2026-11-28T21:19:30Z D g84d135 INFE turn=1 seeded=181 it=2 cls=220 added=8 solve=131.8 sec=136.4
+2026-11-28T21:19:34Z D g72d75 INFE turn=1 seeded=94 it=1 cls=94 added=6 solve=0.9 sec=2.1
+2026-11-28T21:19:38Z D g60d75 INFE turn=1 seeded=99 it=1 cls=101 added=6 solve=1.4 sec=2.1
+2026-11-28T21:19:42Z D g75d75 INFE turn=1 seeded=110 it=1 cls=113 added=6 solve=1.6 sec=2.9
+2026-11-28T21:19:47Z D g81d75 INFE turn=1 seeded=114 it=1 cls=116 added=6 solve=1.2 sec=2.8
+2026-11-28T21:19:51Z D g90d75 INFE turn=1 seeded=127 it=1 cls=132 added=6 solve=0.6 sec=3.0
+2026-11-28T21:19:56Z D g80g2d75 INFE turn=1 seeded=130 it=1 cls=136 added=6 solve=0.9 sec=2.5
+2026-11-28T21:20:00Z D g64g2d75 INFE turn=1 seeded=110 it=1 cls=114 added=6 solve=0.8 sec=2.5
+2026-11-28T21:20:04Z D g96g2d75 INFE turn=1 seeded=130 it=1 cls=130 added=6 solve=0.3 sec=1.8
+2026-11-28T21:20:11Z D g63d75 INFE turn=1 seeded=170 it=1 cls=176 added=6 solve=3.9 sec=5.8
+2026-11-28T21:20:15Z D g70d75 INFE turn=1 seeded=169 it=1 cls=180 added=6 solve=1.2 sec=3.8
+2026-11-28T21:20:23Z D g84d75 INFE turn=1 seeded=188 it=1 cls=196 added=6 solve=1.3 sec=5.6
+2026-11-28T21:20:27Z D g72d63 INFE turn=1 seeded=94 it=1 cls=94 added=6 solve=1.3 sec=2.3
+2026-11-28T21:20:31Z D g60d63 INFE turn=1 seeded=99 it=1 cls=101 added=6 solve=0.5 sec=1.3
+2026-11-28T21:20:36Z D g75d63 INFE turn=1 seeded=110 it=1 cls=113 added=6 solve=1.0 sec=2.1
+2026-11-28T21:20:41Z D g81d63 INFE turn=1 seeded=114 it=1 cls=116 added=6 solve=0.7 sec=2.2
+2026-11-28T21:20:45Z D g90d63 INFE turn=1 seeded=127 it=1 cls=132 added=6 solve=0.3 sec=1.8
+2026-11-28T21:20:50Z D g80g2d63 INFE turn=1 seeded=130 it=1 cls=136 added=6 solve=1.4 sec=2.9
+2026-11-28T21:20:54Z D g64g2d63 INFE turn=1 seeded=110 it=1 cls=114 added=6 solve=0.6 sec=2.0
+2026-11-28T21:20:59Z D g96g2d63 INFE turn=1 seeded=130 it=1 cls=130 added=6 solve=0.4 sec=2.6
+2026-11-28T21:21:13Z D g63d63 INFE turn=1 seeded=170 it=1 cls=176 added=6 solve=9.4 sec=11.6
+2026-11-28T21:21:27Z D g70d63 INFE turn=1 seeded=169 it=1 cls=180 added=6 solve=6.8 sec=10.1
+2026-11-28T21:21:41Z D g84d63 INFE turn=1 seeded=188 it=1 cls=196 added=6 solve=7.6 sec=11.8
+2026-11-28T21:21:46Z D g72d105 INFE turn=1 seeded=94 it=1 cls=94 added=8 solve=1.2 sec=2.1
+2026-11-28T21:21:54Z D g60d105 INFE turn=1 seeded=99 it=1 cls=101 added=8 solve=4.4 sec=5.5
+2026-11-28T21:22:02Z D g75d105 INFE turn=1 seeded=110 it=1 cls=113 added=8 solve=3.1 sec=5.2
+2026-11-28T21:22:08Z D g81d105 INFE turn=1 seeded=114 it=1 cls=116 added=8 solve=1.3 sec=2.9
+2026-11-28T21:22:13Z D g90d105 INFE turn=1 seeded=127 it=1 cls=132 added=8 solve=1.0 sec=2.5
+2026-11-28T21:22:19Z D g80g2d105 INFE turn=1 seeded=130 it=1 cls=136 added=8 solve=1.8 sec=3.2
+2026-11-28T21:22:24Z D g64g2d105 INFE turn=1 seeded=110 it=1 cls=114 added=8 solve=1.0 sec=2.0
+2026-11-28T21:22:29Z D g96g2d105 INFE turn=1 seeded=130 it=1 cls=130 added=8 solve=0.9 sec=2.3
+2026-11-28T21:23:21Z D g63d105 INFE turn=1 seeded=170 it=1 cls=176 added=8 solve=47.2 sec=49.6
+2026-11-28T21:23:53Z D g70d105 INFE turn=1 seeded=169 it=1 cls=180 added=8 solve=23.1 sec=25.4
+2026-11-28T21:24:59Z D g84d105 INFE turn=1 seeded=188 it=1 cls=196 added=8 solve=59.9 sec=62.9
+2026-11-28T21:28:03Z D g72d135 INFE turn=2 seeded=94 it=1 cls=94 added=8 solve=179.9 sec=181.0
+END 2026-11-28T21:28:09Z all decided
