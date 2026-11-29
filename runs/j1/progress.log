@@ -1,0 +1,9 @@
+START 2026-11-29T06:48:50Z ortools=True cached from=j1=105 istate=82 tiers=110 cap=900 workers=4 hours=18.0
+2026-11-29T06:53:37Z D j66d45 INFE turn=1 seeded=92 it=1 cls=92 added=10 solve=285.1 sec=286.1
+2026-11-29T06:54:20Z D j65d45 INFE turn=1 seeded=83 it=1 cls=86 added=7 solve=39.1 sec=40.4
+2026-11-29T06:54:32Z D j62d45 INFE turn=1 seeded=76 it=1 cls=78 added=8 solve=8.3 sec=9.4
+2026-11-29T06:55:02Z D j61d45 INFE turn=1 seeded=77 it=1 cls=77 added=7 solve=27.5 sec=28.2
+2026-11-29T06:55:10Z D j59d45 INFE turn=1 seeded=79 it=1 cls=81 added=7 solve=5.4 sec=6.4
+2026-11-29T07:03:32Z D j88d45 INFE turn=2 seeded=107 it=1 cls=107 added=11 solve=498.4 sec=499.7
+2026-11-29T07:05:16Z D j67d45 INFE turn=2 seeded=97 it=1 cls=97 added=7 solve=100.8 sec=102.2
+END 2026-11-29T07:05:19Z all decided

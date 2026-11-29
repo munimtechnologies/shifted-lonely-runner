@@ -1,0 +1,19 @@
+IIT j97d9:F1/2 j80d9:F4/16 j95d81:I1/3 j94d81:I1/3 j93d81:I1/21 j92d81:I1/7 j91d81:I1/3 j89d81:I2/5 j88d81:I2/164 j87d81:I2/7
+IIT j86d81:I2/9 j85d81:I2/7 j83d81:I2/15 j82d81:I2/14 j79d81:I2/17 j78d81:I2/38 j77d81:I2/11 j76d81:I2/23 j74d81:I2/12 j73d81:I2/11
+IIT j71d81:I1/8 j69d81:I2/18 j68d81:I2/30 j67d81:I2/31 j66d81:I1/101 j65d81:I2/14 j62d81:I2/16 j61d81:I2/13 j59d81:I2/8 j95d45:I1/5
+IIT j94d45:I1/8 j93d45:I2/31 j92d45:I1/6 j91d45:I1/3 j89d45:I1/4 j88d45:I2/677 j87d45:I1/35 j86d45:I2/35 j85d45:I1/5 j83d45:I1/19
+IIT j82d45:I1/9 j79d45:I1/16 j78d45:I1/45 j77d45:I2/42 j76d45:I1/140 j74d45:I1/13 j73d45:I1/14 j71d45:I1/3 j69d45:I1/43 j68d45:I1/173
+IIT j67d45:I2/133 j66d45:I1/286 j65d45:I1/40 j62d45:I1/9 j61d45:I1/28 j59d45:I1/6 j95d27:I0/0 j94d27:I0/0 j93d27:I0/0 j92d27:I0/0
+IIT j91d27:I0/0 j89d27:I0/0 j88d27:I0/0 j87d27:I0/0 j86d27:I0/0 j85d27:I0/0 j83d27:I0/0 j82d27:I0/0 j79d27:I0/0 j78d27:I0/0
+IIT j77d27:I0/0 j76d27:I0/0 j74d27:I0/0 j73d27:I0/0 j71d27:I0/0 j69d27:I0/0 j68d27:I0/0 j67d27:I0/0 j66d27:I0/0 j65d27:I0/0
+IIT j62d27:I0/0 j61d27:I0/0 j59d27:I0/0 j95d9:I0/0 j94d9:I0/0 j93d9:I0/0 j92d9:I0/0 j91d9:I0/0 j89d9:I0/0 j88d9:I0/0
+IIT j87d9:I0/0 j86d9:I0/0 j85d9:I0/0 j83d9:I0/0 j82d9:I0/0 j79d9:I0/0 j78d9:I0/0 j77d9:I0/0 j76d9:I0/0 j74d9:I0/0
+IIT j73d9:I0/0 j71d9:I0/0 j69d9:I0/0 j68d9:I0/0 j67d9:I0/0 j66d9:I0/0 j65d9:I0/0 j62d9:I0/0 j61d9:I0/0 j59d9:I0/0
+SANE j97d9 N=97 n=96 R=4,8,32,192 S=12@1/2,-1/2 16@0,1 24@1/2,-1/2 48@1/2,-1/2 64@0,1 96@1/2,-1/2 194@0,-1/2 A=1@3/4,1/2 3@3/4,0 9@3/4,0
+CERT j97d9 {"ok": true, "n": 96, "N": 97, "sweep": true, "endpoints": true, "distinct": true, "R": "1/97", "seconds": 0.82, "indep": true, "stand_alone": true, "stand_alone_note": "runners=96 gap=None"}
+COPY j97d9 {"touched": [194], "added": []}
+SANE j80d9 N=80 n=79 R=4,16,20,40,96,120 S=8@0,-1 12@1/2,1/2 24@1/2,-1/2 32@0,1 48@1/2,-1/2 60@1/2,1/2 80@0,-1 160@0,1 A=3@1/4,0 5@1/4,1/2 9@1/4,0 15@1/4,0 45@1/4,0
+CERT j80d9 {"ok": true, "n": 79, "N": 80, "sweep": true, "endpoints": true, "distinct": true, "R": "1/80", "seconds": 0.39, "indep": true, "stand_alone": true, "stand_alone_note": "runners=79 gap=None"}
+COPY j80d9 {"touched": [], "added": [5, 15, 45]}
+SPEED iterations=84 solve_s=2360 per_it=28.1
+STATUS new_n=- FOUND=2 INFEASIBLE=108 all decided

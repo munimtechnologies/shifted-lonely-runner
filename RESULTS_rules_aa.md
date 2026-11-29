@@ -1,0 +1,43 @@
+# Route 19l results: the 7-copy menu at the open bases divisible by 7 (interim, after gate probe L1)
+
+MV2, Munim, Inc. (mv2@munimtech.com). Made with AI agents working in MV2's name; no human expert
+has checked these results yet. Text CC BY 4.0. Pre-registration: [PREREG_rules_aa.md](PREREG_rules_aa.md)
+(committed before any route-19l output was seen). Code: top_l.py, test_top_l.py (release v0.34.0).
+
+**Scope.** Every INFEASIBLE below says only that the finite menu l(D) holds no rule of the stated
+gain at that base, checked by an exact CP-SAT model over exact class clauses. It is never a
+statement about the shifted Lonely Runner Conjecture.
+
+## 1. Gate probe L1 (Dell publish gate, reported 2026-11-29 05:56 UTC, 470-s budget, 8 workers)
+
+Started a fresh cache (no seeds). Report as printed by top_l.report:
+
+- Sanity l80d45 (N = 80, gain 1, menu l(45)): **FOUND** in 5 iterations (96 s) and certified by
+  the four exact global checks at R = 1/80 for n = 79 (sweep, endpoints, distinct speeds,
+  stand-alone). The rule removes 4, 16, 20, 40, 96, 120 and adds 3, 5, 9, 15, 45 (the n = 79
+  rule's family); it uses no speed divisible by 7 (`SEVEN` line).
+- Sanity l97d9 (N = 97, gain 1, menu l(9)): **FOUND** in 5 iterations (16 s) and certified at
+  R = 1/97 for n = 96. It removes 8, 32, 192 and adds 3, 9 (the removed and added sets of
+  Poliakova's 9 -> 8 rule, arXiv:2609.23952), with other shifts, and also rephases the top speed
+  194; n = 96 is known, so this only tests the pipeline.
+- l84d81 (N = 84, gain 1, n = 83): **INFEASIBLE** in 2 iterations (150 s). By implication l84d27
+  and l84d9 **INFEASIBLE** (their added sets are contained in l84d81's at the same base and gain).
+- l91d81 (N = 91, gain 1, n = 90): **UNKNOWN** after one 178-s turn (cap 180 s).
+- No BUG lines. `SPEED iterations=15 solve_s=417 per_it=27.9`;
+  `STATUS new_n=- -=28 FOUND=2 INFEASIBLE=3 UNKNOWN=1 elapsed=446`.
+
+So after L1: 3 of 32 target tiers decided, all INFEASIBLE; 1 UNKNOWN; 28 pending. The 7-copy menus
+are the slowest of all the copy routes so far (27.9 s per iteration, against 16 to 23 s in routes
+19j and 19k), as expected from their size (up to 8 to 11 added speeds and every 7-smooth multiple
+of 4 as a touchable speed).
+
+## 2. Predictions graded so far (as written in PREREG_rules_aa.md)
+
+- **L-S1** (85%) both sanity tiers FOUND and certified: **yes**.
+- **L-R1** (45%) at least 10 of the 32 targets decided by the end of gate probe L1: **no** (3).
+- **L-R2** (55%) all 32 decided by the end of gate probe L4 (or a long run): pending (3 so far).
+- **L-R3** (3%) a certified rule for a new n: pending (none so far).
+- **L-R4** (70%, given a hit) the hit uses a speed divisible by 7: pending.
+
+Gate probe L2 (filed 2026-11-29 about 07:40 UTC, 225-s budget, in one gate call with route 19k's
+probe K4) continues from the same cache; a long run on the Dell is requested for the rest.
