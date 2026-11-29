@@ -1,0 +1,53 @@
+# Route 19m results: fixed-base rules at modulus 6 (interim, after gate probe M1)
+
+MV2, Munim, Inc. (mv2@munimtech.com). Made with AI agents working in MV2's name; no human expert
+has checked these results yet. Text CC BY 4.0. Pre-registration: [PREREG_rules_ab.md](PREREG_rules_ab.md)
+(committed before any route-19m output was seen). Code: top_m.py, test_top_m.py (release v0.36.0;
+v2 with wider seeding, see section 2).
+
+**Scope.** Every INFEASIBLE this route reports says only that the finite menu m(45) holds no
+fixed-base rule of gain >= 1 at that base. It is never a statement about the shifted Lonely Runner
+Conjecture.
+
+## 1. Gate probe M1 (Dell publish gate, reported 2026-11-29 07:36 UTC, 457 s, 8 workers)
+
+Started a fresh cache; seeds from route 19j's gate cache (105 entries). Report as printed by
+top_m.report:
+
+- Sanity m80 (N = 80, 3 x the n = 79 rule lies in the menu): **UNKNOWN** after one 179-s turn
+  (3 iterations, 271 classes). It ran **unseeded** (`seeded=0`): route 19j never ran N = 80 with
+  ladder 45 (its sanity tier there was j80d9), so top_m.j_seeds found nothing.
+- m63 (N = 63, n = 62): **UNKNOWN** after one turn (4 iterations, 183 s), also unseeded (route 19j
+  did not run N = 63, whose top speed 126 is 7-smooth).
+- m79 (N = 79, n = 78): **UNKNOWN** after one turn (1 iteration, 93 s; 225 seeded classes; the
+  turn was cut by the probe budget).
+- No BUG lines, no RULE lines. `SPEED iterations=8 solve_s=412 per_it=51.5`;
+  `STATUS new_n=- -=33 UNKNOWN=3 elapsed=457`.
+
+The modulus-6 models are the slowest of all routes so far: 51.5 s per iteration, against 16 to
+28 s in routes 19j-19l. The menu has 3 x menu j(45) plus 8 to 14 thirds-type speeds, each with
+8 starting phases instead of 2.
+
+## 2. Change after M1 (top_m.py v2, committed with test_first)
+
+Seeds only change how fast a tier is decided, never its answer (every INFEASIBLE is an exact
+CP-SAT result over exact class clauses, and every FOUND is re-checked by the exact fixed-N test
+and the four global checks). v2 therefore only widens the seeds:
+
+- if route 19j has no entry j<N>d45 at a base, the seeds come from every cached entry at the same
+  base in the gate caches of routes 19g, 19k and 19j (for N = 80: g80d45, the n = 79 rule's own
+  tier, g80g2d*, j80d9, k80g1d9), lifted to modulus 6 as before;
+- a tier's own classes and the lifted seeds are merged on every turn;
+- gate probe M2 gives the sanity tier m80 its second turn first (cap 300 s).
+
+## 3. Predictions graded so far (as written in PREREG_rules_ab.md)
+
+- **M-S0** (75%) test_top_m passes in the publish gate on the first try: **yes** (code commit of
+  2026-11-29 07:28 UTC, release v0.36.0).
+- **M-S1** (80%) sanity m80 FOUND and certified: pending (UNKNOWN after one unseeded turn). Until
+  it is FOUND, no route-19m INFEASIBLE is reported as final.
+- **M-R1** (35%) at least 3 of the 35 targets decided by the end of gate probe M1: **no** (0).
+- **M-R2** (40%) all 35 decided by the end of a long run: pending.
+- **M-R3** (3%) a certified rule for a new n: pending (none so far).
+- **M-R4** (90%, given a hit at one of the 27 route-19j bases) the hit adds a thirds-type speed:
+  pending.

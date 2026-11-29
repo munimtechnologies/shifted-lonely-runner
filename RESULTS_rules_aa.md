@@ -31,13 +31,21 @@ are the slowest of all the copy routes so far (27.9 s per iteration, against 16 
 19j and 19k), as expected from their size (up to 8 to 11 added speeds and every 7-smooth multiple
 of 4 as a touchable speed).
 
+## 1b. Gate probe L2 (Dell publish gate, 2026-11-29 about 07:40 UTC, 225-s budget): report lost
+
+L2 ran in one gate call before route 19k's probe K4. The gate keeps only the tail of a long
+failure message, and K4's full report filled it, so L2's report was not recorded. Its work is not
+lost: the solver state is kept in the gate cache, and gate probe L3 (filed 2026-11-29 about
+11:50 UTC, alone, 470 s) continues from it and reports every tier's state. Nothing about route
+19l is graded from L2.
+
 ## 2. Predictions graded so far (as written in PREREG_rules_aa.md)
 
 - **L-S1** (85%) both sanity tiers FOUND and certified: **yes**.
 - **L-R1** (45%) at least 10 of the 32 targets decided by the end of gate probe L1: **no** (3).
-- **L-R2** (55%) all 32 decided by the end of gate probe L4 (or a long run): pending (3 so far).
+- **L-R2** (55%) all 32 decided by the end of gate probe L4 (or a long run): pending.
 - **L-R3** (3%) a certified rule for a new n: pending (none so far).
 - **L-R4** (70%, given a hit) the hit uses a speed divisible by 7: pending.
 
-Gate probe L2 (filed 2026-11-29 about 07:40 UTC, 225-s budget, in one gate call with route 19k's
-probe K4) continues from the same cache; a long run on the Dell is requested for the rest.
+A long run on the Dell (scheduled task MV2-slr-l1, 4 workers, idle priority) has been requested
+and had not started at 11:40 UTC.

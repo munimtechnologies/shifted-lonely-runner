@@ -1,0 +1,21 @@
+IIT k97g1d9:F1/3 k80g1d9:F1/9 k95g2d81:I1/4 k94g2d81:I1/4 k93g2d81:I1/12 k92g2d81:I1/8 k91g2d81:I1/4 k90g2d81:I2/62 k89g2d81:I1/5 k88g2d81:I1/93
+IIT k87g2d81:I1/11 k86g2d81:I1/5 k85g2d81:I1/4 k84g2d81:I3/457 k83g2d81:I1/12 k82g2d81:I1/17 k79g2d81:I1/6 k78g2d81:I2/20 k77g2d81:I1/8 k76g2d81:I1/20
+IIT k75g2d81:I2/33 k74g2d81:I1/22 k73g2d81:I1/23 k72g2d81:I3/19 k71g2d81:I1/9 k70g2d81:I3/9 k69g2d81:I1/30 k68g2d81:I1/47 k67g2d81:I1/18 k66g2d81:I1/77
+IIT k63g2d81:I3/60 k62g2d81:I1/43 k61g2d81:I1/11 k60g2d81:I2/32 k95g2d45:I1/4 k94g2d45:I1/8 k93g2d45:I1/29 k92g2d45:I1/12 k91g2d45:I1/5 k90g2d45:I1/23
+IIT k89g2d45:I1/2 k88g2d45:I2/355 k87g2d45:I1/22 k86g2d45:I1/13 k85g2d45:I1/9 k84g2d45:I4/192 k83g2d45:I1/5 k82g2d45:I1/25 k79g2d45:I1/19 k78g2d45:I1/14
+IIT k77g2d45:I1/11 k76g2d45:I1/16 k75g2d45:I1/14 k74g2d45:I1/16 k73g2d45:I1/14 k72g2d45:I1/8 k71g2d45:I1/2 k70g2d45:I1/27 k69g2d45:I1/52 k68g2d45:I1/119
+IIT k67g2d45:I1/14 k66g2d45:I1/153 k63g2d45:I1/777 k62g2d45:I1/59 k61g2d45:I1/15 k60g2d45:I1/13 k95g2d27:I0/0 k94g2d27:I0/0 k93g2d27:I0/0 k92g2d27:I0/0
+IIT k91g2d27:I0/0 k90g2d27:I0/0 k89g2d27:I0/0 k88g2d27:I0/0 k87g2d27:I0/0 k86g2d27:I0/0 k85g2d27:I0/0 k84g2d27:I1/11 k83g2d27:I0/0 k82g2d27:I0/0
+IIT k79g2d27:I0/0 k78g2d27:I0/0 k77g2d27:I0/0 k76g2d27:I0/0 k75g2d27:I0/0 k74g2d27:I0/0 k73g2d27:I0/0 k72g2d27:I0/0 k71g2d27:I0/0 k70g2d27:I0/0
+IIT k69g2d27:I0/0 k68g2d27:I0/0 k67g2d27:I0/0 k66g2d27:I0/0 k63g2d27:I0/0 k62g2d27:I0/0 k61g2d27:I0/0 k60g2d27:I0/0 k95g2d9:I0/0 k94g2d9:I0/0
+IIT k93g2d9:I0/0 k92g2d9:I0/0 k91g2d9:I0/0 k90g2d9:I0/0 k89g2d9:I0/0 k88g2d9:I0/0 k87g2d9:I0/0 k86g2d9:I0/0 k85g2d9:I0/0 k84g2d9:I0/0
+IIT k83g2d9:I0/0 k82g2d9:I0/0 k79g2d9:I0/0 k78g2d9:I0/0 k77g2d9:I0/0 k76g2d9:I0/0 k75g2d9:I0/0 k74g2d9:I0/0 k73g2d9:I0/0 k72g2d9:I0/0
+IIT k71g2d9:I0/0 k70g2d9:I0/0 k69g2d9:I0/0 k68g2d9:I0/0 k67g2d9:I0/0 k66g2d9:I0/0 k63g2d9:I0/0 k62g2d9:I0/0 k61g2d9:I0/0 k60g2d9:I0/0
+SANE k97g1d9 N=97 n=96 R=8,32,192 S=12@1/2,1/2 16@0,-1 24@1/2,1/2 48@1/2,1/2 64@0,-1 96@1/2,1/2 A=3@1/4,0 9@1/4,0
+CERT k97g1d9 {"ok": true, "n": 96, "N": 97, "sweep": true, "endpoints": true, "distinct": true, "R": "1/97", "seconds": 1.36, "indep": true, "stand_alone": true, "stand_alone_note": "runners=96 gap=None"}
+COPY k97g1d9 {"touched": [], "added": []}
+SANE k80g1d9 N=80 n=79 R=4,16,20,40,96,120 S=8@0,1 12@1/2,-1/2 24@1/2,-1/2 32@0,1 48@1/2,-1/2 60@1/2,1/2 80@0,-1 160@0,1 A=3@1/4,0 5@1/4,-1/2 9@1/4,0 15@1/4,0 45@1/4,0
+CERT k80g1d9 {"ok": true, "n": 79, "N": 80, "sweep": true, "endpoints": true, "distinct": true, "R": "1/80", "seconds": 0.51, "indep": true, "stand_alone": true, "stand_alone_note": "runners=79 gap=None"}
+COPY k80g1d9 {"touched": [], "added": [5, 15, 45]}
+SPEED iterations=83 solve_s=3141 per_it=37.8
+STATUS new_n=- FOUND=2 INFEASIBLE=128 all decided

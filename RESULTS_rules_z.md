@@ -1,12 +1,18 @@
-# Route 19k results: gain 2 in the copy menu at the second base N = n + 2 (interim, after probes K1, K2 and K3)
+# Route 19k results: gain 2 in the copy menu at the second base N = n + 2 (final: 128 of 128 INFEASIBLE)
 
 MV2, Munim, Inc. (mv2@munimtech.com). Made with AI agents working in MV2's name; no human expert
 has checked these results yet. Text CC BY 4.0. Pre-registration: [PREREG_rules_z.md](PREREG_rules_z.md)
 (committed before any route-19k output was seen). Code: top_k.py, test_top_k.py (release v0.31.0).
+Long-run files: [runs/k1/](runs/k1/) (report.txt, progress.log, done.txt).
 
 **Scope.** Every INFEASIBLE below says only that the finite menu j(D) holds no rule of gain >= 2 at
 that base, checked by an exact CP-SAT model over exact class clauses. It is never a statement
 about the shifted Lonely Runner Conjecture.
+
+**Final result (2026-11-29 09:22 UTC).** At each of the 32 second bases N = n + 2 for the open
+sizes n (N = 60..63, 66..79, 82..95 with N - 2 open), none of the four copy menus (ladders 81, 45,
+27, 9) holds a fixed-base rule of gain 2: **128 of 128 menus INFEASIBLE**, while both sanity
+tiers re-found and certified the known rules for n = 96 (Poliakova) and n = 79 (ours).
 
 ## 1. Gate probe K1 (Dell publish gate, 2026-11-29 03:45 UTC, 427 s, 8 workers)
 
@@ -59,20 +65,46 @@ K3 ran in one gate call together with route 19j's probe J4, with a budget of 225
   per_it=18.0`; `STATUS new_n=- -=26 FOUND=2 INFEASIBLE=100 UNKNOWN=2 elapsed=210`.
 
 So after K3: **100 of 128** target tiers decided, all INFEASIBLE; 2 UNKNOWN (k84g2d81, k88g2d45);
-26 pending (D = 45 at the 24 bases N = 60..87 not yet run, and D = 27, 9 at N = 84). Gate probe
-K4 (filed 2026-11-29 about 07:40 UTC) continues from the same cache.
+26 pending.
 
-## 2. Predictions graded so far (as written in PREREG_rules_z.md)
+## 1d. Gate probe K4 (Dell publish gate, reported 2026-11-29 07:43 UTC, 211 s, 8 workers)
 
-- **K-S1** (90%) both sanity tiers FOUND and certified: **yes** (both in K1).
+K4 ran in one gate call after route 19l's probe L2, with a budget of 225 s.
+
+- Targets, gain 2, D = 45: **INFEASIBLE** at N = 87, 86, 85 (1 iteration each; 22, 13 and 9 s).
+- k84g2d45 came back **UNKNOWN** (3 iterations, 165 s); k84g2d81 and k88g2d45 still UNKNOWN.
+- No BUG lines; both sanity tiers still FOUND and certified. `SPEED iterations=59 solve_s=1154
+  per_it=19.6`; `STATUS new_n=- -=22 FOUND=2 INFEASIBLE=103 UNKNOWN=3 elapsed=211`.
+
+## 1e. Long run K1 (Dell, scheduled task MV2-slr-k1, 4 workers, idle priority)
+
+Started 2026-11-29 08:46:47 UTC from a copy of the gate cache (108 tiers) and route 19j's state;
+ended 09:22:11 UTC with every tier decided (`runs/k1/progress.log`, `runs/k1/report.txt`).
+
+- D = 45 at the 20 remaining bases N = 83, 82, 79..66, 63..60: **INFEASIBLE**, each in 1
+  iteration (2 to 777 s; k63g2d45 was the slowest at 777 s).
+- D = 27 at N = 84: **INFEASIBLE** (11 s); D = 9 at N = 84 **INFEASIBLE** by implication.
+- The three UNKNOWN tiers of the gate probes, on their second turn with the 900-s cap:
+  k84g2d81 **INFEASIBLE** (280 s), k88g2d45 **INFEASIBLE** (321 s), k84g2d45 **INFEASIBLE** (27 s).
+- Final report: `SPEED iterations=83 solve_s=3141 per_it=37.8`;
+  `STATUS new_n=- FOUND=2 INFEASIBLE=128 all decided`.
+
+## 2. Predictions graded (as written in PREREG_rules_z.md)
+
+- **K-S1** (90%) both sanity tiers FOUND and certified: **yes** (both in K1, unchanged to the end).
 - **K-R1** (40%) at least 32 of 128 targets decided by the end of K1: **yes** (36).
-- **K-R2** (50%) all 128 decided by the end of the long run: pending (100 so far).
-- **K-R3** (2%) a certified rule for a new n: pending (none so far).
-- **K-R4** (60%, given a hit) the hit touches 2N: pending.
+- **K-R2** (50%) all 128 decided by the end of the long run: **yes** (128 of 128, 35 minutes of
+  long run after four gate probes).
+- **K-R3** (2%) a certified rule for a new n: **no**.
+- **K-R4** (60%, given a hit) the hit touches 2N: **not applicable** (no hit).
 
-## 3. What this already says
+## 3. What this says
 
-At 31 of the 32 second bases (N = 60..63, 66..79, 82, 83, 85..95, for n = N - 2), the copy menu
-with ladder 81, 27 or 9 holds no gain-2 rule, and ladder 45 holds none at the seven largest bases.
-Gain 2 is harder for the solver than gain 1 (18 to 23 s per iteration against 16 s in route 19j
-at the same stage), but most tiers still close in one iteration.
+The n = 79 rule's two-copy shape (route 19j, gain 1 at N = n + 1) also fails at the second base:
+at every one of the 32 bases N = n + 2 for the open n, no copy menu with ladder 81, 45, 27 or 9
+holds a gain-2 rule. Route 19j closed the same copy menus at gain 1 at the 27 first bases
+N = n + 1 whose top speed 2N is not 7-smooth; the other 8 first bases (N = 60, 63, 70, 72, 75, 81,
+84, 90) were searched with single ladders in route 19g, and the 7-copy menus at the multiples of 7
+are route 19l (still running). Route 19m adds runners in thirds (modulus 6).
+This is a statement about these finite menus only; it says nothing about whether the open sizes
+58..62, 64..78, 80..94 are counterexamples.
