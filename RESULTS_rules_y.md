@@ -1,4 +1,4 @@
-# Route 19j results: the odd-scaled copy menu (interim, after gate probe J1)
+# Route 19j results: the odd-scaled copy menu (interim, after gate probes J1 and J2)
 
 MV2, Munim, Inc. (mv2@munimtech.com). Made with AI agents working in MV2's name; no human expert
 has checked these results yet. Text CC BY 4.0. Pre-registration: [PREREG_rules_y.md](PREREG_rules_y.md)
@@ -24,29 +24,46 @@ Seeds came from route 19i's gate cache (82 tiers). Report as printed by top_j.re
   most under 25 s).
 - By implication (the D = 81 added set contains the D = 27 and D = 9 added sets at the same base,
   and the touchable set does not depend on D): D = 27 and D = 9 **INFEASIBLE** at the same 20 bases.
-- Not yet run: D = 81, 27 and 9 at N = 68, 67, 66, 65, 62, 61, 59, and D = 45 at all 27 bases
-  (48 tiers).
 - No BUG lines. `SPEED iterations=39 solve_s=375 per_it=9.6`;
   `STATUS new_n=- -=48 FOUND=2 INFEASIBLE=60 elapsed=426`.
 
 So after J1: 60 of 108 target tiers decided, all INFEASIBLE; 48 pending.
 
-## 2. Predictions graded so far (as written in PREREG_rules_y.md)
+## 2. Gate probe J2 (Dell publish gate, 2026-11-29 03:38 UTC, 456 s, 8 workers)
+
+Continued from the J1 cache. Report as printed by top_j.report:
+
+- Targets with D = 81 at the seven remaining bases N = 68, 67, 66, 65, 62, 61, 59: **INFEASIBLE**
+  (1 or 2 iterations each; 8 to 101 s). By implication D = 27 and D = 9 **INFEASIBLE** there too.
+  So ladders 81, 27 and 9 are now INFEASIBLE at **all 27 bases** (81 of 81 tiers).
+- Targets with D = 45 (added set: divisors of 45 and m times them; not contained in the D = 81 set,
+  so run directly): **INFEASIBLE** at N = 95, 94, 93, 92, 91, 89 (1 or 2 iterations, 3 to 31 s).
+  j88d45 came back **UNKNOWN** after one 177-s turn (cap 180 s); it is re-run in a later turn.
+- Not yet run: D = 45 at N = 87, 86, 85, 83, 82, 79, 78, 77, 76, 74, 73, 71, 69, 68, 67, 66, 65,
+  62, 61, 59 (20 tiers).
+- No BUG lines; both sanity tiers still FOUND and certified. `SPEED iterations=60 solve_s=802
+  per_it=13.4`; `STATUS new_n=- -=20 FOUND=2 INFEASIBLE=87 UNKNOWN=1 elapsed=456`.
+
+So after J2: 87 of 108 target tiers decided, all INFEASIBLE; 1 UNKNOWN; 20 pending. Gate probe J3
+(filed 2026-11-29 about 04:40 UTC) continues from the same cache.
+
+## 3. Predictions graded so far (as written in PREREG_rules_y.md)
 
 - **J-S1** (85%) both sanity tiers FOUND and certified: **yes** (both in J1).
 - **J-R1** (40%) at least 27 of 108 targets decided by the end of J1: **yes** (60).
-- **J-R2** (55%) all 108 decided by the end of the long run: pending.
+- **J-R2** (55%) all 108 decided by the end of the long run: pending (87 so far).
 - **J-R3** (4%) a certified rule for a new n: pending (none so far).
 - **J-R4** (70%, given a hit) the hit touches 2N: pending.
 
-## 3. What this already says
+## 4. What this already says
 
-At 20 of the 27 bases whose top speed is not 7-smooth, adding the m-copy of the pattern (the
-speeds m 2^a 3^b with a >= 2 up to 2N, the top speed 2N, and the added speeds m, 3m, 9m, 27m, 81m
-where they fit) does not create a gain-1 rule with ladder 81, 27 or 9. The two sanity rules show
-the pipeline does find top-trick rules when they exist: Poliakova's rule at N = 97 rephases its
-top speed 194, and the n = 79 rule touches its top speed 160.
+At every one of the 27 bases N in 59..95 whose top speed 2N is not 7-smooth (and N - 1 is open),
+adding the m-copy of the pattern (the speeds m 2^a 3^b with a >= 2 up to 2N, the top speed 2N, and
+the added speeds m, 3m, 9m, 27m, 81m where they fit) does not create a gain-1 rule with ladder 81,
+27 or 9. Ladder 45, the n = 79 rule's own ladder, is the one left, and it is INFEASIBLE at the six
+largest bases so far. The two sanity rules show the pipeline does find top-trick rules when they
+exist: Poliakova's rule at N = 97 rephases its top speed 194, and the n = 79 rule touches its top
+speed 160.
 
-Next: gate probes J2 and J3 continue from the J1 cache (D = 81 at the seven small bases, then
-D = 45 everywhere); the Dell long run (cap 900 s per turn) finishes whatever remains. Section 4
+Next: J3 and, if needed, the Dell long run (cap 900 s per turn) finish the D = 45 tiers. Section 5
 will hold the final table and grade J-R2 to J-R4.
