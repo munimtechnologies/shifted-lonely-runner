@@ -3,6 +3,7 @@ route,menus,targets,infeasible,unknown_or_pending,found_new,results_file,status_
 19i,"single divisor ladders g(45), g(81), g(135), gain 1 at the 27 other first bases",81,81,0,0,RESULTS_rules_x.md,2026-11-29T00:50Z
 19j,"odd-scaled copy menus j(81), j(45), j(27), j(9), gain 1 at the 27 first bases with non-7-smooth top",108,108,0,0,RESULTS_rules_y.md,2026-11-29T07:05Z
 19k,"copy menus, gain 2 at the 32 second bases N = n + 2",128,128,0,0,RESULTS_rules_z.md,2026-11-29T09:22Z
-19h,"two-ladder menus h(405), h(225), h(2025) at the 5-smooth bases (with route 19h2)",24,12,12,0,RESULTS_rules_ac.md,2026-11-29T20:11Z
-19l,"7-copy menus at the open bases divisible by 7",32,6,26,0,RESULTS_rules_aa.md,2026-11-29T17:48Z
-19m,"modulus-6 menu m(45) (runners in thirds)",35,0,35,0,RESULTS_rules_ab.md,2026-11-29T20:11Z
+19h,"two-ladder menus h(405), h(225), h(2025) at the 5-smooth bases (with route 19h2)",24,12,12,0,RESULTS_rules_ac.md,2026-11-29T21:40Z
+19n,"copy menu j(45) at N = 75 (the last copy menu at that base)",1,1,0,0,RESULTS_rules_ad.md,2026-11-29T20:31Z
+19l,"7-copy menus at the open bases divisible by 7",32,6,26,0,RESULTS_rules_aa.md,2026-11-29T20:38Z
+19m,"modulus-6 menu m(45) (runners in thirds)",35,0,35,0,RESULTS_rules_ab.md,2026-11-29T21:42Z
