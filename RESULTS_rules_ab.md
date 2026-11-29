@@ -1,4 +1,4 @@
-# Route 19m results: fixed-base rules at modulus 6 (interim, after gate probe M2)
+# Route 19m results: fixed-base rules at modulus 6 (interim, after gate probe M3; long run started)
 
 MV2, Munim, Inc. (mv2@munimtech.com). Made with AI agents working in MV2's name; no human expert
 has checked these results yet. Text CC BY 4.0. Pre-registration: [PREREG_rules_ab.md](PREREG_rules_ab.md)
@@ -48,6 +48,25 @@ takes longer than 280 s with 8 workers. Seeds make the master model larger and t
 help CP-SAT find the known feasible point faster. The modulus-6 route is therefore a long-run
 route, not a gate-probe route: one gate probe gives at most one or two iterations of one tier.
 
+## 1c. Gate probe M3 (Dell publish gate, reported 2026-11-29 17:55 UTC, 455 s, 8 workers)
+
+The sanity tier m80 alone, third turn with a 450-s cap, seeded with 451 classes: **UNKNOWN** again
+(1 iteration, 435 s of solving, 22 added speeds). Totals for m80 after three turns: 5 iterations,
+930 s. No BUG lines. `SPEED iterations=11 solve_s=1267 per_it=115.3`;
+`STATUS new_n=- -=32 UNKNOWN=4 elapsed=455`.
+
+So a single CP-SAT feasibility solve of the seeded modulus-6 model at N = 80 does not finish in
+435 s with 8 workers, even though the model is known to be feasible (3 x the n = 79 rule lies in
+it). Until m80 is FOUND, no route-19m INFEASIBLE can be reported as final.
+
+## 1d. Long run on the Dell (started 2026-11-29 18:56 UTC)
+
+Scheduled task MV2-slr-m1: `top_m.py --hours 18 --cap 900 --workers 4`, idle priority, starting
+from the gate cache (4 entries) and 303 seed entries. test_top_m passed before the start (20 tests).
+The run gives every target one turn before the sanity tier's fourth (top_m picks the tier with the
+fewest turns first). By 20:11 UTC, m94, m93, m92, m91 and m90 had each had one 900-s turn: all
+**UNKNOWN** (1 to 2 iterations each, 854 to 890 s of solving per turn).
+
 ## 2. Change after M1 (top_m.py v2, committed with test_first)
 
 Seeds only change how fast a tier is decided, never its answer (every INFEASIBLE is an exact
@@ -66,14 +85,16 @@ The code commit passed test_top_m in the publish gate (2026-11-29 11:35 UTC, rel
 
 - **M-S0** (75%) test_top_m passes in the publish gate on the first try: **yes** (code commit of
   2026-11-29 07:28 UTC, release v0.36.0).
-- **M-S1** (80%) sanity m80 FOUND and certified: pending (UNKNOWN after two turns, 479 s). Until
+- **M-S1** (80%) sanity m80 FOUND and certified: pending (UNKNOWN after three turns, 930 s). Until
   it is FOUND, no route-19m INFEASIBLE is reported as final.
 - **M-R1** (35%) at least 3 of the 35 targets decided by the end of gate probe M1: **no** (0).
-- **M-R2** (40%) all 35 decided by the end of a long run: pending.
+- **M-R2** (40%) all 35 decided by the end of a long run: pending (long run in progress).
 - **M-R3** (3%) a certified rule for a new n: pending (none so far).
 - **M-R4** (90%, given a hit at one of the 27 route-19j bases) the hit adds a thirds-type speed:
   pending.
 
-The long run on the Dell (scheduled task MV2-slr-m1, 4 workers, idle priority, cap 900 s per turn,
-18 h) has been requested and had not started at 2026-11-29 17:45 UTC. Gate probe M3 gives the
-sanity tier m80 one more turn with a 450-s cap.
+## 4. What this route has taught so far
+
+At modulus 6 the master model is too large for 900-s turns at these bases: in 11 turns (6 in gate
+probes, 5 in the long run) no tier has been decided either way, the known-feasible sanity tier included. A route-19m
+answer will need either much longer turns or a smaller modulus-6 menu.
