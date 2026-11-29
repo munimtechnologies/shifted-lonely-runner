@@ -1,4 +1,4 @@
-# Route 19l results: the 7-copy menu at the open bases divisible by 7 (interim, after gate probe L1)
+# Route 19l results: the 7-copy menu at the open bases divisible by 7 (interim, after gate probe L3)
 
 MV2, Munim, Inc. (mv2@munimtech.com). Made with AI agents working in MV2's name; no human expert
 has checked these results yet. Text CC BY 4.0. Pre-registration: [PREREG_rules_aa.md](PREREG_rules_aa.md)
@@ -35,17 +35,38 @@ of 4 as a touchable speed).
 
 L2 ran in one gate call before route 19k's probe K4. The gate keeps only the tail of a long
 failure message, and K4's full report filled it, so L2's report was not recorded. Its work is not
-lost: the solver state is kept in the gate cache, and gate probe L3 (filed 2026-11-29 about
-11:50 UTC, alone, 470 s) continues from it and reports every tier's state. Nothing about route
-19l is graded from L2.
+lost: the solver state is kept in the gate cache, and gate probe L3 continued from it and reports
+every tier's state (section 1c). Nothing about route 19l is graded from L2's own lines.
+
+## 1c. Gate probe L3 (Dell publish gate, reported 2026-11-29 11:50 UTC, 456 s, 8 workers, alone)
+
+Report as printed by top_l.report (the per-tier totals include the work of L1 and L2):
+
+- l77d81 (N = 77, gain 1, n = 76): **INFEASIBLE** in 2 iterations (86 s; decided in L2, visible in
+  L3's tier list). By implication l77d27 and l77d9 **INFEASIBLE**.
+- Turns run in L3, all **UNKNOWN** after one capped turn (3 iterations each): l63d81 (N = 63,
+  n = 62; 178 s), l91g2d81 (N = 91, gain 2, n = 89; 178 s), l77g2d81 (N = 77, gain 2, n = 75; 96 s).
+- Still **UNKNOWN** from earlier turns: l91d81 (3 iterations, 178 s) and l70d81 (3 iterations,
+  122 s).
+- Both sanity tiers still FOUND and certified (CERT ok, stand-alone 96 and 79 runners); neither
+  uses a speed divisible by 7.
+- No BUG lines, no RULE lines. `SPEED iterations=29 solve_s=1056 per_it=36.4`;
+  `STATUS new_n=- -=21 FOUND=2 INFEASIBLE=6 UNKNOWN=5 elapsed=456`.
+
+So after L3: **6 of 32** target tiers decided, all INFEASIBLE (2 solved directly, 4 by
+implication: ladders 81, 27 and 9 at N = 84 and N = 77); 5 UNKNOWN; 21 pending. Every L3 tier ran
+unseeded (`seeded=0`): no earlier route cached classes for these 7-copy menus.
 
 ## 2. Predictions graded so far (as written in PREREG_rules_aa.md)
 
 - **L-S1** (85%) both sanity tiers FOUND and certified: **yes**.
 - **L-R1** (45%) at least 10 of the 32 targets decided by the end of gate probe L1: **no** (3).
-- **L-R2** (55%) all 32 decided by the end of gate probe L4 (or a long run): pending.
+- **L-R2** (55%) all 32 decided by the end of gate probe L4 (or a long run): pending (6 of 32
+  after L3).
 - **L-R3** (3%) a certified rule for a new n: pending (none so far).
 - **L-R4** (70%, given a hit) the hit uses a speed divisible by 7: pending.
 
-A long run on the Dell (scheduled task MV2-slr-l1, 4 workers, idle priority) has been requested
-and had not started at 11:40 UTC.
+A long run on the Dell (scheduled task MV2-slr-l1, 4 workers, idle priority) was requested; on
+2026-11-29 13:50 UTC it was not started because less than 1.5 GB of memory was free. It has been
+requested again with a 1.0 GB threshold (route 19k's long run used about 130 MB three minutes
+after its start). Gate probe L4 continues the gate cache meanwhile.
