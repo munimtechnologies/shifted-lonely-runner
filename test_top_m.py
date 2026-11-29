@@ -5,7 +5,8 @@ the modulus-6 menu by hand-computed values, that fixed_check_m equals top_o.fixe
 modulus-2 rules (the same lists of failing classes), the scaling lemma of rules_m.py in code
 (3 x a modulus-2 rule passes at modulus 6 iff the rule passes), that 3 x the n = 79 rule lies in
 menu m(45) at N = 80 and passes the four exact global checks, the tier table, the seeds lifted
-from route 19j, the report and the long-run files."""
+from earlier routes (v2: fallback to every cached entry at the same base), the report and the
+long-run files."""
 import json
 import os
 import shutil
@@ -136,6 +137,34 @@ class TestTable(unittest.TestCase):
         self.assertEqual(tm.j_seeds(78, js), [])
         self.assertEqual(tm.j_seeds(79, None), [])
 
+    def test_base_of(self):
+        self.assertEqual(tm.base_of("j80d9"), 80)
+        self.assertEqual(tm.base_of("g80g2d45"), 80)
+        self.assertEqual(tm.base_of("k97g1d9"), 97)
+        self.assertEqual(tm.base_of("l84d81"), 84)
+        self.assertEqual(tm.base_of("h80d405"), 80)
+        self.assertIsNone(tm.base_of("m80"))
+        self.assertIsNone(tm.base_of("c2chk"))
+        self.assertIsNone(tm.base_of("x"))
+
+    def test_j_seeds_fallback(self):
+        # No j80d45 entry: every entry at base 80 (any route, gain or ladder) is used; 6N = 480 is
+        # touchable at N = 80, 21 = 3 x 7 is not (not a multiple of 12).
+        js = {"j80d9": {"classes": [[160, 1], [7, 1]]},
+              "g80g2d45": {"classes": [[160, 3], [160, 1]]},
+              "g81d45": {"classes": [[162, 1]]},
+              "m80": {"classes": [[480, 7]]},
+              "x": 3}
+        self.assertEqual(tm.j_seeds(80, js), [[480, 1], [480, 161], [480, 321],
+                                              [480, 3], [480, 163], [480, 323]])
+        js["j80d45"] = {"classes": [[160, 7]]}
+        self.assertEqual(tm.j_seeds(80, js), [[480, 7], [480, 167], [480, 327]])
+
+    def test_merge_seeds(self):
+        self.assertEqual(tm.merge_seeds([[1, 2]], [[1, 2], [3, 4], [3, 4]]), [[1, 2], [3, 4]])
+        self.assertEqual(tm.merge_seeds(None, None), [])
+        self.assertEqual(tm.merge_seeds([(5, 6)], None), [[5, 6]])
+
     def test_pick(self):
         import top_g as tg
         self.assertEqual(tg.pick({}, tm.ORDER), "m80")
@@ -149,6 +178,18 @@ class TestReport(unittest.TestCase):
 
     def tearDown(self):
         shutil.rmtree(self.d, ignore_errors=True)
+
+    def test_load_jstate_merge(self):
+        a = os.path.join(self.d, "a.json")
+        b = os.path.join(self.d, "b.json")
+        with open(a, "w", encoding="utf-8") as f:
+            json.dump({"g80d45": {"classes": [[160, 1]]}}, f)
+        with open(b, "w", encoding="utf-8") as f:
+            json.dump({"j79d45": {"classes": [[158, 1]]}}, f)
+        both = tm._load_jstate([a, b, os.path.join(self.d, "missing.json")])
+        self.assertEqual(sorted(both), ["g80d45", "j79d45"])
+        self.assertEqual(sorted(tm._load_jstate(a)), ["g80d45"])
+        self.assertEqual(tm._load_jstate(None), {})
 
     def test_report_found(self):
         rj = rules_m.rule_to_json(rules_m.scale(RULE_R80, 3))

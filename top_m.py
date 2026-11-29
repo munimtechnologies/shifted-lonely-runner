@@ -23,11 +23,19 @@ m = 6 (rules_m.py docstring). Search: the CEGAR loop of routes 19g-19l with thes
 A FOUND rule is certified by the four exact global checks (top_i.certify, unchanged).
 INFEASIBLE says only "no rule of gain >= 1 in menu m(D) at this base".
 
-    python top_m.py --out OUT [--m1 DIR] [--jstate FILE] [--hours 18] [--cap 900] [--workers 4]
+v2 (2026-11-29, after gate probe M1): seeds only change how fast a tier is decided, never its
+answer. M1 showed that the bases route 19j never ran (N = 80, 63, ...) got no seeds, so the
+sanity tier m80 ran unseeded. j_seeds now falls back to every cached entry at the same base
+(route 19g's g80d45 holds the classes of the n = 79 rule itself), seeds are added to a tier's own
+classes on every turn, the probe and the long run read several state files, and probe_m can give
+chosen tiers (the sanity tier) a turn first.
+
+    python top_m.py --out OUT [--m1 DIR] [--jstate FILE ...] [--hours 18] [--cap 900] [--workers 4]
 """
 import argparse
 import json
 import os
+import re
 import sys
 import tempfile
 import time
@@ -51,6 +59,8 @@ BASES_M = FIRST + tuple(N for N in sorted((n + 1 for n in OPEN_N), reverse=True)
                         if N not in FIRST)
 SANITY_M = {"m80": (80, 1)}                # holds 3 x the n = 79 rule
 DECIDED = tg.DECIDED
+GATE_CACHES = ("mv2-slr-g1", "mv2-slr-k1", "mv2-slr-j1")   # seed sources for probe_m
+_KEY = re.compile(r"^[a-z]+(\d+)(?:g\d+)?d\d+$")
 
 
 def tag_m(N):
@@ -269,14 +279,28 @@ def cegar_m(N, g, deadline, workers=8, seed_classes=None, per_q=16, seed_per_q=3
 
 # ------------------------------------------------------------------ scheduling
 
+def base_of(key):
+    """Base N of a cached tier name of routes 19g-19l (j80d9, g80g2d45, k80g1d9, l84d81, ...),
+    or None (m-tiers and other names)."""
+    mt = _KEY.match(str(key))
+    return int(mt.group(1)) if mt else None
+
+
 def j_seeds(N, jstate, per_q=6):
-    """Classes route 19j collected for j<N>d45 (modulus 2), lifted to modulus 6: (q, k) gives
-    (3q, k + q i) for i = 0, 1, 2 (the three modulus-6 classes over it)."""
-    st = (jstate or {}).get("j%dd%d" % (N, D_M)) or {}
+    """Classes collected at base N by the earlier routes (modulus 2), lifted to modulus 6: (q, k)
+    gives (3q, k + q i) for i = 0, 1, 2 (the three modulus-6 classes over it). Route 19j's own
+    j<N>d45 entry is used if it exists; otherwise every cached entry at base N (v2)."""
+    st = jstate or {}
+    key = "j%dd%d" % (N, D_M)
+    if isinstance(st.get(key), dict):
+        entries = [st[key]]
+    else:
+        entries = [v for k, v in sorted(st.items()) if base_of(k) == N and isinstance(v, dict)]
     touch = set(menu_m(N)[0])
     byq = {}
-    for q, k in st.get("classes") or []:
-        byq.setdefault(int(q), set()).add(int(k))
+    for e in entries:
+        for q, k in e.get("classes") or []:
+            byq.setdefault(int(q), set()).add(int(k))
     out = []
     for q in sorted(byq):
         if 3 * q not in touch:
@@ -284,6 +308,17 @@ def j_seeds(N, jstate, per_q=6):
         for k in to._spread(sorted(byq[q]), per_q):
             for i in range(3):
                 out.append([3 * q, k + q * i])
+    return out
+
+
+def merge_seeds(own, extra):
+    """own classes first, then the extra ones not already there (as lists [q, k])."""
+    out = [list(x) for x in own or []]
+    have = {tuple(x) for x in out}
+    for x in extra or []:
+        if tuple(x) not in have:
+            have.add(tuple(x))
+            out.append(list(x))
     return out
 
 
@@ -354,13 +389,13 @@ def step(state, order, t_end, cap, cap_sanity, workers, out_dir, log, jstate=Non
         return None
     N, g = TIERS[tag]
     prev = state.get(tag, {})
-    seeds = prev.get("classes") or j_seeds(N, jstate)
+    seeds = merge_seeds(prev.get("classes"), j_seeds(N, jstate))
     c = cap_sanity if tag in SANITY_M else cap
     try:
         info = cegar_m(N, g, time.time() + min(c, left - 12), workers=workers, seed_classes=seeds)
     except Exception as e:
         info = {"status": "BUG", "why": [repr(e)[:160]], "iterations": 0, "seconds": 0,
-                "solve_seconds": 0, "classes": prev.get("classes") or seeds or []}
+                "solve_seconds": 0, "classes": seeds or []}
     info["seeded"] = len(seeds or [])
     info["turns"] = prev.get("turns", 0) + 1
     info["it_total"] = prev.get("it_total", 0) + info.get("iterations", 0)
@@ -401,25 +436,38 @@ def step(state, order, t_end, cap, cap_sanity, workers, out_dir, log, jstate=Non
 
 
 def _load_jstate(path):
-    if path and os.path.exists(path):
-        return rs._load(path, {}) or {}
-    return {}
+    """Merge one state file (a path) or several (a list of paths); missing files are skipped."""
+    paths = [path] if isinstance(path, str) else list(path or [])
+    out = {}
+    for p in paths:
+        if p and os.path.exists(p):
+            d = rs._load(p, {}) or {}
+            if isinstance(d, dict):
+                out.update(d)
+    return out
 
 
-def probe_m(label, budget=470, workers=8, cache=None, cap=180, cap_sanity=180, jstate_path=None):
-    """Gate probe: run pending tiers until the budget ends; return a short report."""
+def probe_m(label, budget=470, workers=8, cache=None, cap=180, cap_sanity=180, jstate_path=None,
+            focus=None):
+    """Gate probe: one turn for each pending tier in `focus` first, then pending tiers until the
+    budget ends; return a short report."""
     t0 = time.time()
     t_end = t0 + budget
     tmp = tempfile.gettempdir()
     cache = cache or os.path.join(tmp, "mv2-slr-m1")
     os.makedirs(cache, exist_ok=True)
-    jstate = _load_jstate(jstate_path or os.path.join(tmp, "mv2-slr-j1", "state.json"))
+    jstate = _load_jstate(jstate_path or [os.path.join(tmp, x, "state.json")
+                                          for x in GATE_CACHES])
     state_path = os.path.join(cache, "state.json")
     state = rs._load(state_path, {}) or {}
     ok, note = rs.ensure_ortools()
     head = ["REPORT %s" % label, "ortools=%s %s tiers=%d jstate=%d" % (ok, note[:40], len(ORDER),
                                                                        len(jstate))]
     diag = []
+    for t in (focus or []) if ok else []:
+        if t in TIERS and state.get(t, {}).get("status") not in DECIDED:
+            step(state, [t], t_end, cap, cap_sanity, workers, cache, diag.append, jstate)
+            rs._save(state_path, state)
     while ok:
         tag = step(state, ORDER, t_end, cap, cap_sanity, workers, cache, diag.append, jstate)
         rs._save(state_path, state)
@@ -479,7 +527,8 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description="Route 19m long run (modulus 6)")
     ap.add_argument("--out", required=True)
     ap.add_argument("--m1", default=None, help="copy of the gate cache mv2-slr-m1 (optional)")
-    ap.add_argument("--jstate", default=None, help="route-19j state.json for seeds (optional)")
+    ap.add_argument("--jstate", action="append", default=None,
+                    help="state.json of an earlier route for seeds (repeatable, optional)")
     ap.add_argument("--hours", type=float, default=18.0)
     ap.add_argument("--cap", type=int, default=900)
     ap.add_argument("--workers", type=int, default=4)
