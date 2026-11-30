@@ -1,9 +1,13 @@
 # SPDX-License-Identifier: Apache-2.0
 # Copyright 2026 Munim, Inc. (MV2, mv2@munimtech.com). Made with AI agents working in MV2's name.
-"""Route 19x (PREREG_rules_ag.md, amended in PREREG_rules_ah.md): turn a shifted Lonely Runner
-certificate (integer speeds, rational shifts) into a Lean 4 file whose main theorem says that at
-EVERY real time some runner is within delta of an integer, with delta < 1/(n+1), so the n runners
-violate the shifted Lonely Runner Conjecture.
+"""Route 19x (PREREG_rules_ag.md, amended in PREREG_rules_ah.md and PREREG_rules_ai.md): turn a
+shifted Lonely Runner certificate (integer speeds, rational shifts) into a Lean 4 file whose main
+theorem says that at EVERY real time some runner is within delta of an integer, with
+delta < 1/(n+1), so the n runners violate the shifted Lonely Runner Conjecture.
+
+Version 3 (2026-11-30): the generated file now ends with `#print axioms` of the main theorem, so
+the Lean log itself lists the trust base (native_decide adds the compiler to the kernel). The
+generic proof lean/SLRCover.lean version 3 fixes the one name Lean rejected in version 2.
 
 Version 2 (2026-11-30). Version 1 used the fixed radius delta = 1/81 for the 79-runner certificate;
 the publish gate showed that [0, 1) is NOT covered at 1/81 (first hole just after t = 1/160). The
@@ -11,6 +15,8 @@ certificate only promises an OPEN cover at 1/80. So version 2 computes, exactly,
 moment of the configuration,
     gap = max over t of min over runners of ||v t + s||,
 and uses delta = gap (a CLOSED cover at radius gap exists by definition of the maximum).
+For the 79-runner certificate this is gap = 82/6561 at t* = 6479/13122 (gate probe X1 and the
+Inspiron run, 2026-11-30), 1/524880 below 1/80.
 
 Exact gap. f(t) = min_i ||v_i t + s_i|| is piecewise linear and 1-periodic. f <= d everywhere iff
 the closed windows of radius d cover [0, 1) (greedy_chain). Bisection on d brings lo < gap <= hi
@@ -42,6 +48,7 @@ from fractions import Fraction as F
 HERE = os.path.dirname(os.path.abspath(__file__))
 CORE = os.path.join(HERE, "lean", "SLRCover.lean")
 CHUNK = 100
+VERSION = 3
 
 
 def load_cert(path):
@@ -238,6 +245,9 @@ def lean_text(runners, delta, chain, name, n, core_text):
         "",
         "end %s" % name,
         "",
+        "-- The trust base, printed into the Lean log (native_decide adds the compiler).",
+        "#print axioms %s.not_shifted_lonely" % name,
+        "",
     ]
     return "\n".join(lines)
 
@@ -249,7 +259,7 @@ def build(cert_path, delta, name, out_path, core_path=CORE, samples=5000):
     n, runners = load_cert(cert_path)
     bound = F(1, n + 1)
     rep = {"n": n, "distinct": len(set(v for v, _ in runners)) == n, "bound": str(bound),
-           "version": 2}
+           "version": VERSION}
     if delta is None or delta == "auto":
         if greedy_chain(runners, bound)[0] is None:
             rep.update(covered=False, delta="-", delta_below_bound=False, ok=False,

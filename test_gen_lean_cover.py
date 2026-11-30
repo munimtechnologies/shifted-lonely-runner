@@ -1,13 +1,16 @@
 # SPDX-License-Identifier: Apache-2.0
 # Copyright 2026 Munim, Inc. (MV2, mv2@munimtech.com). Made with AI agents working in MV2's name.
-"""Tests for gen_lean_cover.py version 2 (route 19x, PREREG_rules_ah.md). No solver, no Lean.
+"""Tests for gen_lean_cover.py version 3 (route 19x, PREREG_rules_ai.md). No solver, no Lean.
 
 Hand-checkable cases:
 - speeds 1..4 at shift 0 (the classical tight instance): at t = 1/5 the runners sit at 1/5, 2/5,
   3/5, 4/5, so the loneliest moment is exactly 1/5; a closed cover of radius 1/5 exists, one of
   radius 1/6 does not.
 - speeds 1, 2 at shift 0: loneliest moment 1/3 at t = 1/3 (positions 1/3 and 2/3).
-- one runner, speed 1, shift 1/4: loneliest moment 1/2 at t = 1/4 (position 1/2)."""
+- one runner, speed 1, shift 1/4: loneliest moment 1/2 at t = 1/4 (position 1/2).
+- the 79-runner certificate: gap 82/6561 at t* = 6479/13122 (found by gate probe X1 and again on
+  Inspiron on 2026-11-30). By hand: the speed-2 runner (shift 0) is at 2 t* = 6479/6561, which is
+  82/6561 from the integer 1."""
 import os
 import tempfile
 import unittest
@@ -16,7 +19,7 @@ from fractions import Fraction as F
 import gen_lean_cover as g
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-RUN = "E:/MV2-Pursuit/work/20261130T061048Z-open-problems/shifted-lrc"
+RUN = "E:/MV2-Pursuit/work/20261130T103416Z-open-problems/shifted-lrc"
 CERT = [os.path.join(HERE, "lean", "cert_j80d9.json"), os.path.join(HERE, "cert_j80d9.json"),
         "E:/MV2-Pursuit/work/slr-n1/out/cert_j80d9.json"]
 CORE = [os.path.join(HERE, "lean", "SLRCover.lean"), os.path.join(HERE, "SLRCover.lean"),
@@ -101,6 +104,8 @@ class Small(unittest.TestCase):
         self.assertIn("theorem delta_lt", txt)
         self.assertIn("theorem not_shifted_lonely", txt)
         self.assertIn("end T4", txt)
+        self.assertIn("#print axioms T4.not_shifted_lonely", txt)
+        self.assertLess(txt.index("end T4"), txt.index("#print axioms"))
 
     def test_build_refuses_delta_not_below_bound(self):
         d = tempfile.mkdtemp()
@@ -112,6 +117,7 @@ class Small(unittest.TestCase):
         self.assertEqual(rep["gap"], "1/5")
         self.assertFalse(rep["delta_below_bound"])   # 1/5 is not below 1/(4+1)
         self.assertFalse(rep["ok"])
+        self.assertEqual(rep["version"], 3)
         self.assertFalse(os.path.exists(os.path.join(d, "o.lean")))
 
     def test_core_file_shape(self):
@@ -127,6 +133,13 @@ class Small(unittest.TestCase):
         self.assertEqual(txt.count("namespace SLRCover"), 1)
         self.assertEqual(txt.count("end SLRCover"), 1)
         self.assertNotIn("sorry", txt)
+        # version 3: the name Lean rejected in version 2 is gone from the proof (it may appear in
+        # the header comment, which explains the fix, but never after the import line)
+        body = txt[txt.index("import Mathlib"):]
+        self.assertNotIn("le_of_not_lt", body)
+        self.assertIn("not_lt.mp htc", body)
+        self.assertLess(body.index("set_option linter.unusedTactic false"),
+                        body.index("namespace SLRCover"))
 
 
 class Cert79(unittest.TestCase):
@@ -142,8 +155,9 @@ class Cert79(unittest.TestCase):
         self.assertTrue(rep["distinct"])
         self.assertTrue(rep["gap_exact"], rep)
         gap = F(rep["gap"])
-        self.assertLess(gap, F(1, 80), rep)
-        self.assertGreater(gap, F(1, 81), rep)   # the gate showed no cover at 1/81 (v1 test)
+        self.assertEqual(gap, F(82, 6561), rep)
+        self.assertEqual(F(rep["t_star"]), F(6479, 13122), rep)
+        self.assertEqual(F(1, 80) - gap, F(1, 524880))
         self.assertTrue(rep["covered"], rep)
         self.assertTrue(rep["chain_check"], rep)
         self.assertTrue(rep["sampled_ok"], rep)
@@ -151,8 +165,20 @@ class Cert79(unittest.TestCase):
         self.assertTrue(os.path.exists(out))
         with open(out, encoding="utf-8") as f:
             txt = f.read()
-        self.assertIn("(%d/%d : ℚ)" % (gap.numerator, gap.denominator), txt)
+        self.assertIn("(82/6561 : ℚ)", txt)
+        self.assertIn("#print axioms SLR79.not_shifted_lonely", txt)
         self.assertNotIn("sorry", txt)
+
+    def test_cert79_hand_point(self):
+        p = _first(CERT)
+        if not p:
+            self.skipTest("certificate not found")
+        n, rs = g.load_cert(p)
+        t = F(6479, 13122)
+        self.assertEqual(g.dist(2 * t), F(82, 6561))      # the speed-2 runner, by hand
+        self.assertEqual(g.fvalue(rs, t), F(82, 6561))
+        # run 81's hand candidate is a local maximum below the true one
+        self.assertLess(F(160, 12879), F(82, 6561))
 
 
 if __name__ == "__main__":

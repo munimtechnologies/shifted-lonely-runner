@@ -3,8 +3,9 @@ SPDX-License-Identifier: Apache-2.0
 Copyright 2026 Munim, Inc. (MV2, mv2@munimtech.com). Made with AI agents working in MV2's name.
 
 Generic part of the Lean check of a shifted Lonely Runner covering certificate (route 19x,
-PREREG_rules_ag.md, amended in PREREG_rules_ah.md). gen_lean_cover.py copies this text verbatim to
-the top of the generated file and appends the instance (runners, segments) and the final theorems.
+PREREG_rules_ag.md, amended in PREREG_rules_ah.md and PREREG_rules_ai.md). gen_lean_cover.py copies
+this text verbatim to the top of the generated file and appends the instance (runners, segments)
+and the final theorems.
 
 A runner is a pair (v, s) of a speed v : ℕ and a shift s : ℚ; its position at time t is v t + s.
 A segment ⟨a, b, v, s, k⟩ claims: for every t in [a, b], |v t + s - k| ≤ δ. Since v t + s - k is
@@ -14,11 +15,15 @@ start at or before cur. At the end cur ≥ 1, so [0, 1) is covered (chain_sound)
 make the covering periodic with period 1 (covered_shift), so every real t is covered
 (covered_all).
 
-Version 2: each Bool check is `decide` of one proposition, unpacked with `of_decide_eq_true`
-(no reliance on how `simp` reassociates conjunctions); the period-1 step rewrites with an explicit
-cast identity.
+Version 3 (2026-11-30): the only error Lean reported on version 2 (Lean 4.37.0-rc1, Mathlib
+master 22acaf03) was the lemma name `le_of_not_lt`, which this Mathlib no longer has; the step
+now uses `not_lt.mp` with fallbacks. The two linters that flagged unused fallback tactics are
+switched off so that the log shows only real messages.
 -/
 import Mathlib
+
+set_option linter.unusedTactic false
+set_option linter.unreachableTactic false
 
 namespace SLRCover
 
@@ -112,7 +117,12 @@ theorem chain_sound (rs : List (ℕ × ℚ)) (δ : ℚ) :
     intro t h0 ht
     by_cases htc : t < (cur : ℝ)
     · exact hc t h0 htc
-    · have htc' : (cur : ℝ) ≤ t := le_of_not_lt htc
+    · have htc' : (cur : ℝ) ≤ t := by
+        first
+          | exact not_lt.mp htc
+          | exact le_of_not_gt htc
+          | (push_neg at htc; exact htc)
+          | linarith
       have hac' : (g.a : ℝ) ≤ (cur : ℝ) := by exact_mod_cast hac
       rcases le_total cur g.b with hcb | hbc
       · have hm : max cur g.b = g.b := max_eq_right hcb
