@@ -1,11 +1,20 @@
 # SPDX-License-Identifier: Apache-2.0
 # Copyright 2026 Munim, Inc. (MV2, mv2@munimtech.com). Made with AI agents working in MV2's name.
-"""Route 19x (PREREG_rules_ag.md, amended in PREREG_rules_ah.md and PREREG_rules_ai.md): turn a
-shifted Lonely Runner certificate (integer speeds, rational shifts) into a Lean 4 file whose main
-theorem says that at EVERY real time some runner is within delta of an integer, with
-delta < 1/(n+1), so the n runners violate the shifted Lonely Runner Conjecture.
+"""Route 19x (PREREG_rules_ag.md, amended in PREREG_rules_ah.md, PREREG_rules_ai.md,
+PREREG_rules_aj.md and RESULTS_rules_ai.md): turn a shifted Lonely Runner certificate (integer
+speeds, rational shifts) into a Lean 4 file whose main theorem says that at EVERY real time some
+runner is within delta of an integer, with delta < 1/(n+1), so the n runners violate the shifted
+Lonely Runner Conjecture.
 
-Version 3 (2026-11-30): the generated file now ends with `#print axioms` of the main theorem, so
+Version 4 (2026-11-30): two additions, nothing else changes.
+- --sharp-core PATH (lean/SLRSharp.lean): if the exact loneliest moment was found, the file gets a
+  second part AFTER the version-3 text: the generic sharpness lemmas, then sharp_ok, attained and
+  exact_gap, which prove in Lean that the loneliest moment is exactly delta (attained at t*).
+  The version-3 text is written first, byte for byte as before, so its sha256 can be checked on
+  the first bytes of the new file.
+- load_cert also reads the "runners": [[v, "s"], ...] form of cover_n079.json.
+
+Version 3 (2026-11-30): the generated file ends with `#print axioms` of the main theorem, so
 the Lean log itself lists the trust base (native_decide adds the compiler to the kernel). The
 generic proof lean/SLRCover.lean version 3 fixes the one name Lean rejected in version 2.
 
@@ -36,6 +45,7 @@ the Lean function chainOk does; sampled_gap() is a third, brute-force check at m
 The Lean file is lean/SLRCover.lean (generic soundness proof, copied verbatim) plus the instance.
 
 Usage: python gen_lean_cover.py CERT.json --name SLR79 --out SLR79.lean [--delta auto|p/q]
+       [--sharp-core lean/SLRSharp.lean]
 """
 import argparse
 import json
@@ -48,15 +58,20 @@ from fractions import Fraction as F
 HERE = os.path.dirname(os.path.abspath(__file__))
 CORE = os.path.join(HERE, "lean", "SLRCover.lean")
 CHUNK = 100
-VERSION = 3
+VERSION = 4
 
 
 def load_cert(path):
-    """(n, runners) from a certificate JSON with 'speeds' and 'shifts' (strings like '41/81')."""
+    """(n, runners) from a certificate JSON with 'speeds' and 'shifts' (strings like '41/81'),
+    or with 'runners' as a list of [speed, shift] pairs."""
     with open(path, encoding="utf-8") as f:
         d = json.load(f)
-    speeds = [int(v) for v in d["speeds"]]
-    shifts = [F(str(s)) for s in d["shifts"]]
+    if "speeds" in d:
+        speeds = [int(v) for v in d["speeds"]]
+        shifts = [F(str(s)) for s in d["shifts"]]
+    else:
+        speeds = [int(p[0]) for p in d["runners"]]
+        shifts = [F(str(p[1])) for p in d["runners"]]
     if len(speeds) != len(shifts):
         raise ValueError("speeds and shifts differ in length")
     return len(speeds), list(zip(speeds, shifts))
@@ -124,6 +139,18 @@ def dist(x):
 def fvalue(runners, t):
     """min over runners of ||v t + s|| at the rational time t (exact)."""
     return min(dist(v * t + s) for v, s in runners)
+
+
+def sharp_check(runners, t, d):
+    """Mirror of Lean's sharpOk: every runner has frac(x) >= d and 1 - frac(x) >= d."""
+    t = F(t)
+    d = F(d)
+    for v, s in runners:
+        x = v * t + F(s)
+        m = math.floor(x)
+        if not (d <= x - m and d <= m + 1 - x):
+            return False
+    return True
 
 
 def sampled_gap(runners, m=5000):
@@ -252,14 +279,58 @@ def lean_text(runners, delta, chain, name, n, core_text):
     return "\n".join(lines)
 
 
-def build(cert_path, delta, name, out_path, core_path=CORE, samples=5000):
+def sharp_text(name, t_star, gap, sharp_core_text):
+    """Second part (version 4): generic sharpness lemmas, then the instance theorems saying
+    that at t_star no runner is closer than gap, so the loneliest moment is exactly gap."""
+    gap = F(gap)
+    t_star = F(t_star)
+    d = qlit(gap)
+    t = qlit(t_star)
+    lines = [
+        "",
+        "-- Part 2 (gen_lean_cover.py version 4): the loneliest moment is attained.",
+        sharp_core_text.strip(),
+        "",
+        "namespace %s" % name,
+        "",
+        "open SLRSharp",
+        "",
+        "theorem sharp_ok : sharpOk runners %s %s = true := by native_decide" % (t, d),
+        "",
+        "/-- At t* = %d/%d every runner is at least %d/%d from every integer. -/" % (
+            t_star.numerator, t_star.denominator, gap.numerator, gap.denominator),
+        "theorem attained : ∀ p ∈ runners, ∀ k : ℤ,",
+        "    ((%s : ℚ) : ℝ) ≤ |(p.1 : ℝ) * ((%s : ℚ) : ℝ) + (p.2 : ℝ) - (k : ℝ)| :=" % (d, t),
+        "  sharp_sound runners _ _ sharp_ok",
+        "",
+        "/-- The loneliest moment of these runners is exactly %d/%d: every time is covered at" % (
+            gap.numerator, gap.denominator),
+        "that radius, and at t* no runner is closer. -/",
+        "theorem exact_gap :",
+        "    (∀ t : ℝ, ∃ p ∈ runners, ∃ k : ℤ,",
+        "      |(p.1 : ℝ) * t + (p.2 : ℝ) - (k : ℝ)| ≤ ((%s : ℚ) : ℝ)) ∧" % d,
+        "    (∃ t : ℝ, ∀ p ∈ runners, ∀ k : ℤ,",
+        "      ((%s : ℚ) : ℝ) ≤ |(p.1 : ℝ) * t + (p.2 : ℝ) - (k : ℝ)|) :=" % d,
+        "  ⟨cover, ⟨((%s : ℚ) : ℝ), attained⟩⟩" % t,
+        "",
+        "end %s" % name,
+        "",
+        "#print axioms %s.exact_gap" % name,
+        "",
+    ]
+    return "\n".join(lines)
+
+
+def build(cert_path, delta, name, out_path, core_path=CORE, samples=5000, sharp_core=None):
     """Returns a dict report; writes out_path only if every Python check passes.
-    delta is a Fraction, or None / "auto" for the exact gap."""
+    delta is a Fraction, or None / "auto" for the exact gap. With sharp_core (a path to
+    lean/SLRSharp.lean) and an exact gap, part 2 (sharpness) is appended."""
     t0 = time.time()
     n, runners = load_cert(cert_path)
     bound = F(1, n + 1)
     rep = {"n": n, "distinct": len(set(v for v, _ in runners)) == n, "bound": str(bound),
            "version": VERSION}
+    ex = None
     if delta is None or delta == "auto":
         if greedy_chain(runners, bound)[0] is None:
             rep.update(covered=False, delta="-", delta_below_bound=False, ok=False,
@@ -290,10 +361,20 @@ def build(cert_path, delta, name, out_path, core_path=CORE, samples=5000):
     rep["sampled_ok"] = sg is None or sg <= delta
     good = rep["distinct"] and rep["delta_below_bound"] and rep["chain_check"] and rep["sampled_ok"]
     rep["ok"] = good
+    sharp = False
+    if sharp_core:
+        sharp = bool(ex is not None and ex["exact"] and sharp_check(runners, ex["t_star"], delta))
+        rep["sharp"] = sharp
+        rep["sharp_check"] = sharp
     if good and out_path:
         with open(core_path, encoding="utf-8") as f:
             core = f.read()
         text = lean_text(runners, delta, chain, name, n, core)
+        rep["part1_chars"] = len(text)
+        if sharp:
+            with open(sharp_core, encoding="utf-8") as f:
+                score = f.read()
+            text = text + sharp_text(name, ex["t_star"], delta, score)
         with open(out_path, "w", encoding="utf-8", newline="\n") as f:
             f.write(text)
         rep["out"] = out_path
@@ -309,11 +390,15 @@ def main(argv=None):
     ap.add_argument("--name", default="SLR79")
     ap.add_argument("--out", default="SLR79.lean")
     ap.add_argument("--core", default=CORE)
+    ap.add_argument("--sharp-core", default=None,
+                    help="lean/SLRSharp.lean: also prove in Lean that the gap is attained")
     ap.add_argument("--samples", type=int, default=5000)
     a = ap.parse_args(argv)
     delta = None if a.delta == "auto" else F(a.delta)
-    rep = build(a.cert, delta, a.name, a.out, a.core, a.samples)
+    rep = build(a.cert, delta, a.name, a.out, a.core, a.samples, a.sharp_core)
     print(json.dumps(rep, sort_keys=True))
+    if a.sharp_core and not rep.get("sharp"):
+        return 2
     return 0 if rep.get("ok") else 1
 
 
