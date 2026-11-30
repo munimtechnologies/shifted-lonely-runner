@@ -1,0 +1,12 @@
+Running as unit: run-p564648-i570127.scope; invocation ID: 6ac3bdacfe8a40d6a7bc6883186720d5
+'SLR79.not_shifted_lonely' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ SLR79.chain_ok._native.native_decide.ax_1_1,
+ SLR79.runners_nodup._native.native_decide.ax_1_1,
+ SLR79.runners_pos._native.native_decide.ax_1_1]
+
+real	7m39.803s
+user	2m48.052s
+sys	0m17.186s
+lean_exit=0
