@@ -35,6 +35,10 @@ kernel. No `sorry`.
 - [gen_lean_cover.py](gen_lean_cover.py) (Python standard library only) builds the segments from
   the certificate with exact fractions, finds the exact loneliest moment by bisection, and writes
   the Lean file. It printed: gap 82/6561 at t = 6479/13122, 3,443 segments.
+- Version 4 of the generator can append a second part
+  ([lean/SLRSharp.lean](lean/SLRSharp.lean) plus three instance theorems) that proves the
+  loneliest moment is attained: at t* no runner is closer than the gap to any integer. See
+  "In progress" below.
 
 ## Reproduce
 
@@ -54,13 +58,15 @@ cert_j80d9.json has the same 79 speeds as [cover_n079.json](cover_n079.json), th
 certificate. After shifting time by 1/2 (which adds 1/2 to the starting point of each odd speed
 and changes nothing for even speeds), the two agree in every starting point except speed 32
 (-1/81 here, -3/162 in cover_n079.json). cover_n079.json itself rests on four exact Python
-checkers and has not been put through Lean.
+checkers and has not been put through Lean yet (pre-registered, see below).
 
-## Not yet proved in Lean
+## In progress
 
-- That 82/6561 is attained (sharpness); checked in Python only. A Lean tail that proves it,
-  [lean/SLR79SharpTail.lean](lean/SLR79SharpTail.lean), is pre-registered in
-  [PREREG_rules_aj.md](PREREG_rules_aj.md) and has not been run through Lean yet.
+- **Sharpness (the loneliest moment is exactly 82/6561).** The first try (tail version 1,
+  2026-11-30) failed on one lemma name (`le_or_lt`) in the general lemma far_of_floor. Lean's
+  evaluator did confirm the finite check (`sharp_ok`: at t* = 6479/13122 all 79 runners are at
+  least 82/6561 from every integer). Graded in [RESULTS_rules_ai.md](RESULTS_rules_ai.md), which
+  also pre-registers the second try (tail version 2) and the Lean check of cover_n079.json.
 - A kernel-only proof without `native_decide`.
 
 Related: the shifted counterexamples for 18 to 57 runners are Lean-checked, with exact maxima, in

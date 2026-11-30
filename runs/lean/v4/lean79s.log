@@ -1,0 +1,20 @@
+Running as unit: run-p611703-i605442.scope; invocation ID: f23c08ee5cca4b12b5ecc74efa7340a0
+'SLR79.not_shifted_lonely' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ SLR79.chain_ok._native.native_decide.ax_1_1,
+ SLR79.runners_nodup._native.native_decide.ax_1_1,
+ SLR79.runners_pos._native.native_decide.ax_1_1]
+SLR79S.lean:3872:9: error(lean.unknownIdentifier): Unknown identifier `le_or_lt`
+SLR79S.lean:3872:29: error: Tactic `rcases` failed: `x✝ : ?m.37` is not an inductive datatype
+'SLR79.exact_gap' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound,
+ SLR79.chain_ok._native.native_decide.ax_1_1,
+ SLR79.sharp_ok._native.native_decide.ax_1_1]
+
+real	5m56.529s
+user	2m52.593s
+sys	0m18.707s
+lean_exit=1
