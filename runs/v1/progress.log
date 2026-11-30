@@ -1,0 +1,5 @@
+2026-11-30T06:11:22Z START pysat=True preinstalled src=25 tags=h80d405,h75d2025,h90d405,h64g2d405 cores=h75d2025,h90d405,h60d405 cap=14400 hours=30.0
+2026-11-30T06:12:55Z V h80d405 SANE orig=FOUND cls=112 cnf=709/11621 solve=-s win=- xcheck=112/112 same | rule_violations=0 units_g1=SAT units_g2=UNSAT
+2026-11-30T08:18:38Z V h75d2025 UNSAT orig=INFEASIBLE cls=113 cnf=757/11978 solve=7461.4s win=cadical195 xcheck=113/113 same | re-confirmed
+2026-11-30T08:38:59Z V h90d405 UNSAT orig=INFEASIBLE cls=132 cnf=734/12764 solve=1139.9s win=cadical195 xcheck=132/132 same | re-confirmed
+2026-11-30T08:53:54Z V h64g2d405 UNSAT orig=INFEASIBLE cls=114 cnf=634/9855 solve=820.2s win=cadical195 xcheck=114/114 same | re-confirmed

@@ -1,0 +1,88 @@
+Running as unit: run-p519221-i514475.scope; invocation ID: 063df4e2729749a198c7194cf41852f6
+SLR79.lean:54:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+SLR79.lean:55:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+SLR79.lean:54:6: warning: Unused tactic linter: `(unfold segOk at h; exact of_decide_eq_true h)` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+SLR79.lean:55:6: warning: Unused tactic linter: `simpa [segOk] using h` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+SLR79.lean:61:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+SLR79.lean:61:6: warning: Unused tactic linter: `simpa [chainOk] using h` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+SLR79.lean:69:8: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+SLR79.lean:74:8: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+SLR79.lean:69:8: warning: Unused tactic linter: `simpa only [chainOk] using h` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+SLR79.lean:74:8: warning: Unused tactic linter: `(simp only [Bool.and_eq_true] at h'; exact h')` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+SLR79.lean:84:8: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+SLR79.lean:88:8: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+SLR79.lean:84:8: warning: Unused tactic linter: `(have h1' := (Rat.cast_le (K := ℝ)).mpr h1; push_cast at h1'; linarith)` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+SLR79.lean:88:8: warning: Unused tactic linter: `(have h4' := (Rat.cast_le (K := ℝ)).mpr h4; push_cast at h4'; linarith)` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+SLR79.lean:115:35: error(lean.unknownIdentifier): Unknown identifier `le_of_not_lt`
+SLR79.lean:136:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+SLR79.lean:137:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+SLR79.lean:136:6: warning: Unused tactic linter: `(rw [← e] at hk; exact hk)` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+SLR79.lean:137:6: warning: Unused tactic linter: `(convert hk using 2; push_cast; ring)` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+SLR79.lean:3798:16: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+SLR79.lean:3798:25: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+SLR79.lean:3798:16: warning: Unused tactic linter: `decide` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+SLR79.lean:3798:25: warning: Unused tactic linter: `native_decide` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+SLR79.lean:3813:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+SLR79.lean:3815:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+SLR79.lean:3813:6: warning: Unused tactic linter: `(
+  have h : (82 / 6561 : ℚ) < 1 / ((79 : ℚ) + 1) := by norm_num
+  exact_mod_cast h)` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+SLR79.lean:3815:6: warning: Unused tactic linter: `(
+  have h : (82 / 6561 : ℚ) < 1 / ((79 : ℚ) + 1) := by norm_num
+  have h' := (Rat.cast_lt (K := ℝ)).mpr h
+  push_cast at h' ⊢
+  linarith)` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+real 505.203 s  user 180.812 s  sys 17.339 s
+lean_exit=1
