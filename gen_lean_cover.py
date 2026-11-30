@@ -1,22 +1,29 @@
 # SPDX-License-Identifier: Apache-2.0
 # Copyright 2026 Munim, Inc. (MV2, mv2@munimtech.com). Made with AI agents working in MV2's name.
 """Route 19x (PREREG_rules_ag.md, amended in PREREG_rules_ah.md, PREREG_rules_ai.md,
-PREREG_rules_aj.md and RESULTS_rules_ai.md): turn a shifted Lonely Runner certificate (integer
-speeds, rational shifts) into a Lean 4 file whose main theorem says that at EVERY real time some
-runner is within delta of an integer, with delta < 1/(n+1), so the n runners violate the shifted
-Lonely Runner Conjecture.
+PREREG_rules_aj.md, RESULTS_rules_ai.md and PREREG_rules_ak.md): turn a shifted Lonely Runner
+certificate (integer speeds, rational shifts) into a Lean 4 file whose main theorem says that at
+EVERY real time some runner is within delta of an integer, with delta < 1/(n+1), so the n runners
+violate the shifted Lonely Runner Conjecture.
 
-Version 4 (2026-11-30): two additions, nothing else changes.
-- --sharp-core PATH (lean/SLRSharp.lean): if the exact loneliest moment was found, the file gets a
-  second part AFTER the version-3 text: the generic sharpness lemmas, then sharp_ok, attained and
-  exact_gap, which prove in Lean that the loneliest moment is exactly delta (attained at t*).
-  The version-3 text is written first, byte for byte as before, so its sha256 can be checked on
-  the first bytes of the new file.
-- load_cert also reads the "runners": [[v, "s"], ...] form of cover_n079.json.
+Version 5 (2026-11-30): one addition, nothing else changes.
+- --kernel: every finite check (chain_ok, runners_nodup, runners_pos and, with --sharp-core,
+  sharp_ok) is proved by `decide +kernel` instead of `native_decide`, each under
+  `set_option maxHeartbeats 0 in` and `set_option maxRecDepth 1000000 in`. The proof text
+  (lean/SLRCover.lean, lean/SLRSharp.lean, the instance theorems) is otherwise identical. Then the
+  trust base is Lean's kernel alone: `#print axioms` should list only propext, Classical.choice
+  and Quot.sound, the standard set that Callens's Lean check of n = 63 (Zenodo 24051700) and the
+  Lean proofs for 18..57 (solved-conjectures PR #755) meet. Without --kernel the output is byte
+  for byte the version-4 output.
+
+Version 4 (2026-11-30): --sharp-core PATH (lean/SLRSharp.lean) appends, after the version-3 text,
+the generic sharpness lemmas and the instance theorems sharp_ok, attained and exact_gap, which
+prove in Lean that the loneliest moment is exactly delta (attained at t*); load_cert also reads
+the "runners": [[v, "s"], ...] form of cover_n079.json.
 
 Version 3 (2026-11-30): the generated file ends with `#print axioms` of the main theorem, so
-the Lean log itself lists the trust base (native_decide adds the compiler to the kernel). The
-generic proof lean/SLRCover.lean version 3 fixes the one name Lean rejected in version 2.
+the Lean log itself lists the trust base. The generic proof lean/SLRCover.lean version 3 fixes the
+one name Lean rejected in version 2.
 
 Version 2 (2026-11-30). Version 1 used the fixed radius delta = 1/81 for the 79-runner certificate;
 the publish gate showed that [0, 1) is NOT covered at 1/81 (first hole just after t = 1/160). The
@@ -45,7 +52,7 @@ the Lean function chainOk does; sampled_gap() is a third, brute-force check at m
 The Lean file is lean/SLRCover.lean (generic soundness proof, copied verbatim) plus the instance.
 
 Usage: python gen_lean_cover.py CERT.json --name SLR79 --out SLR79.lean [--delta auto|p/q]
-       [--sharp-core lean/SLRSharp.lean]
+       [--sharp-core lean/SLRSharp.lean] [--kernel]
 """
 import argparse
 import json
@@ -58,7 +65,11 @@ from fractions import Fraction as F
 HERE = os.path.dirname(os.path.abspath(__file__))
 CORE = os.path.join(HERE, "lean", "SLRCover.lean")
 CHUNK = 100
-VERSION = 4
+VERSION = 5
+
+# Version 5, --kernel: the prefix put before every finite-check theorem, and its tactic.
+KERNEL_PREFIX = ["set_option maxHeartbeats 0 in", "set_option maxRecDepth 1000000 in"]
+KERNEL_TAC = "decide +kernel"
 
 
 def load_cert(path):
@@ -209,8 +220,17 @@ def qlit(x):
     return "(%d/%d : ℚ)" % (x.numerator, x.denominator)
 
 
-def lean_text(runners, delta, chain, name, n, core_text):
-    """The instance file: core text, then runners, segments and the final theorems."""
+def _check(theorem_line, kernel):
+    """Lines of one finite-check theorem: version 4 form (native_decide) or, with kernel, the
+    same statement under the version-5 prefix, proved by decide +kernel."""
+    if not kernel:
+        return [theorem_line + " := by native_decide"]
+    return KERNEL_PREFIX + [theorem_line + " := by " + KERNEL_TAC]
+
+
+def lean_text(runners, delta, chain, name, n, core_text, kernel=False):
+    """The instance file: core text, then runners, segments and the final theorems.
+    With kernel=False the text is exactly the version-4 text."""
     delta = F(delta)
     d = "(%d/%d : ℚ)" % (delta.numerator, delta.denominator)
     lines = [core_text.rstrip(), "", "namespace %s" % name, "", "open SLRCover", ""]
@@ -231,15 +251,17 @@ def lean_text(runners, delta, chain, name, n, core_text):
     lines.append("/-- %d segments covering [0, 1). -/" % len(chain))
     lines.append("def segs : List Seg := " + " ++ ".join(names))
     lines.append("")
+    lines += _check("theorem chain_ok : chainOk runners %s 0 segs = true" % d, kernel)
     lines += [
-        "theorem chain_ok : chainOk runners %s 0 segs = true := by native_decide" % d,
         "",
         "theorem runners_length : runners.length = %d := by" % n,
-        "  first | rfl | decide | native_decide",
+        "  first | rfl | decide" if kernel else "  first | rfl | decide | native_decide",
         "",
-        "theorem runners_nodup : (runners.map Prod.fst).Nodup := by native_decide",
-        "",
-        "theorem runners_pos : ∀ p ∈ runners, 0 < p.1 := by native_decide",
+    ]
+    lines += _check("theorem runners_nodup : (runners.map Prod.fst).Nodup", kernel)
+    lines.append("")
+    lines += _check("theorem runners_pos : ∀ p ∈ runners, 0 < p.1", kernel)
+    lines += [
         "",
         "/-- At every real time some runner is within %d/%d of an integer. -/" % (
             delta.numerator, delta.denominator),
@@ -272,16 +294,21 @@ def lean_text(runners, delta, chain, name, n, core_text):
         "",
         "end %s" % name,
         "",
-        "-- The trust base, printed into the Lean log (native_decide adds the compiler).",
-        "#print axioms %s.not_shifted_lonely" % name,
-        "",
     ]
+    if kernel:
+        lines.append("-- The trust base, printed into the Lean log (finite checks by the kernel "
+                     "alone).")
+    else:
+        lines.append("-- The trust base, printed into the Lean log (native_decide adds the "
+                     "compiler).")
+    lines += ["#print axioms %s.not_shifted_lonely" % name, ""]
     return "\n".join(lines)
 
 
-def sharp_text(name, t_star, gap, sharp_core_text):
+def sharp_text(name, t_star, gap, sharp_core_text, kernel=False):
     """Second part (version 4): generic sharpness lemmas, then the instance theorems saying
-    that at t_star no runner is closer than gap, so the loneliest moment is exactly gap."""
+    that at t_star no runner is closer than gap, so the loneliest moment is exactly gap.
+    With kernel=False the text is exactly the version-4 text."""
     gap = F(gap)
     t_star = F(t_star)
     d = qlit(gap)
@@ -295,7 +322,9 @@ def sharp_text(name, t_star, gap, sharp_core_text):
         "",
         "open SLRSharp",
         "",
-        "theorem sharp_ok : sharpOk runners %s %s = true := by native_decide" % (t, d),
+    ]
+    lines += _check("theorem sharp_ok : sharpOk runners %s %s = true" % (t, d), kernel)
+    lines += [
         "",
         "/-- At t* = %d/%d every runner is at least %d/%d from every integer. -/" % (
             t_star.numerator, t_star.denominator, gap.numerator, gap.denominator),
@@ -321,15 +350,17 @@ def sharp_text(name, t_star, gap, sharp_core_text):
     return "\n".join(lines)
 
 
-def build(cert_path, delta, name, out_path, core_path=CORE, samples=5000, sharp_core=None):
+def build(cert_path, delta, name, out_path, core_path=CORE, samples=5000, sharp_core=None,
+          kernel=False):
     """Returns a dict report; writes out_path only if every Python check passes.
     delta is a Fraction, or None / "auto" for the exact gap. With sharp_core (a path to
-    lean/SLRSharp.lean) and an exact gap, part 2 (sharpness) is appended."""
+    lean/SLRSharp.lean) and an exact gap, part 2 (sharpness) is appended. With kernel, every
+    finite check is proved by decide +kernel (version 5)."""
     t0 = time.time()
     n, runners = load_cert(cert_path)
     bound = F(1, n + 1)
     rep = {"n": n, "distinct": len(set(v for v, _ in runners)) == n, "bound": str(bound),
-           "version": VERSION}
+           "version": VERSION, "kernel": bool(kernel)}
     ex = None
     if delta is None or delta == "auto":
         if greedy_chain(runners, bound)[0] is None:
@@ -369,16 +400,18 @@ def build(cert_path, delta, name, out_path, core_path=CORE, samples=5000, sharp_
     if good and out_path:
         with open(core_path, encoding="utf-8") as f:
             core = f.read()
-        text = lean_text(runners, delta, chain, name, n, core)
+        text = lean_text(runners, delta, chain, name, n, core, kernel=kernel)
         rep["part1_chars"] = len(text)
         if sharp:
             with open(sharp_core, encoding="utf-8") as f:
                 score = f.read()
-            text = text + sharp_text(name, ex["t_star"], delta, score)
+            text = text + sharp_text(name, ex["t_star"], delta, score, kernel=kernel)
         with open(out_path, "w", encoding="utf-8", newline="\n") as f:
             f.write(text)
         rep["out"] = out_path
         rep["lean_lines"] = text.count("\n") + 1
+        rep["native_decide_uses"] = text.count("by native_decide")
+        rep["kernel_decide_uses"] = text.count("by " + KERNEL_TAC)
     rep["seconds"] = round(time.time() - t0, 2)
     return rep
 
@@ -392,10 +425,12 @@ def main(argv=None):
     ap.add_argument("--core", default=CORE)
     ap.add_argument("--sharp-core", default=None,
                     help="lean/SLRSharp.lean: also prove in Lean that the gap is attained")
+    ap.add_argument("--kernel", action="store_true",
+                    help="prove every finite check by decide +kernel (no native_decide)")
     ap.add_argument("--samples", type=int, default=5000)
     a = ap.parse_args(argv)
     delta = None if a.delta == "auto" else F(a.delta)
-    rep = build(a.cert, delta, a.name, a.out, a.core, a.samples, a.sharp_core)
+    rep = build(a.cert, delta, a.name, a.out, a.core, a.samples, a.sharp_core, a.kernel)
     print(json.dumps(rep, sort_keys=True))
     if a.sharp_core and not rep.get("sharp"):
         return 2

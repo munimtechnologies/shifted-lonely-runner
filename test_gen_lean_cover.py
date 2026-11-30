@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: Apache-2.0
 # Copyright 2026 Munim, Inc. (MV2, mv2@munimtech.com). Made with AI agents working in MV2's name.
-"""Tests for gen_lean_cover.py version 4 (route 19x, RESULTS_rules_ai.md). No solver, no Lean.
+"""Tests for gen_lean_cover.py version 5 (route 19x, PREREG_rules_ak.md). No solver, no Lean.
 
 Hand-checkable cases:
 - speeds 1..4 at shift 0 (the classical tight instance): at t = 1/5 the runners sit at 1/5, 2/5,
@@ -15,8 +15,13 @@ Hand-checkable cases:
   cert_j80d9.json except the speed-32 runner (odd speeds gain 1/2, even speeds nothing). So at
   t = 6479/13122 + 1/2 = 6520/6561 its runners match cert_j80d9's at t* except speed 32, which
   sits at 32 t + 53/54 = 10255/13122 (mod 1), distance 2867/13122 > 82/6561. Hence its value
-  there is exactly 82/6561 and its loneliest moment is at least 82/6561. Whether it is exactly
-  82/6561 is what the generator decides (pre-registered in RESULTS_rules_ai.md)."""
+  there is exactly 82/6561 and its loneliest moment is at least 82/6561.
+
+Version 5 (--kernel): the kernel text must be the version-4 text with exactly these changes:
+each finite-check theorem (chain_ok, runners_nodup, runners_pos, sharp_ok) gets the two
+set_option lines in front and `by decide +kernel` instead of `by native_decide`; runners_length
+loses its native_decide fallback; the trust-base comment says the kernel alone. test_kernel_*
+undo these edits and compare with the version-4 text byte for byte."""
 import os
 import tempfile
 import unittest
@@ -38,10 +43,20 @@ SHARP = [os.path.join(HERE, "lean", "SLRSharp.lean"), os.path.join(HERE, "SLRSha
 TIGHT4 = [(1, F(0)), (2, F(0)), (3, F(0)), (4, F(0))]
 TWO = [(1, F(0)), (2, F(0))]
 ONE = [(1, F(1, 4))]
+PREFIX = "set_option maxHeartbeats 0 in\nset_option maxRecDepth 1000000 in\n"
 
 
 def _first(paths):
     return next((p for p in paths if os.path.exists(p)), None)
+
+
+def undo_kernel(txt):
+    """The version-4 text that a version-5 kernel text was made from (see the module doc)."""
+    txt = txt.replace(PREFIX, "")
+    txt = txt.replace(":= by decide +kernel", ":= by native_decide")
+    txt = txt.replace("  first | rfl | decide\n", "  first | rfl | decide | native_decide\n")
+    txt = txt.replace("(finite checks by the kernel alone).", "(native_decide adds the compiler).")
+    return txt
 
 
 class Small(unittest.TestCase):
@@ -126,7 +141,9 @@ class Small(unittest.TestCase):
         chain, _ = g.greedy_chain(TIGHT4, F(1, 5))
         txt = g.lean_text(TIGHT4, F(1, 5), chain, "T4", 4, "import Mathlib\n")
         self.assertTrue(txt.startswith("import Mathlib"))
-        self.assertIn("native_decide", txt)
+        self.assertEqual(txt.count("by native_decide"), 3)
+        self.assertNotIn("decide +kernel", txt)
+        self.assertNotIn("set_option maxHeartbeats", txt)
         segs = [ln for ln in txt.split("\n") if ln.startswith("  ⟨")]
         self.assertEqual(len(segs), len(chain))
         self.assertIn("(1/5 : ℚ)", txt)
@@ -150,17 +167,44 @@ class Small(unittest.TestCase):
         self.assertLess(txt.index("end T4"), txt.index("#print axioms T4.exact_gap"))
         self.assertNotIn("sorry", txt)
 
+    def test_kernel_lean_text(self):
+        chain, _ = g.greedy_chain(TIGHT4, F(1, 5))
+        v4 = g.lean_text(TIGHT4, F(1, 5), chain, "T4", 4, "import Mathlib\n")
+        k = g.lean_text(TIGHT4, F(1, 5), chain, "T4", 4, "import Mathlib\n", kernel=True)
+        self.assertNotIn("native_decide", k)
+        self.assertEqual(k.count("by decide +kernel"), 3)
+        self.assertEqual(k.count(PREFIX), 3)
+        for thm in ("theorem chain_ok", "theorem runners_nodup", "theorem runners_pos"):
+            i = k.index(thm)
+            self.assertTrue(k[:i].endswith(PREFIX), thm)
+            line = k[i:k.index("\n", i)]
+            self.assertTrue(line.endswith(":= by decide +kernel"), line)
+        self.assertIn("theorem runners_length : runners.length = 4 := by\n  first | rfl | decide\n",
+                      k)
+        self.assertIn("#print axioms T4.not_shifted_lonely", k)
+        self.assertEqual(undo_kernel(k), v4)
+
+    def test_kernel_sharp_text(self):
+        core = "namespace SLRSharp\nend SLRSharp\n"
+        v4 = g.sharp_text("T4", F(1, 5), F(1, 5), core)
+        k = g.sharp_text("T4", F(1, 5), F(1, 5), core, kernel=True)
+        self.assertIn(PREFIX + "theorem sharp_ok : sharpOk runners (1/5 : ℚ) (1/5 : ℚ) = true "
+                      ":= by decide +kernel", k)
+        self.assertNotIn("native_decide", k)
+        self.assertEqual(undo_kernel(k), v4)
+
     def test_build_refuses_delta_not_below_bound(self):
         d = tempfile.mkdtemp()
         p = os.path.join(d, "c.json")
         with open(p, "w", encoding="utf-8") as f:
             f.write('{"speeds": [1, 2, 3, 4], "shifts": ["0", "0", "0", "0"]}')
-        rep = g.build(p, None, "T4", os.path.join(d, "o.lean"), samples=200)
+        rep = g.build(p, None, "T4", os.path.join(d, "o.lean"), samples=200, kernel=True)
         self.assertTrue(rep["covered"])
         self.assertEqual(rep["gap"], "1/5")
         self.assertFalse(rep["delta_below_bound"])   # 1/5 is not below 1/(4+1)
         self.assertFalse(rep["ok"])
-        self.assertEqual(rep["version"], 4)
+        self.assertEqual(rep["version"], 5)
+        self.assertTrue(rep["kernel"])
         self.assertFalse(os.path.exists(os.path.join(d, "o.lean")))
 
     def test_core_file_shape(self):
@@ -176,6 +220,8 @@ class Small(unittest.TestCase):
         self.assertEqual(txt.count("namespace SLRCover"), 1)
         self.assertEqual(txt.count("end SLRCover"), 1)
         self.assertNotIn("sorry", txt)
+        self.assertNotIn("native_decide", txt)
+        self.assertNotIn(PREFIX, txt)
         body = txt[txt.index("import Mathlib"):]
         self.assertNotIn("le_of_not_lt", body)
         self.assertIn("not_lt.mp htc", body)
@@ -192,6 +238,8 @@ class Small(unittest.TestCase):
         self.assertEqual(txt.count("namespace SLRSharp"), 1)
         self.assertEqual(txt.count("end SLRSharp"), 1)
         self.assertNotIn("sorry", txt)
+        self.assertNotIn("by native_decide", txt)
+        self.assertNotIn(":= by decide +kernel", txt)
         body = txt[txt.index("namespace SLRSharp"):]
         self.assertNotIn("le_or_lt", body)    # the name Lean rejected in tail version 1
         self.assertIn("by_cases hk : k ≤ ⌊x⌋", body)
@@ -219,6 +267,9 @@ class Cert79(unittest.TestCase):
         self.assertTrue(rep["sampled_ok"], rep)
         self.assertTrue(rep["ok"], rep)
         self.assertTrue(rep["sharp"], rep)
+        self.assertFalse(rep["kernel"])
+        self.assertEqual(rep["native_decide_uses"], 4)
+        self.assertEqual(rep["kernel_decide_uses"], 0)
         with open(out, encoding="utf-8") as f:
             txt = f.read()
         # part 1 is the version-3 text, unchanged, at the start of the file
@@ -261,15 +312,19 @@ class CoverN079(unittest.TestCase):
         self.assertEqual(g.dist(32 * t + F(53, 54)), F(2867, 13122))
         self.assertEqual(g.fvalue(rs, t), F(82, 6561))
 
-    def test_n079_exact_gap_and_sharp(self):
+    def test_n079_kernel_file(self):
+        """The file the kernel-only Lean run checks (PREREG_rules_ak.md, K-G1): cover_n079.json,
+        exact gap, sharpness part, every finite check by decide +kernel, and otherwise the
+        version-4 text byte for byte."""
         p = _first(N079)
         core = _first(CORE)
         sc = _first(SHARP)
         if not p or not core or not sc:
             self.skipTest("cover_n079.json, lean/SLRCover.lean or lean/SLRSharp.lean not found")
         d = tempfile.mkdtemp()
-        out = os.path.join(d, "SLR79P.lean")
-        rep = g.build(p, None, "SLR79P", out, core_path=core, samples=1000, sharp_core=sc)
+        out = os.path.join(d, "SLR79K.lean")
+        rep = g.build(p, None, "SLR79K", out, core_path=core, samples=1000, sharp_core=sc,
+                      kernel=True)
         self.assertEqual(rep["n"], 79)
         self.assertTrue(rep["gap_exact"], rep)
         gap = F(rep["gap"])
@@ -277,7 +332,21 @@ class CoverN079(unittest.TestCase):
         self.assertLess(gap, F(1, 80), rep)
         self.assertTrue(rep["ok"], rep)
         self.assertTrue(rep["sharp"], rep)
-        self.assertTrue(os.path.exists(out))
+        self.assertTrue(rep["kernel"])
+        self.assertEqual(rep["native_decide_uses"], 0, rep)
+        self.assertEqual(rep["kernel_decide_uses"], 4, rep)
+        with open(out, encoding="utf-8") as f:
+            k = f.read()
+        n, rs = g.load_cert(p)
+        chain, _ = g.greedy_chain(rs, gap)
+        with open(core, encoding="utf-8") as f:
+            v4 = g.lean_text(rs, gap, chain, "SLR79K", n, f.read())
+        with open(sc, encoding="utf-8") as f:
+            v4 += g.sharp_text("SLR79K", F(rep["t_star"]), gap, f.read())
+        self.assertEqual(undo_kernel(k), v4)
+        self.assertIn("#print axioms SLR79K.not_shifted_lonely", k)
+        self.assertIn("#print axioms SLR79K.exact_gap", k)
+        self.assertNotIn("sorry", k)
 
 
 if __name__ == "__main__":

@@ -37,8 +37,9 @@ kernel. No `sorry`.
   the Lean file. It printed: gap 82/6561 at t = 6479/13122, 3,443 segments.
 - Version 4 of the generator can append a second part
   ([lean/SLRSharp.lean](lean/SLRSharp.lean) plus three instance theorems) that proves the
-  loneliest moment is attained: at t* no runner is closer than the gap to any integer. See
-  "In progress" below.
+  loneliest moment is attained: at t* no runner is closer than the gap to any integer.
+- Version 5 adds `--kernel`: every finite check is proved by `decide +kernel` instead of
+  `native_decide`, so only Lean's kernel is trusted. The proof text is otherwise the same.
 
 ## Reproduce
 
@@ -58,7 +59,7 @@ cert_j80d9.json has the same 79 speeds as [cover_n079.json](cover_n079.json), th
 certificate. After shifting time by 1/2 (which adds 1/2 to the starting point of each odd speed
 and changes nothing for even speeds), the two agree in every starting point except speed 32
 (-1/81 here, -3/162 in cover_n079.json). cover_n079.json itself rests on four exact Python
-checkers and has not been put through Lean yet (pre-registered, see below).
+checkers and has not been through Lean yet (pre-registered, see below).
 
 ## In progress
 
@@ -67,8 +68,19 @@ checkers and has not been put through Lean yet (pre-registered, see below).
   evaluator did confirm the finite check (`sharp_ok`: at t* = 6479/13122 all 79 runners are at
   least 82/6561 from every integer). Graded in [RESULTS_rules_ai.md](RESULTS_rules_ai.md), which
   also pre-registers the second try (tail version 2) and the Lean check of cover_n079.json.
-- A kernel-only proof without `native_decide`.
+- **Kernel only, no `native_decide`** ([PREREG_rules_ak.md](PREREG_rules_ak.md)): the published
+  cover_n079.json, cover and sharpness, every finite check by `decide +kernel`
+  ([runs/lean/v6/run6k.sh](runs/lean/v6/run6k.sh)).
 
-Related: the shifted counterexamples for 18 to 57 runners are Lean-checked, with exact maxima, in
-[1337isnot1337/solved-conjectures PR #755](https://github.com/1337isnot1337/solved-conjectures/pull/755)
-(we have not used or copied its code).
+## Related work, and a correction
+
+- The shifted counterexamples for 18 to 57 runners are Lean-checked, with exact maxima, in
+  [1337isnot1337/solved-conjectures PR #755](https://github.com/1337isnot1337/solved-conjectures/pull/755).
+- Xavier Callens's n = 63 counterexample ([Zenodo 24051700](https://zenodo.org/records/24051700),
+  8 Nov 2026) comes with a Lean check of its covering statement under Lean 4.34.1 that uses only
+  the standard axioms, as its record describes. So n = 63 had a kernel-checked Lean proof
+  before our n = 79 had any. Some of our earlier run notes and progress summaries called ours
+  "the first machine-checked case in 58..94"; that was wrong, and is corrected in
+  [PREREG_rules_ak.md](PREREG_rules_ak.md).
+
+We have not used or copied code from either.
