@@ -1,0 +1,16 @@
+{
+ "SLR79S2": {"certificate": "lean/cert_j80d9.json", "Q": 103680, "bisect_steps": 29, "bound": "1/80", "chain_check": true, "covered": true, "delta": "82/6561", "delta_below_bound": true, "distinct": true, "gap": "82/6561", "gap_exact": true, "gap_float": 0.012498094802621552, "lean_lines": 3965, "margin_vs_bound": "1/524880", "n": 79, "ok": true, "part1_chars": 249340, "sampled_gap": "1/81", "sampled_ok": true, "seconds": 42.58, "segments": 3443, "sharp": true, "sharp_check": true, "t_star": "6479/13122", "version": 4, "gen_exit": 0},
+ "SLR79P": {"certificate": "cover_n079.json", "Q": 103680, "bisect_steps": 29, "bound": "1/80", "chain_check": true, "covered": true, "delta": "82/6561", "delta_below_bound": true, "distinct": true, "gap": "82/6561", "gap_exact": true, "gap_float": 0.012498094802621552, "lean_lines": 3955, "margin_vs_bound": "1/524880", "n": 79, "ok": true, "part1_chars": 248477, "sampled_gap": "1/81", "sampled_ok": true, "seconds": 41.29, "segments": 3433, "sharp": true, "sharp_check": true, "t_star": "6479/13122", "version": 4, "gen_exit": 0},
+ "part1_sha256": "da77d97d59ec46c3b86577984746382609bf7ad99768bc5c15ecc8823b586d25",
+ "sha256": {
+  "SLR79S2.lean": "d39171925b2fbcb7b57fb030c3d8a4ddbb0b109e7394ac0ba8ecf4e6366f920a",
+  "SLR79P.lean": "971a3986e016be6cb871878a0e3e9c176867072cc25d02efa377c3879821dde0",
+  "cert_j80d9.json": "892ce3aa91a9ca78222bb0c3811e0b8217a30d42db568ac89b8a0143765845d6",
+  "cover_n079.json": "9ba5b7fec9f975e1d3b701e4e516749eae2d5b6281868f31ed52946bde5cd390",
+  "gen_lean_cover.py": "ce6cf53d42d7611c5a87ab72e9b3657ec643293dd29bc07dc5ee230eb8467350",
+  "SLRCover.lean": "20ef362f6c689b86626668271f74de0c7a420bc930e164ebec5270e2a69ed144",
+  "SLRSharp.lean": "72a58d8f0795e529fdf592cf506b148b2a24f17f38c49347d658e9b6d026cbee"
+ },
+ "lean": "Lean (version 4.37.0-rc1, x86_64-unknown-linux-gnu, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)",
+ "run": "Inspiron, 2026-12-02 12:44:00 to 12:48:54 UTC"
+}

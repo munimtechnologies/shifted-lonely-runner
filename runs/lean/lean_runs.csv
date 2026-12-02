@@ -1,3 +1,5 @@
 run,date,certificate,finite_checks_by,statements,lean_exit,wall_minutes,peak_rss_gib,axioms,source
 v3,2026-11-30,lean/cert_j80d9.json,native_decide,cover (not_shifted_lonely),0,6.75,4.53,"propext Classical.choice Quot.sound + 3 native_decide (Lean.ofReduceBool)",RESULTS_rules_ag.md (second run under /usr/bin/time -v: 6:44.83 and 4751660 kB)
+v5-S2,2026-12-02,lean/cert_j80d9.json,native_decide,cover (not_shifted_lonely) and exact loneliest moment (exact_gap),0,2.06,4.02,"propext Classical.choice Quot.sound + native_decide (chain_ok sharp_ok for exact_gap)",runs/lean/v5/SLR79S2.log; RESULTS_rules_aj.md
+v5-P,2026-12-02,cover_n079.json,native_decide,cover (not_shifted_lonely) and exact loneliest moment (exact_gap),0,1.36,4.14,"propext Classical.choice Quot.sound + native_decide (chain_ok sharp_ok for exact_gap)",runs/lean/v5/SLR79P.log; RESULTS_rules_aj.md
 v6,2026-12-02,cover_n079.json,decide +kernel,cover (not_shifted_lonely) and exact loneliest moment (exact_gap),0,7.83,7.55,"propext Classical.choice Quot.sound",runs/lean/v6/SLR79K.log; RESULTS_rules_ak.md

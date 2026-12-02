@@ -1,0 +1,20 @@
+(sanitized copy: home paths removed, zero-valued /usr/bin/time lines dropped; full numbers below)
+'SLR79.not_shifted_lonely' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ SLR79.chain_ok._native.native_decide.ax_1_1,
+ SLR79.runners_nodup._native.native_decide.ax_1_1,
+ SLR79.runners_pos._native.native_decide.ax_1_1]
+'SLR79.exact_gap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ SLR79.chain_ok._native.native_decide.ax_1_1,
+ SLR79.sharp_ok._native.native_decide.ax_1_1]
+	Command being timed: "timeout 3h systemd-run --user --scope -p CPUWeight=1 -p MemoryMax=8G ~/.elan/bin/lake env lean SLR79S2.lean"
+	User time (seconds): 109.80
+	System time (seconds): 23.59
+	Percent of CPU this job got: 107%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 2:03.87
+	Maximum resident set size (kbytes): 4212716
+	Exit status: 0
+lean_exit=0
