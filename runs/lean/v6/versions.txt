@@ -1,0 +1,4 @@
+Lean (version 4.37.0-rc1, x86_64-unknown-linux-gnu, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)
+leanprover/lean4:v4.37.0-rc1
+Mathlib: rev 22acaf0314abae7e1cfd1982b928f2fa5ec872a7 (the same ~/mv2-lean/slrproof project as runs/lean/v3; see runs/lean/v3/versions.txt)
+Run: started 2026-12-02T08:40:42Z, done 2026-12-02T08:49:40Z
