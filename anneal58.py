@@ -2,7 +2,7 @@
 # Copyright 2026 Munim, Inc. (MV2, mv2@munimtech.com). Made with AI agents working in MV2's name.
 """anneal58: a search for a 58-runner counterexample to the shifted Lonely Runner Conjecture
 (route 20; probe Z7 and run Z8 of PREREG_rules_au.md, probe Z9 and run Z8 v2 of
-PREREG_rules_av.md). Standard library only.
+PREREG_rules_av.md, probe Z10 of PREREG_rules_aw.md). Standard library only.
 
 Written from scratch for MV2's shifted-lonely-runner repo. It follows the strategy that the
 authors of the n = 55..57 certificates (tomdif, github.com/1337isnot1337/solved-conjectures,
@@ -26,7 +26,7 @@ Engine.
 * Continuous step. When the grid is covered, the cover is checked on the real circle in floats. If
   small gaps remain, an exact single-runner repair asks, for every runner and every speed it could
   take, whether one shift closes every gap at once (an intersection of arcs). Then exact check.
-* Chain LP (new in v2). Runner i's arcs have centres (j - s_i)/v_i + Q, i.e. K - y_i with
+* Chain LP (v2). Runner i's arcs have centres (j - s_i)/v_i + Q, i.e. K - y_i with
   y_i = s_i/v_i and K = j/v_i + Q a fixed rational. Take a cyclic chain of arcs that covers the
   circle, each overlapping the next and the last overlapping the first shifted by 1. Any shifts
   that keep every consecutive pair overlapping still cover the circle (the union of the chain is
@@ -37,6 +37,14 @@ Engine.
   by bisection with Bellman-Ford, take the shifts from the potentials, re-chain and repeat. When
   R* < 1/(n+1) the shifts are rebuilt EXACTLY by Bellman-Ford in Fractions at a rational radius
   between R* and 1/(n+1), and verify_cover.py checks the result.
+* Ratchet (new in v3). A continuous descent of gamma. At radius R = gamma (1 - eps), just below
+  the current gamma, the uncovered set is a few tiny gaps. The best single-runner change (any
+  runner, its own speed or any unused speed up to vmax, and a shift) that covers every gap at R
+  while the other runners stay put is found exactly by try_repair; then the chain LP polishes all
+  shifts. A step is kept only if gamma (floats) strictly falls, and eps adapts (largest first).
+  Unlike the grid, it sees gaps of any width, and unlike the polishes it may change speeds.
+* Exact margins (v3). exact_margin rounds the shifts to a fixed denominator and checks with
+  verify_cover that the arcs of radius 1/(n + 1 + m) cover, for m a little below the float margin.
 * Strengthen then grow. Stage A re-anneals the n - 1 base toward margin >= 0.5. Stage B adds the
   runner whose best shift covers most of what is left, re-anneals, refines the grid, repairs and
   chain-polishes.
@@ -50,7 +58,7 @@ import sys
 import time
 from fractions import Fraction as F
 
-VERSION = 2
+VERSION = 3
 HERE = os.path.dirname(os.path.abspath(__file__))
 if HERE not in sys.path:
     sys.path.insert(0, HERE)
@@ -69,6 +77,8 @@ DEFAULTS = {
     "grid_margin": 0.15, "add_margin": 0.15, "strong": 0.5, "repair_e": 40, "frac_a": 0.35,
     "kick": 3, "p_continue": 0.3, "polish_rounds": 6,
 }
+
+RATCHET_EPS = (3e-3, 1e-3, 3e-4, 1e-4, 3e-5, 1e-5)
 
 
 # ----------------------------------------------------------------------------- basics
@@ -609,6 +619,81 @@ def chain_exact_cert(speeds, shifts, label=""):
     return None
 
 
+# ----------------------------------------------------------------------------- ratchet (v3)
+
+def round_shifts(shifts, den=10 ** 8):
+    """Shifts rounded to exact rationals with denominator den (reduced)."""
+    return [F(int(round((x % 1.0) * den)), den) % 1 for x in shifts]
+
+
+def margin_ok(speeds, shifts_exact, m):
+    """Exact: do the open arcs of radius 1/(n + 1 + m) cover the circle? m is a float, read as
+    an exact rational with 6 decimals; shifts_exact are Fractions."""
+    n = len(speeds)
+    mm = F(int(round(m * 10 ** 6)), 10 ** 6)
+    return verify_cover.first_gap(list(speeds), list(shifts_exact), 1 / (n + 1 + mm)) is None
+
+
+def exact_margin(speeds, shifts, m_float, den=10 ** 8):
+    """The first of the candidate margins 98%, 90%, 50% and 0% of m_float (floored to 3
+    decimals) at which the arcs cover exactly, with the shifts rounded to den.
+    Returns (m or None, exact shifts)."""
+    sf = round_shifts(shifts, den)
+    tried = []
+    for f in (0.98, 0.9, 0.5, 0.0):
+        m = math.floor(max(0.0, m_float) * f * 1000) / 1000
+        if m in tried:
+            continue
+        tried.append(m)
+        if margin_ok(speeds, sf, m):
+            return m, sf
+    return None, sf
+
+
+def ratchet(speeds, shifts, vmax, deadline, eps_list=RATCHET_EPS, polish_rounds=3):
+    """Continuous descent of gamma (see the module notes). Never raises gamma; speeds stay
+    distinct and within 1..vmax (a runner keeps its own speed or takes an unused one).
+    Returns (speeds, shifts, gamma, info)."""
+    v = list(speeds)
+    s = [x % 1.0 for x in shifts]
+    g = gamma_float(v, s)
+    hist = []
+    start = 0
+    stall = False
+    tries = 0
+    while time.time() < deadline:
+        ok = False
+        for k in range(start, len(eps_list)):
+            if time.time() > deadline:
+                break
+            R = g * (1.0 - eps_list[k])
+            tries += 1
+            rep = try_repair(v, s, R, vmax)
+            if rep is None:
+                continue
+            i, w, sh, slack = rep
+            v2 = list(v)
+            s2 = list(s)
+            v2[i] = w
+            s2[i] = sh
+            if not covers_float(v2, s2, R):
+                continue
+            v3, s3, g3, _ = chain_polish(v2, s2, rounds=polish_rounds, deadline=deadline)
+            if g3 < g * (1.0 - 1e-12):
+                hist.append((eps_list[k], v[i], w))
+                v, s, g = v3, s3, g3
+                start = max(0, k - 1)
+                ok = True
+                break
+        if not ok:
+            stall = time.time() <= deadline
+            break
+    info = {"steps": len(hist), "tries": tries, "stall": stall,
+            "speed_changes": sum(1 for _, a, b in hist if a != b),
+            "last": [[e, a, b] for e, a, b in hist[-5:]]}
+    return v, s, g, info
+
+
 # ----------------------------------------------------------------------------- moves
 
 def add_runner(speeds, shifts, r, M, vmax, rng, top=5):
@@ -1006,12 +1091,107 @@ def probe_z9(label="Z9", budget=380):
     return "\n".join(out)
 
 
+def probe_z10(label="Z10", budget=380):
+    """Gate probe Z10 (PREREG_rules_aw.md). The publish ledger keeps only the TAIL of a report
+    (Z9 lost its head), so this report is short and every key number is repeated in the STATUS
+    line, which comes last. S1: ratchet sanity on random 12-runner configurations. S2: the exact
+    margin test on MV2's 79-runner certificate (gamma = 82/6561 exactly). P79: chain-polished
+    margin of the 79 with an exact lower bound. N1: chain-polished margin of the published 57.
+    R1: the ratchet on the polished 57 with the time left, its exact margin bound, and the
+    ratcheted base itself (BASE57 line, shifts as numerators over 10^8)."""
+    t0 = time.time()
+    out = ["REPORT %s anneal58 v%d ratchet, stdlib" % (label, VERSION)]
+    st = {"S1": "SKIP", "S2": "SKIP", "P79": "SKIP", "N1": "SKIP", "R1": "SKIP"}
+    key = {"p79": "-", "e79": "-", "n1raw": "-", "n1pol": "-", "r1": "-", "e57": "-",
+           "steps": "-", "spd": "-"}
+    # S1: ratchet sanity
+    rng = random.Random(10)
+    bad = 0
+    gains = []
+    for _ in range(3):
+        v = rng.sample(range(1, 37), 12)
+        s = [rng.random() for _ in v]
+        g0 = gamma_float(v, s)
+        v2, s2, g2, inf = ratchet(v, s, 36, time.time() + 4.0)
+        ok = (g2 <= g0 * (1 + 1e-12) and len(set(v2)) == 12 and min(v2) >= 1 and max(v2) <= 36
+              and covers_float(v2, s2, g2 * (1 + 1e-9))
+              and abs(gamma_float(v2, s2) - g2) < 1e-12)
+        bad += 0 if ok else 1
+        gains.append("%d:%.3f" % (inf["steps"], g0 / g2))
+    st["S1"] = "PASS" if bad == 0 else "FAIL"
+    out.append("S1 n=12 ratchet bad=%d steps:gain=%s -> %s" % (bad, ",".join(gains), st["S1"]))
+    # S2 and P79: MV2's 79-runner certificate
+    p79 = os.path.join(HERE, "cover_n079.json")
+    if os.path.isfile(p79):
+        with open(p79, encoding="utf-8") as f:
+            c79 = json.load(f)
+        v79 = [int(a) for a, _ in c79["runners"]]
+        sf79 = [F(b) for _, b in c79["runners"]]
+        a = margin_ok(v79, sf79, 0.012)
+        b = margin_ok(v79, sf79, 0.0123)
+        st["S2"] = "PASS" if (a and not b) else "FAIL"
+        out.append("S2 cert79 exact covers at 1/80.012=%s at 1/80.0123=%s -> %s" % (a, b, st["S2"]))
+        ta = time.time()
+        _, p79s, g79, inf = chain_polish(v79, [float(x) for x in sf79], rounds=10,
+                                         deadline=ta + 45)
+        m79 = 1.0 / g79 - 80
+        e79, _ = exact_margin(v79, p79s, m79)
+        st["P79"] = "PASS" if e79 is not None else "FAIL"
+        key["p79"] = "%.4f" % m79
+        key["e79"] = str(e79)
+        out.append("P79 margin 0.012195 -> %.6f exact>=%s rounds=%d stop=%s sec=%.0f -> %s" % (
+            m79, e79, inf["rounds"], inf.get("stop"), time.time() - ta, st["P79"]))
+    # N1 and R1: the published 57-runner certificate (network)
+    try:
+        v57, s57, info = load_base(57, None, timeout=15)
+    except Exception as exc:
+        v57 = None
+        out.append("N1 load failed (%s: %s) -> SKIP" % (type(exc).__name__, str(exc)[:80]))
+    if v57 is not None:
+        ta = time.time()
+        m_raw = margin_float(v57, s57)
+        _, p57, g57, inf = chain_polish(v57, s57, rounds=10, deadline=ta + 45)
+        m_pol = 1.0 / g57 - 58
+        st["N1"] = "PASS" if m_pol >= m_raw - 1e-9 else "FAIL"
+        key["n1raw"] = "%.4f" % m_raw
+        key["n1pol"] = "%.4f" % m_pol
+        out.append("N1 n57 sign=%s margin %.6f -> %.6f rounds=%d stop=%s sec=%.0f -> %s" % (
+            info.get("sign"), m_raw, m_pol, inf["rounds"], inf.get("stop"), time.time() - ta,
+            st["N1"]))
+        ta = time.time()
+        rv, rs, rg, rinf = ratchet(v57, p57, 4 * 57, t0 + budget - 30)
+        m_r = 1.0 / rg - 58
+        e57, sf = exact_margin(rv, rs, m_r)
+        ok = (rg <= g57 * (1 + 1e-12) and len(set(rv)) == 57 and max(rv) <= 228
+              and e57 is not None)
+        st["R1"] = "PASS" if ok else "FAIL"
+        key["r1"] = "%.4f" % m_r
+        key["e57"] = str(e57)
+        key["steps"] = "%d/%d" % (rinf["steps"], rinf["tries"])
+        key["spd"] = str(rinf["speed_changes"])
+        new = sorted(set(rv) - set(v57))
+        out.append("R1 ratchet steps=%d tries=%d stall=%s speed_changes=%d new_speeds=%s "
+                   "last=%s sec=%.0f" % (rinf["steps"], rinf["tries"], rinf["stall"],
+                                         rinf["speed_changes"], new, json.dumps(rinf["last"]),
+                                         time.time() - ta))
+        if e57 is not None and m_r > m_pol + 1e-6:
+            pairs = ["%d:%d" % (w, x.numerator * (10 ** 8 // x.denominator))
+                     for w, x in zip(rv, sf)]
+            out.append("BASE57 den=10^8 exact_margin>=%s %s" % (e57, ";".join(pairs)))
+    out.append("elapsed=%.0f" % (time.time() - t0))
+    out.append("STATUS S1=%s S2=%s P79=%s N1=%s R1=%s | m79 0.0122->%s exact>=%s | m57 %s->%s "
+               "ratchet->%s exact>=%s steps=%s speed_changes=%s" % (
+                   st["S1"], st["S2"], st["P79"], st["N1"], st["R1"], key["p79"], key["e79"],
+                   key["n1raw"], key["n1pol"], key["r1"], key["e57"], key["steps"], key["spd"]))
+    return "\n".join(out)
+
+
 def main(argv):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     sub = ap.add_subparsers(dest="cmd")
     pr = sub.add_parser("probe")
     pr.add_argument("--budget", type=int, default=380)
-    pr.add_argument("--which", default="z9")
+    pr.add_argument("--which", default="z10")
     rn = sub.add_parser("run")
     rn.add_argument("--out-dir", required=True)
     rn.add_argument("--minutes", type=float, default=60)
@@ -1022,7 +1202,12 @@ def main(argv):
     rn.add_argument("--sweeps", type=int, default=0)
     a = ap.parse_args(argv[1:])
     if a.cmd == "probe":
-        print(probe_z9(budget=a.budget) if a.which == "z9" else probe_z7(budget=a.budget))
+        if a.which == "z10":
+            print(probe_z10(budget=a.budget))
+        elif a.which == "z9":
+            print(probe_z9(budget=a.budget))
+        else:
+            print(probe_z7(budget=a.budget))
         return 0
     if a.cmd == "run":
         return run(a)

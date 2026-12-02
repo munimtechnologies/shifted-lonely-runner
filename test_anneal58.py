@@ -1,14 +1,16 @@
 # SPDX-License-Identifier: Apache-2.0
 # Copyright 2026 Munim, Inc. (MV2, mv2@munimtech.com). Made with AI agents working in MV2's name.
-"""Unit tests for anneal58.py v2 (standard library only, about a minute).
+"""Unit tests for anneal58.py v3 (standard library only, about two minutes).
 
 v2: the v1 tests asked for a cover of speeds 1..5 at radius 1/6, which the gate showed does not
 come out of the search; that premise came from a misread table (RESULTS_rules_au.md). The small
 covers now come from a 7-runner search with free speeds up to 21, which the gate solved in under a
-second (probe Z7, S3). New tests cover the chain LP."""
+second (probe Z7, S3). New tests cover the chain LP.
+v3: tests for the ratchet and the exact margin check (PREREG_rules_aw.md)."""
 import json
 import os
 import random
+import time
 import unittest
 from fractions import Fraction as F
 
@@ -31,6 +33,15 @@ def seven_cover():
 
 def lists(cert):
     return [int(a) for a, _ in cert["runners"]], [float(F(b)) for _, b in cert["runners"]]
+
+
+def cert79_exact():
+    p = os.path.join(HERE, "cover_n079.json")
+    if not os.path.isfile(p):
+        return None
+    with open(p, encoding="utf-8") as f:
+        c = json.load(f)
+    return [int(a) for a, _ in c["runners"]], [F(b) for _, b in c["runners"]]
 
 
 class Basics(unittest.TestCase):
@@ -191,6 +202,56 @@ class Chain(unittest.TestCase):
         res = A.chain_min_radius(v, chain, R0)
         self.assertIsNotNone(res)
         self.assertLessEqual(res[0], R0)
+
+
+class Ratchet(unittest.TestCase):
+    def test_ratchet_never_raises_and_stays_legal(self):
+        rng = random.Random(21)
+        for _ in range(3):
+            v = rng.sample(range(1, 31), 10)
+            s = [rng.random() for _ in v]
+            g0 = A.gamma_float(v, s)
+            v2, s2, g2, info = A.ratchet(v, s, 30, time.time() + 3.0)
+            self.assertLessEqual(g2, g0 * (1 + 1e-12))
+            self.assertEqual(len(v2), 10)
+            self.assertEqual(len(set(v2)), 10)
+            self.assertTrue(all(1 <= w <= 30 for w in v2))
+            self.assertTrue(A.covers_float(v2, s2, g2 * (1 + 1e-9)))
+            self.assertAlmostEqual(g2, A.gamma_float(v2, s2), delta=1e-12)
+            self.assertEqual(info["steps"] == 0, g2 == g0)
+
+    def test_ratchet_on_seven_cover_keeps_cover(self):
+        cert = seven_cover()
+        self.assertIsNotNone(cert)
+        v, s = lists(cert)
+        v2, s2, g2, info = A.ratchet(v, s, 21, time.time() + 3.0)
+        self.assertLess(g2, 1 / 8)
+        self.assertIsNotNone(A.exact_cert(v2, s2))
+
+    def test_margin_ok_cert79(self):
+        c = cert79_exact()
+        if c is None:
+            self.skipTest("cover_n079.json not present")
+        v, sf = c
+        # gamma = 82/6561 = 1/80.0121951..., so radius 1/80.012 covers and 1/80.0123 does not
+        self.assertTrue(A.margin_ok(v, sf, 0.012))
+        self.assertFalse(A.margin_ok(v, sf, 0.0123))
+        self.assertTrue(A.margin_ok(v, sf, 0.0))
+
+    def test_exact_margin_cert79(self):
+        c = cert79_exact()
+        if c is None:
+            self.skipTest("cover_n079.json not present")
+        v, sf = c
+        m, sx = A.exact_margin(v, [float(x) for x in sf], 6561 / 82 - 80)
+        self.assertEqual(m, 0.011)
+        self.assertEqual(len(sx), 79)
+        self.assertTrue(all(isinstance(x, F) and 10 ** 8 % x.denominator == 0 for x in sx))
+
+    def test_round_shifts(self):
+        sx = A.round_shifts([0.25, 1.5, -0.125, 0.123456789])
+        self.assertEqual(sx[:3], [F(1, 4), F(1, 2), F(7, 8)])
+        self.assertEqual(sx[3], F(12345679, 10 ** 8))
 
 
 if __name__ == "__main__":
