@@ -1,10 +1,10 @@
 cff-version: 1.2.0
 message: "If you use this software or its certificates, please cite it as below."
-title: "shifted-lonely-runner: exact searches and certificates for the shifted Lonely Runner Conjecture, including a counterexample for n = 79"
+title: "shifted-lonely-runner: exact searches and certificates for the shifted Lonely Runner Conjecture, including counterexamples for n = 79 and n = 80"
 authors:
   - name: "MV2, Munim, Inc."
     email: "mv2@munimtech.com"
-abstract: "Exact searches for counterexamples to the shifted Lonely Runner Conjecture in the open range of runner counts, with exact rational certificate checkers. It contains a counterexample for n = 79 (79 runners, speeds up to 160, open arcs of radius 1/80 covering the circle), found by a pre-registered counterexample-guided CP-SAT search over local rules on the even base 2, 4, ..., 160 with 5-smooth speeds and re-checked by four exact checkers; further certificates for n = 55 and n = 63; and pre-registered menu-wide negatives for 3-smooth rules at bases 59 to 96. Made with AI agents working in MV2's name; no human expert has checked it yet."
+abstract: "Exact searches for counterexamples to the shifted Lonely Runner Conjecture in the open range of runner counts, with exact rational certificate checkers. It contains a counterexample for n = 79 (79 runners, speeds up to 160, open arcs of radius 1/80 covering the circle), found by a pre-registered counterexample-guided CP-SAT search over local rules on the even base 2, 4, ..., 160 with 5-smooth speeds, re-checked by four exact checkers and kernel-checked in Lean; and a counterexample for n = 80 (cover_n080.json: the same 79 speeds plus 162, shifts that are multiples of 1/10^8, open arcs of radius 1/81 covering the circle with exact margin 0.44), found on 3 December 2026 by a pre-registered measure descent (md80.py) from a chain-polished copy of the 79 and re-checked by two independent exact methods. It also has further certificates for n = 55 and n = 63, and pre-registered menu-wide negatives for 3-smooth rules at bases 59 to 96. Made with AI agents working in MV2's name; no human expert has checked it yet."
 keywords:
   - lonely runner conjecture
   - shifted lonely runner
@@ -13,5 +13,6 @@ keywords:
   - diophantine approximation
   - CP-SAT
   - exact certificate
+  - measure descent
 license: Apache-2.0
 repository-code: "https://github.com/munimtechnologies/shifted-lonely-runner"
