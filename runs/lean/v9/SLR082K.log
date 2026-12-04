@@ -1,0 +1,27 @@
+Running as unit: run-p1518320-i1517432.scope; invocation ID: 2f151165ad4643d49cfc07d930d8f81a
+'SLR082K.not_shifted_lonely' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SLR082K.exact_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+	Command being timed: "timeout 8h systemd-run --user --scope -p CPUWeight=1 -p MemoryMax=11G ~/.elan/bin/lake env lean SLR082K.lean"
+	User time (seconds): 550.46
+	System time (seconds): 117.51
+	Percent of CPU this job got: 53%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 20:55.96
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 7591884
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 138216
+	Minor (reclaiming a frame) page faults: 1484382
+	Voluntary context switches: 125194
+	Involuntary context switches: 194605
+	Swaps: 0
+	File system inputs: 11650784
+	File system outputs: 16
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+lean_exit=0
