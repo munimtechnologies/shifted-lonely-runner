@@ -1,0 +1,1 @@
+{"anneal58": 3, "args": {"e": 0.002, "minutes": 240.0, "nice": true, "no_wall": false, "out": "E:\\MV2-Pursuit\\work\\slr-rules\\out", "per_pair": 20.0, "probe": false, "seed": 25, "vmax": 400, "workers": 4}, "chain": 1, "gadget": 1, "kinds": ["wall", "rules", "rules", "rules"], "md80": 1, "pairs": 54, "phase": "start", "python": "3.11.9", "t": 1796430352.0, "version": 1}
