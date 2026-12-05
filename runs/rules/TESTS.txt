@@ -1,0 +1,38 @@
+﻿UTC: 2026-12-05T00:25:10Z
+exit code: 0
+last 40 lines:
+test_descent_from_a_rule_never_grows (test_rules.Diagnosis.test_descent_from_a_rule_never_grows) ... ok
+test_float_E_of_the_83 (test_rules.Diagnosis.test_float_E_of_the_83) ... ok
+test_gap_detail_adds_up (test_rules.Diagnosis.test_gap_detail_adds_up) ... ok
+test_wall_profile_is_monotone (test_rules.Diagnosis.test_wall_profile_is_monotone) ... ok
+test_counts_and_ranges (test_rules.Shapes.test_counts_and_ranges) ... ok
+test_nearest (test_rules.Shapes.test_nearest) ... ok
+test_plan (test_rules.Shapes.test_plan) ... ok
+test_r5_is_the_gadget_shape (test_rules.Shapes.test_r5_is_the_gadget_shape) ... ok
+test_every_pair_starts (test_rules.Starts.test_every_pair_starts) ... ok
+test_new_speeds_get_their_start (test_rules.Starts.test_new_speeds_get_their_start) ... ok
+test_start_83_is_the_cover (test_rules.Starts.test_start_83_is_the_cover) ... ok
+test_scan_80_finishes_exactly (test_gadget.Scan.test_scan_80_finishes_exactly) ... ok
+test_scan_never_grows_measure (test_gadget.Scan.test_scan_never_grows_measure) ... ok
+test_counts (test_gadget.Speeds.test_counts) ... ok
+test_known_covers_have_the_shape (test_gadget.Speeds.test_known_covers_have_the_shape) ... ok
+test_order (test_gadget.Speeds.test_order) ... ok
+test_start_58_trims_one (test_gadget.Start.test_start_58_trims_one) ... ok
+test_start_80_is_the_cover (test_gadget.Start.test_start_80_is_the_cover) ... ok
+test_start_far_sizes (test_gadget.Start.test_start_far_sizes) ... ok
+test_pointwise (test_covers.Covers.test_pointwise) ... ok
+test_runners (test_covers.Covers.test_runners) ... ok
+test_verify_cover (test_covers.Covers.test_verify_cover) ... ok
+test_verify_cover_margin (test_covers.Covers.test_verify_cover_margin) ... ok
+test_extra_certificates (test_covers.Extra.test_extra_certificates) ... ok
+test_lean_gaps (test_covers.LeanGap.test_lean_gaps) ... ok
+test_methods_agree_on_random_instances (test_covers.Method.test_methods_agree_on_random_instances) ... ok
+test_pointwise_finds_the_79_hole (test_covers.Method.test_pointwise_finds_the_79_hole) ... ok
+test_small_cases_by_hand (test_covers.Method.test_small_cases_by_hand) ... ok
+test_known_covers_have_the_shape (test_covers.Shape.test_known_covers_have_the_shape) ... ok
+test_shape_sizes (test_covers.Shape.test_shape_sizes) ... ok
+System.Management.Automation.RemoteException
+----------------------------------------------------------------------
+Ran 30 tests in 73.124s
+System.Management.Automation.RemoteException
+OK
