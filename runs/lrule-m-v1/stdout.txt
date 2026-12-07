@@ -1,0 +1,66 @@
+===== setup-01-pip: pip install "ortools>=9.10"
+Collecting ortools>=9.10
+  Downloading ortools-9.15.6755-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (3.3 kB)
+Collecting absl-py>=2.0.0 (from ortools>=9.10)
+  Downloading absl_py-2.5.1-py3-none-any.whl.metadata (3.3 kB)
+Collecting numpy>=2.0.2 (from ortools>=9.10)
+  Downloading numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (6.6 kB)
+Collecting pandas>=2.0.0 (from ortools>=9.10)
+  Downloading pandas-3.1.2-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (16 kB)
+Collecting protobuf<6.34,>=6.33.1 (from ortools>=9.10)
+  Downloading protobuf-6.33.6-cp39-abi3-manylinux2014_x86_64.whl.metadata (593 bytes)
+Collecting typing-extensions>=4.12 (from ortools>=9.10)
+  Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+Collecting immutabledict>=3.0.0 (from ortools>=9.10)
+  Downloading immutabledict-4.3.1-py3-none-any.whl.metadata (3.5 kB)
+Collecting python-dateutil>=2.9.0 (from pandas>=2.0.0->ortools>=9.10)
+  Downloading python_dateutil-4.0.0-py3-none-any.whl.metadata (7.3 kB)
+Collecting tzdata (from python-dateutil>=2.9.0->pandas>=2.0.0->ortools>=9.10)
+  Downloading tzdata-2026.6-py2.py3-none-any.whl.metadata (1.4 kB)
+Downloading ortools-9.15.6755-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (29.8 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 29.8/29.8 MB 4.8 MB/s eta 0:00:00
+Downloading absl_py-2.5.1-py3-none-any.whl (137 kB)
+Downloading immutabledict-4.3.1-py3-none-any.whl (5.0 kB)
+Downloading numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (15.7 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 15.7/15.7 MB 5.6 MB/s eta 0:00:00
+Downloading pandas-3.1.2-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (12.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.0/12.0 MB 5.7 MB/s eta 0:00:00
+Downloading protobuf-6.33.6-cp39-abi3-manylinux2014_x86_64.whl (323 kB)
+Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+Downloading python_dateutil-4.0.0-py3-none-any.whl (92 kB)
+Downloading tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+Installing collected packages: tzdata, typing-extensions, protobuf, numpy, immutabledict, absl-py, python-dateutil, pandas, ortools
+Successfully installed absl-py-2.5.1 immutabledict-4.3.1 numpy-2.5.5 ortools-9.15.6755 pandas-3.1.2 protobuf-6.33.6 python-dateutil-4.0.0 typing-extensions-4.16.0 tzdata-2026.6
+
+===== run-01-python: python lrule.py --out /out --minutes 210 --workers 2 --only A384s3b4 B4 B3 B3n B4e
+TIER A384s3b4 building
+TIER A384s3b4 build {'vars': 1137, 'clauses': 2658, 'literals': 109920, 'classes': 50, 'touchable': 20, 'addable': 11, 'build_s': 0.5} hint_ok=(True, None) time_limit=367
+RULE A384s3b4 base=4 L=384 R=[16, 64, 384] S={24:1/2,1/2;32:0,-1;48:1/2,1/2;96:1/2,1/2;128:0,-1;192:1/2,1/2} A={6:1/4,0;18:1/4,0} W=384 local_ok=True direct_all_ok=True new_sizes=[]
+TIER A384s3b4 status=FEASIBLE L=384 bound=12.0 t=367.0s
+TIER B4_L236 building
+TIER B4_L236 build {'vars': 8556, 'clauses': 12302, 'literals': 932388, 'classes': 178, 'touchable': 59, 'addable': 177, 'build_s': 5.1} hint_ok=None time_limit=1223
+TIER B4_L236 status=UNKNOWN L=None bound=None t=1223.3s
+TIER B4_L380 building
+TIER B4_L380 build {'vars': 13776, 'clauses': 20028, 'literals': 1524278, 'classes': 286, 'touchable': 95, 'addable': 285, 'build_s': 8.0} hint_ok=None time_limit=2141
+TIER B4_L380 status=UNKNOWN L=None bound=None t=2141.0s
+TIER B3_L177 building
+TIER B3_L177 build {'vars': 9618, 'clauses': 12239, 'literals': 1141573, 'classes': 158, 'touchable': 59, 'addable': 118, 'build_s': 10.3} hint_ok=None time_limit=917
+TIER B3_L177 status=UNKNOWN L=None bound=None t=917.7s
+TIER B3_L285 building
+TIER B3_L285 build {'vars': 15486, 'clauses': 19801, 'literals': 1861009, 'classes': 254, 'touchable': 95, 'addable': 190, 'build_s': 12.6} hint_ok=None time_limit=1835
+TIER B3_L285 status=UNKNOWN L=None bound=None t=1835.1s
+TIER B3n_L177 building
+TIER B3n_L177 build {'vars': 14397, 'clauses': 15798, 'literals': 1388715, 'classes': 234, 'touchable': 59, 'addable': 118, 'build_s': 6.5} hint_ok=None time_limit=1223
+TIER B3n_L177 status=UNKNOWN L=None bound=None t=1223.3s
+TIER B3n_L285 building
+TIER B3n_L285 build {'vars': 23181, 'clauses': 25671, 'literals': 2269323, 'classes': 378, 'touchable': 95, 'addable': 190, 'build_s': 9.5} hint_ok=None time_limit=1835
+TIER B3n_L285 status=UNKNOWN L=None bound=None t=1835.0s
+TIER B4e_L236 building
+TIER B4e_L236 build {'vars': 17052, 'clauses': 15908, 'literals': 1255912, 'classes': 236, 'touchable': 59, 'addable': 177, 'build_s': 11.1} hint_ok=None time_limit=1223
+TIER B4e_L236 status=UNKNOWN L=None bound=None t=1223.3s
+TIER B4e_L380 building
+TIER B4e_L380 build {'vars': 27456, 'clauses': 25976, 'literals': 2065316, 'classes': 380, 'touchable': 95, 'addable': 285, 'build_s': 9.5} hint_ok=None time_limit=1699
+TIER B4e_L380 status=UNKNOWN L=None bound=None t=1698.9s
+STATUS lrule v2 | A384s3b4=FEASIBLE L=384 | B4_L236=UNKNOWN | B4_L380=UNKNOWN | B3_L177=UNKNOWN | B3_L285=UNKNOWN | B3n_L177=UNKNOWN | B3n_L285=UNKNOWN | B4e_L236=UNKNOWN | B4e_L380=UNKNOWN
+
+===== run-02-python: python -m unittest -v test_lrule
