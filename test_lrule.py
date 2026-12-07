@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: Apache-2.0
 # Copyright 2026 Munim, Inc. (MV2, mv2@munimtech.com). Made with AI agents working in MV2's name.
-"""Unit tests for lrule.py v2 (routes 27 and 28). Standard library only; the solver tests are
+"""Unit tests for lrule.py v3 (routes 27-29). Standard library only; the solver tests are
 skipped when OR-Tools is missing."""
 import unittest
 from fractions import Fraction as F
@@ -73,6 +73,67 @@ class Intervals(unittest.TestCase):
         self.assertFalse(lrule.covers([(F(-1, 2), F(1))]))
         self.assertTrue(lrule.covers([(F(0), F(1)), (F(-1), F(1, 3))]))
         self.assertFalse(lrule.covers([]))
+
+
+class Cuts(unittest.TestCase):
+    def test_overlap(self):
+        self.assertEqual(lrule.overlap((F(-1), F(1, 3)), (F(0), F(1, 2))), F(1, 3))
+        self.assertEqual(lrule.overlap((F(-1), F(-1, 2)), (F(0), F(1, 2))), F(0))
+        self.assertEqual(lrule.overlap((F(-1), F(1)), (F(-1), F(1))), F(2))
+
+    def test_cut_terms_round_up(self):
+        opts = [("x", (F(-1), F(1, 3))), ("y", (F(1, 4), F(1))), ("TRUE", (F(0), F(1, 7))),
+                ("TRUE", (F(1, 7), F(2, 7)))]
+        terms, rhs = lrule.cut_terms(opts, (F(0), F(1, 2)))
+        self.assertEqual(rhs, lrule.CUT_SCALE // 2)
+        self.assertEqual(terms["x"], 333334)      # ceil(10^6 / 3)
+        self.assertEqual(terms["y"], 250000)
+        self.assertEqual(terms["TRUE"], 285715)   # ceil(2 * 10^6 / 7), two runners added
+        # every piece's right-hand side is an integer and the whole interval is the last piece
+        self.assertEqual(lrule.CUT_PIECES[-1], (F(-1), F(1)))
+        for p in lrule.CUT_PIECES:
+            self.assertEqual((lrule.CUT_SCALE * (p[1] - p[0])).denominator, 1)
+
+    def test_covering_sets_satisfy_their_cuts(self):
+        # any family of intervals that covers [-1, 1] passes every cut (soundness)
+        fams = [
+            [(F(-1), F(1, 3)), (F(1, 4), F(1))],
+            [(F(-1), F(-1, 3)), (F(-1, 3), F(1, 5)), (F(1, 5), F(1))],
+            [(F(-1), F(1))],
+            [(F(-1), F(0)), (F(-1, 2), F(1, 2)), (F(0), F(1))],
+        ]
+        for fam in fams:
+            self.assertTrue(lrule.covers(fam))
+            opts = [("n%d" % i, iv) for i, iv in enumerate(fam)]
+            for p in lrule.CUT_PIECES:
+                terms, rhs = lrule.cut_terms(opts, p)
+                self.assertGreaterEqual(sum(terms.values()), rhs, (fam, p))
+
+    def test_hint_satisfies_cuts(self):
+        enc = lrule.encode(192, 1, smooth=3, cuts=True)
+        self.assertEqual(len(enc["cuts"]), len(lrule.CUT_PIECES) * enc["n_classes"])
+        ok, why = lrule.eval_enc(enc, lrule.assignment(lrule.POLIAKOVA, enc))
+        self.assertTrue(ok, why)
+
+    def test_hint_satisfies_cuts_base4(self):
+        enc = lrule.encode(384, 1, smooth=3, base=4, cuts=True)
+        ok, why = lrule.eval_enc(enc, lrule.assignment(P4, enc))
+        self.assertTrue(ok, why)
+
+    def test_broken_fails_with_cuts(self):
+        enc = lrule.encode(192, 1, smooth=3, cuts=True)
+        ok, why = lrule.eval_enc(enc, lrule.assignment(BROKEN, enc))
+        self.assertFalse(ok)
+
+    def test_no_cuts_by_default(self):
+        enc = lrule.encode(24, 1)
+        self.assertEqual(enc["cuts"], [])
+        self.assertEqual(lrule.enc_stats(enc)["cuts"], 0)
+
+    def test_time_share(self):
+        self.assertAlmostEqual(lrule.time_share(1000, 10, 20), 470.0)
+        self.assertEqual(lrule.time_share(130, 1, 1), 70)
+        self.assertEqual(lrule.time_share(100, 1, 50), 60)
 
 
 class LocalCheck(unittest.TestCase):
@@ -159,6 +220,9 @@ class Encoding(unittest.TestCase):
             self.assertIn("family", t)
             if t.get("hint"):
                 self.assertIn(t["hint"], lrule.HINTS)
+        c2 = [t for t in lrule.TIERS if t["family"] == "C2"]
+        self.assertEqual([t["Lmax"] for t in c2], [16, 24, 32, 40, 48, 64, 96, 118])
+        self.assertTrue(all(t["cuts"] and t["lin"] == 2 for t in c2))
 
 
 class Solver(unittest.TestCase):
@@ -186,6 +250,29 @@ class Solver(unittest.TestCase):
     def test_small_base3(self):
         enc = lrule.encode(30, 1, D=6, base=3)
         self.check(enc, lrule.solve(enc, 20, 2, minimise_L=False), 30, 3)
+
+    def test_small_cuts(self):
+        enc = lrule.encode(16, 1, cuts=True)
+        res = lrule.solve(enc, 20, 2, minimise_L=False, lin=2)
+        self.check(enc, res, 16, 2)
+        self.assertIn("conflicts", res["solver"])
+
+    def test_cuts_agree(self):
+        # soundness: with and without cuts the decided answers agree, and any rule found
+        # without cuts satisfies the cut encoding
+        for L in (12, 16, 20):
+            e0 = lrule.encode(L, 1)
+            e1 = lrule.encode(L, 1, cuts=True)
+            r0 = lrule.solve(e0, 20, 2, minimise_L=False)
+            r1 = lrule.solve(e1, 20, 2, minimise_L=False, lin=2)
+            self.check(e0, r0, L, 2)
+            self.check(e1, r1, L, 2)
+            dec = ("OPTIMAL", "INFEASIBLE")
+            if r0["status"] in dec and r1["status"] in dec:
+                self.assertEqual(r0["status"], r1["status"], L)
+            if r0["rule"] is not None:
+                ok, why = lrule.eval_enc(e1, lrule.assignment(r0["rule"], e1))
+                self.assertTrue(ok, why)
 
 
 if __name__ == "__main__":

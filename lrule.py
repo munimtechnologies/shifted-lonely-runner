@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0
 # Copyright 2026 Munim, Inc. (MV2, mv2@munimtech.com). Made with AI agents working in MV2's name.
-"""lrule.py v2: routes 27 and 28 of MV2's shifted Lonely Runner search (PREREG_rules_bg.md,
-PREREG_rules_bh.md).
+"""lrule.py v3: routes 27-29 of MV2's shifted Lonely Runner search (PREREG_rules_bg.md,
+PREREG_rules_bh.md, PREREG_rules_bi.md).
 
 What is the smallest base a Poliakova-type local uniform rule needs?
 
@@ -10,19 +10,23 @@ removed or rephased speed is L gives E_n >= g, i.e. a shifted Lonely Runner coun
 EVERY n >= L/2 - g. Her 9 -> 8 rule has L = 192, hence n >= 95. A local rule that needs only the
 base 2..118 would settle all of 58..94 at once; any base below 192 settles a whole tail.
 
-New in v2 (route 28):
- * the base step is a parameter: base runners b, 2b, ..., bN (b = 2 is Poliakova's setting). The
-   added runners are then the speeds that are NOT multiples of b. In units of the base step they
-   are fractions with denominator b: b = 2 allows half-integers only, b = 3 thirds, b = 4
-   quarters. A rule in base b that needs the base b..W gives E_n >= g for every n >= W/b - g.
-   Doubling every speed of a base-2 rule gives a base-4 rule, so base 4 contains base 2.
- * staircases: the same menu is decided for growing speed caps Lmax (every speed removed,
-   rephased, added or used as a helper is <= Lmax), as plain feasibility problems, so that a
-   run that cannot decide the largest cap still returns exact negatives for the smaller ones.
- * the solver model uses native exactly-one / at-most-one constraints, the encoding can be
-   capped (TooBig) and each tier's model is freed before the next.
+New in v3 (route 29, PREREG_rules_bi.md):
+ * covering-length cuts. v2 could not decide even the speed cap 48 in 198 s (UNKNOWN at every
+   cap, job slr-lrule-v2). If closed intervals cover a piece P of [-1, 1], their overlaps with P
+   add up to at least |P|. For every touched q, duty class and piece P in CUT_PIECES this gives
+   the linear constraint  sum_i ceil(S |I_i cap P|) x_i + S|P| kept_q >= S|P|  (S = CUT_SCALE).
+   Rounding UP keeps it implied by the clauses, so it removes no rule; it only gives the
+   solver's linear relaxation something to prune with. eval_enc checks the cuts too, so the
+   tests confirm that Poliakova's rule satisfies them.
+ * tiers may ask for linearization_level 2 (the cuts then sit in the LP of every worker).
+ * time left over by a tier that finishes early passes to the following tiers.
+ * solver statistics (conflicts, branches, wall time) are logged for every tier.
 
-Setting and criterion (base step b; proved here and in the two PREREG files).
+New in v2 (route 28): the base step is a parameter (base runners b, 2b, ..., bN; added runners
+are the speeds that are not multiples of b); staircases of feasibility problems over growing speed
+caps; native exactly-one / at-most-one; literal cap (TooBig).
+
+Setting and criterion (base step b; proved here and in the PREREG files).
  * Base: runners b, 2b, ..., bN at shift 0 and delta = 1/(N + 1). By Dirichlet's theorem applied
    to b t it is a closed delta-cover: every t has a base speed q <= bN with ||q t|| <= delta.
  * A rule removes some base speeds, rephases some to shift alpha + beta*delta, and adds speeds
@@ -58,16 +62,21 @@ Standard library plus OR-Tools CP-SAT (only for solve()).
 import argparse
 import gc
 import json
+import math
 import os
 import sys
 import time
 from fractions import Fraction as F
 from math import gcd
 
-VERSION = 2
+VERSION = 3
 
 ONE = F(1)
 MONE = F(-1)
+
+CUT_SCALE = 1000000
+CUT_PIECES = ((F(-1), F(-1, 2)), (F(-1, 2), F(0)), (F(0), F(1, 2)), (F(1, 2), F(1)),
+              (F(-1), F(1)))
 
 
 class TooBig(Exception):
@@ -137,6 +146,28 @@ def covers(ivs, lo=MONE, hi=ONE):
         if reach >= hi:
             return True
     return False
+
+
+def overlap(iv, piece):
+    """Length of the intersection of two closed intervals (0 if they are disjoint)."""
+    ov = min(iv[1], piece[1]) - max(iv[0], piece[0])
+    return ov if ov > 0 else F(0)
+
+
+def cut_terms(opts, piece, scale=CUT_SCALE):
+    """{name: ceil(scale * total overlap of that name's intervals with piece)} and the integer
+    right-hand side scale * |piece|. Overlaps of intervals with the same name (only 'TRUE' can
+    repeat: several untouched runners) are added, since each is a separate runner."""
+    acc = {}
+    for n, iv in opts:
+        ov = overlap(iv, piece)
+        if ov > 0:
+            acc[n] = acc.get(n, F(0)) + ov
+    terms = {n: int(math.ceil(scale * ov)) for n, ov in acc.items()}
+    rhs = scale * (piece[1] - piece[0])
+    if rhs.denominator != 1:
+        raise ValueError("cut scale must make the piece length an integer")
+    return terms, int(rhs)
 
 
 def norm_rule(rule):
@@ -324,9 +355,10 @@ def st(prefix, w, a, b, D, BD):
 
 
 def encode(Lmax, gain, D=4, beta_den=2, beta_max=2, ratio=8, smooth=None, Omax=None, base=2,
-           max_literals=None):
+           max_literals=None, cuts=False):
     """Solver-independent encoding. Names: 'TRUE'; 'k:e' kept, 'r:e' removed, 'p:e:A:B' base
     speed e rephased to alpha = A/D, beta = B/beta_den; 'a:o:A:B' non-base speed o added.
+    With cuts, enc['cuts'] holds (escape name, rhs, {name: coef}) covering-length cuts.
     Raises TooBig when the clause literals pass max_literals."""
     betas = beta_grid(beta_den, beta_max)
     BD = beta_den
@@ -339,7 +371,7 @@ def encode(Lmax, gain, D=4, beta_den=2, beta_max=2, ratio=8, smooth=None, Omax=N
     oset = set(odds)
     kept = {e: ("k:%d" % e if e in tset else "TRUE") for e in bases}
     names = {"TRUE"}
-    exactly_one, at_most_one, clauses = [], [], []
+    exactly_one, at_most_one, clauses, cut_list = [], [], [], []
     for e in touch:
         grp = ["k:%d" % e, "r:%d" % e]
         for a in alphas:
@@ -407,13 +439,17 @@ def encode(Lmax, gain, D=4, beta_den=2, beta_max=2, ratio=8, smooth=None, Omax=N
                         cont.append(pos[m])
                 clauses.append([esc, (n, False)] + cont)
                 nlit += 2 + len(cont)
+            if cuts:
+                for piece in CUT_PIECES:
+                    terms, rhs = cut_terms(opts, piece)
+                    cut_list.append((esc[0], rhs, terms))
             if max_literals is not None and nlit > max_literals:
                 raise TooBig("more than %d literals at q = %d" % (max_literals, q))
     return {
         "Lmax": Lmax, "gain": gain, "D": D, "beta_den": beta_den, "beta_max": beta_max,
         "ratio": ratio, "smooth": smooth, "Omax": Omax, "base": base, "touch": touch, "odds": odds,
         "names": names, "exactly_one": exactly_one, "at_most_one": at_most_one,
-        "clauses": clauses, "n_classes": n_classes,
+        "clauses": clauses, "n_classes": n_classes, "cuts": cut_list,
         "gain_plus": ["r:%d" % e for e in touch],
         "gain_minus": [x for g in at_most_one for x in g],
     }
@@ -427,6 +463,8 @@ def enc_stats(enc):
         "classes": enc["n_classes"],
         "touchable": len(enc["touch"]),
         "addable": len(enc["odds"]),
+        "cuts": len(enc.get("cuts", [])),
+        "cut_terms": sum(len(c[2]) for c in enc.get("cuts", [])),
     }
 
 
@@ -471,6 +509,10 @@ def eval_enc(enc, true):
     for cl in enc["clauses"]:
         if not any((n in true) == pos for n, pos in cl):
             return False, "clause %s" % (cl[:3],)
+    for esc, rhs, terms in enc.get("cuts", []):
+        lhs = sum(c for n, c in terms.items() if n in true) + (rhs if esc in true else 0)
+        if lhs < rhs:
+            return False, "cut %s %d < %d" % (esc, lhs, rhs)
     return True, None
 
 
@@ -504,9 +546,9 @@ def _neg(v):
     return ~v
 
 
-def _bound(solver):
-    """best objective bound across OR-Tools versions (property in new ones, method in old)."""
-    for nm in ("best_objective_bound", "BestObjectiveBound"):
+def _stat(solver, snake, camel):
+    """A solver statistic across OR-Tools versions (property in new ones, method in old)."""
+    for nm in (snake, camel):
         try:
             b = getattr(solver, nm)
         except Exception:  # noqa: BLE001
@@ -517,6 +559,11 @@ def _bound(solver):
         except Exception:  # noqa: BLE001
             continue
     return None
+
+
+def _bound(solver):
+    """best objective bound across OR-Tools versions."""
+    return _stat(solver, "best_objective_bound", "BestObjectiveBound")
 
 
 def _group(md, add, snake, camel, lits, exactly):
@@ -534,9 +581,21 @@ def _group(md, add, snake, camel, lits, exactly):
         add(sum(lits) <= 1)
 
 
-def solve(enc, time_limit, workers, hint=None, minimise_L=True):
-    """Returns dict(status, rule or None, L, bound, seconds). With minimise_L False it is a plain
-    feasibility problem (status OPTIMAL then only means: a rule was found)."""
+def _wsum(cp_model, vs, cs):
+    """Weighted sum of Booleans across OR-Tools versions."""
+    le = cp_model.LinearExpr
+    f = getattr(le, "weighted_sum", None) or getattr(le, "WeightedSum", None)
+    if f is not None:
+        try:
+            return f(vs, cs)
+        except Exception:  # noqa: BLE001
+            pass
+    return sum(c * v for v, c in zip(vs, cs))
+
+
+def solve(enc, time_limit, workers, hint=None, minimise_L=True, lin=None):
+    """Returns dict(status, rule or None, L, bound, seconds, stats). With minimise_L False it is a
+    plain feasibility problem (status OPTIMAL then only means: a rule was found)."""
     from ortools.sat.python import cp_model
     md = cp_model.CpModel()
     nb = _m(md, "new_bool_var", "NewBoolVar")
@@ -563,6 +622,11 @@ def solve(enc, time_limit, workers, hint=None, minimise_L=True):
     add(sum(V[x] for x in enc["gain_plus"]) - sum(V[x] for x in enc["gain_minus"]) >= enc["gain"])
     for cl in enc["clauses"]:
         bor([lit(n, pos) for n, pos in cl])
+    for esc, rhs, terms in enc.get("cuts", []):
+        names = sorted(terms)
+        vs = [V[n] for n in names] + [V[esc]]
+        cs = [terms[n] for n in names] + [rhs]
+        add(_wsum(cp_model, vs, cs) >= rhs)
     Lv = None
     if minimise_L:
         Lv = _m(md, "new_int_var", "NewIntVar")(0, enc["Lmax"], "L")
@@ -580,11 +644,19 @@ def solve(enc, time_limit, workers, hint=None, minimise_L=True):
         solver.parameters.num_workers = int(workers)
     except (AttributeError, ValueError):
         solver.parameters.num_search_workers = int(workers)
+    if lin is not None:
+        try:
+            solver.parameters.linearization_level = int(lin)
+        except (AttributeError, ValueError):
+            pass
     t0 = time.time()
     status = _m(solver, "solve", "Solve")(md)
     secs = time.time() - t0
     name = _m(solver, "status_name", "StatusName")(status)
-    out = {"status": name, "rule": None, "L": None, "bound": None, "seconds": round(secs, 1)}
+    out = {"status": name, "rule": None, "L": None, "bound": None, "seconds": round(secs, 1),
+           "solver": {"conflicts": _stat(solver, "num_conflicts", "NumConflicts"),
+                      "branches": _stat(solver, "num_branches", "NumBranches"),
+                      "wall": _stat(solver, "wall_time", "WallTime")}}
     if status in (cp_model.OPTIMAL, cp_model.FEASIBLE):
         val = _m(solver, "value", "Value")
         true = {n for n, var in V.items() if val(var)}
@@ -611,10 +683,11 @@ POLIAKOVA = {  # arXiv:2609.23952, Section 3 (Theorem 7): local, gain 1, L = 192
 HINTS = {"P2": (POLIAKOVA, 1), "P4": (POLIAKOVA, 2)}  # name -> (rule, speed factor)
 
 
-def _stairs(family, base, gain, steps, D=4, beta_den=2, ratio=8):
+def _stairs(family, base, gain, steps, D=4, beta_den=2, ratio=8, cuts=False, lin=None):
     return [{"tag": "%s_L%d" % (family, L), "family": family, "base": base, "Lmax": L,
              "gain": gain, "D": D, "beta_den": beta_den, "beta_max": 2, "ratio": ratio,
-             "smooth": None, "minutes": m, "minimise": False} for L, m in steps]
+             "smooth": None, "minutes": m, "minimise": False, "cuts": cuts, "lin": lin}
+            for L, m in steps]
 
 
 TIERS = (
@@ -638,6 +711,12 @@ TIERS = (
     + _stairs("B3n", 3, 1, [(177, 20), (285, 30)], D=9, ratio=4)
     # base 4, alphas in eighths, helpers up to 4q
     + _stairs("B4e", 4, 1, [(236, 20), (380, 30)], D=8, ratio=4)
+    # route 29: B2's menu with covering-length cuts and LP level 2, from small caps up
+    + [{"tag": "A192s3c", "family": "A192s3c", "base": 2, "Lmax": 192, "gain": 1, "D": 4,
+        "beta_den": 2, "beta_max": 2, "ratio": 8, "smooth": 3, "minutes": 4, "minimise": True,
+        "hint": "P2", "cuts": True, "lin": 2}]
+    + _stairs("C2", 2, 1, [(16, 3), (24, 4), (32, 6), (40, 10), (48, 20), (64, 30), (96, 45),
+                           (118, 60)], cuts=True, lin=2)
 )
 
 MAX_LITERALS = 6000000
@@ -645,7 +724,7 @@ MAX_LITERALS = 6000000
 
 def log(path, rec):
     with open(path, "a", encoding="utf-8") as fh:
-        fh.write(json.dumps(rec, sort_keys=True) + "\n")
+        fh.write(json.dumps(rec, sort_keys=True, default=str) + "\n")
 
 
 def verify_rule(rule, Wcap, nmax=96, seconds=900, base=2):
@@ -669,6 +748,14 @@ def verify_rule(rule, Wcap, nmax=96, seconds=900, base=2):
     return rec
 
 
+def time_share(left, minutes_this, minutes_rest):
+    """Seconds for a tier: its share of the time left (minus a 60 s reserve), at least 60 s.
+    minutes_rest counts this tier and every later one, so time a tier does not use passes on."""
+    usable = left - 60
+    tl = usable * minutes_this / max(minutes_rest, 1e-9)
+    return max(min(tl, usable), 60)
+
+
 def run(out_dir, minutes, workers, only=None, max_literals=MAX_LITERALS):
     os.makedirs(out_dir, exist_ok=True)
     jl = os.path.join(out_dir, "lrule.jsonl")
@@ -683,9 +770,8 @@ def run(out_dir, minutes, workers, only=None, max_literals=MAX_LITERALS):
     summary = {"version": VERSION, "tiers": []}
     status_parts = []
     tiers = [t for t in TIERS if only is None or t["tag"] in only or t["family"] in only]
-    total = sum(t["minutes"] for t in tiers)
     found = set()
-    for t in tiers:
+    for i, t in enumerate(tiers):
         left = t_end - time.time()
         if t["family"] in found:
             status_parts.append("%s=skipped(found)" % t["tag"])
@@ -693,8 +779,8 @@ def run(out_dir, minutes, workers, only=None, max_literals=MAX_LITERALS):
         if left < 120:
             status_parts.append("%s=skipped(time)" % t["tag"])
             continue
-        tl = min(60 * t["minutes"] * (60 * minutes / max(60 * total, 1)), left - 60)
-        tl = max(tl, 60)
+        rest = sum(t2["minutes"] for t2 in tiers[i:] if t2["family"] not in found)
+        tl = time_share(left, t["minutes"], rest)
         tb = time.time()
         base = t["base"]
         print("TIER %s building" % t["tag"], flush=True)
@@ -703,7 +789,7 @@ def run(out_dir, minutes, workers, only=None, max_literals=MAX_LITERALS):
         try:
             enc = encode(t["Lmax"], t["gain"], D=t["D"], beta_den=t["beta_den"],
                          beta_max=t["beta_max"], ratio=t["ratio"], smooth=t["smooth"], base=base,
-                         max_literals=max_literals)
+                         max_literals=max_literals, cuts=bool(t.get("cuts")))
         except TooBig as ex:
             rec.update({"status": "TOO_BIG", "error": str(ex),
                         "build_s": round(time.time() - tb, 1)})
@@ -721,12 +807,14 @@ def run(out_dir, minutes, workers, only=None, max_literals=MAX_LITERALS):
             hint_ok = eval_enc(enc, assignment(hint, enc))
         print("TIER %s build %s hint_ok=%s time_limit=%.0f" % (t["tag"], stats, hint_ok, tl), flush=True)
         try:
-            res = solve(enc, tl, workers, hint=hint, minimise_L=bool(t.get("minimise")))
+            res = solve(enc, tl, workers, hint=hint, minimise_L=bool(t.get("minimise")),
+                        lin=t.get("lin"))
         except Exception as ex:  # noqa: BLE001
             res = {"status": "ERROR", "error": repr(ex), "rule": None}
-        rec.update({"stats": stats, "hint_ok": hint_ok,
+        rec.update({"stats": stats, "hint_ok": hint_ok, "time_limit": round(tl, 1),
                     "status": res["status"], "L": res.get("L"), "bound": res.get("bound"),
                     "seconds": res.get("seconds"), "error": res.get("error"),
+                    "solver": res.get("solver"),
                     "enc_ok": res.get("enc_ok"), "enc_why": res.get("enc_why")})
         del enc
         gc.collect()
@@ -740,7 +828,8 @@ def run(out_dir, minutes, workers, only=None, max_literals=MAX_LITERALS):
             rec["verify"] = ver
             with open(os.path.join(out_dir, "rule_%s.json" % t["tag"]), "w", encoding="utf-8") as fh:
                 json.dump({"tag": t["tag"], "rule": rule_json(rule), "rule_fmt": fmt_rule(rule),
-                           "L": res.get("L"), "verify": ver, "tier": t}, fh, indent=1, sort_keys=True)
+                           "L": res.get("L"), "verify": ver, "tier": t}, fh, indent=1,
+                          sort_keys=True, default=str)
             print("RULE %s base=%d L=%s %s W=%s local_ok=%s direct_all_ok=%s new_sizes=%s" % (
                 t["tag"], base, res.get("L"), fmt_rule(rule), ver.get("W"), ver.get("local_ok"),
                 ver.get("direct_all_ok"), ver.get("new_sizes")), flush=True)
@@ -748,7 +837,8 @@ def run(out_dir, minutes, workers, only=None, max_literals=MAX_LITERALS):
                 found.add(t["family"])
         log(jl, rec)
         summary["tiers"].append({k: rec.get(k) for k in ("tag", "status", "L", "bound", "seconds",
-                                                          "stats", "rule_fmt", "verify", "error")})
+                                                          "time_limit", "stats", "solver",
+                                                          "rule_fmt", "verify", "error")})
         status_parts.append("%s=%s%s" % (t["tag"], rec["status"],
                                          "" if rec.get("L") is None else " L=%s" % rec["L"]))
         print("TIER %s status=%s L=%s bound=%s t=%ss" % (t["tag"], rec["status"], rec.get("L"),
@@ -769,7 +859,8 @@ def main(argv=None):
     ap.add_argument("--minutes", type=float, default=200)
     ap.add_argument("--workers", type=int, default=2)
     ap.add_argument("--only", nargs="*", default=None,
-                    help="tier tags or families (A192s3, B2, G2, A384s3b4, B4, B3, B3n, B4e)")
+                    help="tier tags or families (A192s3, B2, G2, A384s3b4, B4, B3, B3n, B4e, "
+                         "A192s3c, C2)")
     ap.add_argument("--max-literals", type=int, default=MAX_LITERALS)
     a = ap.parse_args(argv)
     run(a.out, a.minutes, a.workers, a.only, a.max_literals)
