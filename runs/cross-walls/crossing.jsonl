@@ -1,0 +1,1 @@
+{"anneal58": 3, "args": {"budget": 900.0, "inputs": ["runs/rules/wall_n081.json", "runs/rules/wall_n069.json", "cover_n079.json", "cover_n080.json", "cover_n082.json", "cover_n083.json"], "minutes": 90.0, "nice": false, "out": "/out", "vmax": 400, "workers": 2}, "files": 6, "md80": 1, "phase": "start", "python": "3.12.16", "t": 1796522862.2, "version": 1}

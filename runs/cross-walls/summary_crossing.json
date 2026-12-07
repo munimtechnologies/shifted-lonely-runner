@@ -1,0 +1,48 @@
+{
+ "done": 6,
+ "files": 6,
+ "minutes": 0.4,
+ "sizes_found": [
+  79,
+  80,
+  82,
+  83
+ ],
+ "version": 1,
+ "workers": [
+  {
+   "done": 3,
+   "error": null,
+   "found": [
+    {
+     "exact_margin_bound": 0.459,
+     "file": "found_n079_cover_n079_0.json",
+     "n": 79
+    },
+    {
+     "exact_margin_bound": 0.613,
+     "file": "found_n082_cover_n082_0.json",
+     "n": 82
+    }
+   ],
+   "wid": 0
+  },
+  {
+   "done": 3,
+   "error": null,
+   "found": [
+    {
+     "exact_margin_bound": 0.444,
+     "file": "found_n080_cover_n080_0.json",
+     "n": 80
+    },
+    {
+     "exact_margin_bound": 0.386,
+     "file": "found_n083_cover_n083_0.json",
+     "n": 83
+    }
+   ],
+   "wid": 1
+  }
+ ]
+}
