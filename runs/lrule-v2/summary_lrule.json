@@ -1,0 +1,196 @@
+{
+ "tiers": [
+  {
+   "L": 192,
+   "bound": 192.0,
+   "error": null,
+   "rule_fmt": "R=[8, 32, 192] S={12:1/2,1/2;16:0,-3/2;24:1/2,1/2;48:1/2,1/2;64:0,-1;96:1/2,1/2} A={3:1/4,0;9:1/4,0}",
+   "seconds": 7.7,
+   "stats": {
+    "addable": 5,
+    "build_s": 0.2,
+    "classes": 40,
+    "clauses": 1908,
+    "literals": 71576,
+    "touchable": 20,
+    "vars": 921
+   },
+   "status": "OPTIMAL",
+   "tag": "A192s3",
+   "verify": {
+    "W": 192,
+    "base": 2,
+    "direct": [
+     {
+      "N": 96,
+      "n": 95,
+      "ok": true
+     },
+     {
+      "N": 97,
+      "n": 96,
+      "ok": true
+     }
+    ],
+    "direct_all_ok": true,
+    "gain": 1,
+    "local_ok": true,
+    "n_from": 95,
+    "new_sizes": []
+   }
+  },
+  {
+   "L": null,
+   "bound": null,
+   "error": null,
+   "rule_fmt": null,
+   "seconds": 198.1,
+   "stats": {
+    "addable": 24,
+    "build_s": 0.3,
+    "classes": 48,
+    "clauses": 2348,
+    "literals": 138632,
+    "touchable": 24,
+    "vars": 1753
+   },
+   "status": "UNKNOWN",
+   "tag": "B2_L48",
+   "verify": null
+  },
+  {
+   "L": null,
+   "bound": null,
+   "error": null,
+   "rule_fmt": null,
+   "seconds": 297.1,
+   "stats": {
+    "addable": 32,
+    "build_s": 0.6,
+    "classes": 64,
+    "clauses": 3206,
+    "literals": 196454,
+    "touchable": 32,
+    "vars": 2337
+   },
+   "status": "UNKNOWN",
+   "tag": "B2_L64",
+   "verify": null
+  },
+  {
+   "L": null,
+   "bound": null,
+   "error": null,
+   "rule_fmt": null,
+   "seconds": 594.2,
+   "stats": {
+    "addable": 48,
+    "build_s": 0.7,
+    "classes": 96,
+    "clauses": 4912,
+    "literals": 304580,
+    "touchable": 48,
+    "vars": 3505
+   },
+   "status": "UNKNOWN",
+   "tag": "B2_L96",
+   "verify": null
+  },
+  {
+   "L": null,
+   "bound": null,
+   "error": null,
+   "rule_fmt": null,
+   "seconds": 1188.4,
+   "stats": {
+    "addable": 59,
+    "build_s": 0.9,
+    "classes": 118,
+    "clauses": 6012,
+    "literals": 370678,
+    "touchable": 59,
+    "vars": 4308
+   },
+   "status": "UNKNOWN",
+   "tag": "B2_L118",
+   "verify": null
+  },
+  {
+   "L": null,
+   "bound": null,
+   "error": null,
+   "rule_fmt": null,
+   "seconds": 1386.4,
+   "stats": {
+    "addable": 75,
+    "build_s": 1.0,
+    "classes": 150,
+    "clauses": 7766,
+    "literals": 483590,
+    "touchable": 75,
+    "vars": 5476
+   },
+   "status": "UNKNOWN",
+   "tag": "B2_L150",
+   "verify": null
+  },
+  {
+   "L": null,
+   "bound": null,
+   "error": null,
+   "rule_fmt": null,
+   "seconds": 2970.9,
+   "stats": {
+    "addable": 95,
+    "build_s": 1.3,
+    "classes": 190,
+    "clauses": 9914,
+    "literals": 619202,
+    "touchable": 95,
+    "vars": 6936
+   },
+   "status": "UNKNOWN",
+   "tag": "B2_L190",
+   "verify": null
+  },
+  {
+   "L": null,
+   "bound": null,
+   "error": null,
+   "rule_fmt": null,
+   "seconds": 792.3,
+   "stats": {
+    "addable": 60,
+    "build_s": 0.8,
+    "classes": 120,
+    "clauses": 6234,
+    "literals": 386746,
+    "touchable": 60,
+    "vars": 4381
+   },
+   "status": "UNKNOWN",
+   "tag": "G2_L120",
+   "verify": null
+  },
+  {
+   "L": null,
+   "bound": null,
+   "error": null,
+   "rule_fmt": null,
+   "seconds": 1980.6,
+   "stats": {
+    "addable": 96,
+    "build_s": 1.3,
+    "classes": 192,
+    "clauses": 10028,
+    "literals": 628810,
+    "touchable": 96,
+    "vars": 7009
+   },
+   "status": "UNKNOWN",
+   "tag": "G2_L192",
+   "verify": null
+  }
+ ],
+ "version": 2
+}
