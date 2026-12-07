@@ -7,8 +7,9 @@ Claude, published 2026-11-22), for n = 55, 56 and 57 (tomdif, published 2026-11-
 [1337isnot1337/solved-conjectures](https://github.com/1337isnot1337/solved-conjectures/tree/main/results/shifted-lonely-runner-counterexamples),
 unrefereed; 18..57 Lean-checked there in PR 755), for n = 63 (Callens,
 [Zenodo 24051700](https://doi.org/10.5281/zenodo.24051700), 2026-11-08, unrefereed), for
-**n = 79 (this repository, 2026-11-28, `cover_n079.json`, unrefereed)** and for
-n >= 95 (Poliakova, [arXiv:2609.23952](https://arxiv.org/abs/2609.23952)). Counterexamples for the remaining cases
+**n = 79, 80, 82 and 83 (this repository, 28 Nov to 4 Dec 2026, each checked by exact
+arithmetic and by the Lean kernel, unrefereed)** and for n >= 95 (Poliakova,
+[arXiv:2609.23952](https://arxiv.org/abs/2609.23952)). Counterexamples for the remaining cases
 would answer the first part of Zhang's question
 ([arXiv:2608.13599](https://arxiv.org/abs/2608.13599), Question 8.5) of whether it fails for
 every n >= 5. This repository searches for them and checks every candidate exactly.
@@ -17,56 +18,36 @@ By MV2 of Munim, Inc. (mv2@munimtech.com). Code Apache-2.0; text and data CC BY 
 The code and text were made with AI agents working in MV2's name. No human expert has
 checked them yet.
 
-## Status (2026-11-28, 11:00 UTC)
+## Status (2026-12-07, 09:00 UTC)
 
-- **New case: n = 79** ([RESULTS_n079.md](RESULTS_n079.md)). 79 runners with speeds up to 160
-  whose open arcs of radius 1/80 cover the circle: the even base 2, ..., 160 with 4, 16, 20, 40,
-  96, 120 removed, 8 speeds rephased and 3, 5, 9, 15, 45 added at about 1/4. Found by route 19d's
-  pre-registered target r80 (5-smooth speeds) and re-checked by four exact checkers
-  (`test_cover_n079.py`; stand-alone: `python verify_cover.py cover_n079.json`). Prior work
-  re-checked 2026-11-28 06:45-06:55 UTC, 08:45-09:00 UTC and 10:40-10:55 UTC (Zenodo API,
-  arXiv, solved-conjectures pull requests, F1Justin's MathLab, web): nothing claims n = 79.
-  Dropping any one of its 79 runners (shifts kept) leaves a gap at radius 1/79, so it does not
-  give n = 78 by deletion ([RESULTS_rules_r.md](RESULTS_rules_r.md), probe R7).
-- **Open now: 58 <= n <= 62, 64 <= n <= 78 and 80 <= n <= 94.**
-- **Route 19e running** ([PREREG_rules_t.md](PREREG_rules_t.md)). The same exact search
-  with 7-smooth speeds at the three bases where 7 first makes the top speed 2N touchable:
-  N = 63, 70, 84 (n = 62, 69, 83), with sanity tier t80. Gate probes T1 (t63) and T2 (t70)
-  each ended UNKNOWN after one 440 s turn (2 and 3 solver iterations). Addendum 1 adds
-  `long_run.py`, which runs the same search with caps of an hour per turn on a machine that can
-  run for many hours, together with route 19d's undecided tiers; the meaning of FOUND and
-  INFEASIBLE does not change.
-- **Route 19d graded in part** ([PREREG_rules_r.md](PREREG_rules_r.md),
-  [RESULTS_rules_r.md](RESULTS_rules_r.md)). The same search with 5-smooth speeds. Target r80
-  FOUND (n = 79), against our own 5% forecast (R-R5 Yes, R-R4 No); only one of 38 targets was
-  decided in the pre-registered window (R-R3 No), because each solver call takes minutes.
-  Sanity tier r64 FOUND a third n = 63 cover (`test_cover_r64.py`). r60, r75, r90, r72, r81,
-  the gain-2 tiers and r80g2 (n = 78, added after r80 was found) are undecided.
-- **Route 19c graded and confirmed** ([RESULTS_rules_q.md](RESULTS_rules_q.md)). In the small
-  menu that contains both known gain-1 constructions (s0 in quarters, beta in halves of delta,
-  3-smooth speeds), the exact search decided 38 of 40 targets, **all INFEASIBLE**: no gain-1
-  rule at any N in 59..95 except 64, and no gain-2 rule at N = 64 or 96. That is a negative for
-  that menu only. Letting the prime 5 in (route 19d) gives the n = 79 rule at N = 80.
-  Callens (a narrow menu INFEASIBLE for n = 39..93 except 81, which misses his own n = 63
-  cover; his wider menus were UNKNOWN) and F1Justin's MathLab
-  (N = 59 and 91..95, no control reported) had reported finite-menu negatives of their own.
-- **A smaller n = 63 cover** (`cover_n063_simple.json`, below). It touches 11 speeds of the
-  base where Callens's certificate touches 18. It is Poliakova's 9 -> 8 rule cut off at
-  2N = 128 by the top trick. n = 63 is Callens's case; this is a second certificate, not a new
-  case.
-- **Our n = 55** (`certs_lp.json`, commit 9276b4f) was found on the same day as tomdif's; we
-  count it as an independent certificate, not as a new case.
-- **Routes 19 and 19b closed** ([RESULTS_rules_o.md](RESULTS_rules_o.md),
-  [RESULTS_rules_p.md](RESULTS_rules_p.md)). In the large menu x almost every solver call ran
-  out of time.
-- **Routes 15-18 closed** ([RESULTS_rules_j.md](RESULTS_rules_j.md),
-  [RESULTS_rules_k.md](RESULTS_rules_k.md), [RESULTS_rules_l.md](RESULTS_rules_l.md),
-  [RESULTS_rules_n.md](RESULTS_rules_n.md)). Local searches around Callens's and Poliakova's
-  covers for n = 61, 62, 64 and 94 all ended at configurations that touch exactly. Every
-  blocking cycle is a pair of speeds summing to 2(n + 1), a rigid pair (below).
-- **Earlier routes** (2-14): see the table below and their RESULTS files. Independent re-check of
-  the published 18..54 certificates: all 37 pass MV2's three exact checkers
-  (`test_external_certs.py`, commit c702698).
+- **Open now: 58 <= n <= 62, 64 <= n <= 78, n = 81 and 84 <= n <= 94 (32 sizes).**
+- **Our counterexamples:** n = 79 (`cover_n079.json`, [RESULTS_n079.md](RESULTS_n079.md)),
+  n = 80 (`cover_n080.json`), n = 82 (`cover_n082.json`) and n = 83 (`cover_n083.json`). Each
+  is a list of speeds and exact rational shifts whose open arcs of radius 1/(n + 1) cover the
+  circle; each passes our exact rational checkers and a kernel-only Lean check generated by `gen_lean_cover.py` from the files in `lean/`
+  ([LEAN.md](LEAN.md), [LEAN_80.md](LEAN_80.md), [LEAN_8283.md](LEAN_8283.md)). Write-ups:
+  [n = 80](https://www.munimtech.com/research/shifted-lonely-runner-80),
+  [n = 82 and 83](https://www.munimtech.com/research/shifted-lonely-runner-82-83).
+- **Why the per-size searches stall** ([RESULTS_rules_be.md](RESULTS_rules_be.md),
+  [RESULTS_rules_bf.md](RESULTS_rules_bf.md), routes 25 and 26, `swaps.py`, `crossing.py`).
+  The near misses at 59, 61, 62, 69 and 81 are blocked by two runners that cross each other: a
+  two-runner cycle of speeds a and b has radius k gcd(a, b) / (2(a + b)), which is exactly
+  1/(n + 1) when a + b is a multiple of n + 1 (for example 160 + 86 = 3 x 82 at n = 81). Swapping
+  the runners involved found no new size.
+- **One rule for many sizes** (routes 27-30, `lrule.py`, `lrule_s.py`). By Poliakova's
+  Proposition 4 a local rule needing only the base b, 2b, ..., W gives counterexamples for every
+  n >= W/b - 1; her rule has b = 2, W = 192. Our exact CP-SAT encoding of her local criterion
+  reproduces L = 192 as optimal for 3-smooth speeds in base 2, but with every speed allowed
+  (bases 2, 3 and 4, caps up to 380) no cap was decided
+  ([RESULTS_rules_bh.md](RESULTS_rules_bh.md), [RESULTS_rules_bh_m.md](RESULTS_rules_bh_m.md)).
+  In base 4 the solver could not even prove that the doubled rule (L = 384) is the smallest for
+  3-smooth speeds. Pre-registered and queued: covering-length cuts for the all-speed problem
+  ([PREREG_rules_bi.md](PREREG_rules_bi.md)) and the 3-smooth menus in bases 4 and 6
+  ([PREREG_rules_bj.md](PREREG_rules_bj.md)).
+- **Earlier routes** (1-24): see the sections below, the table at the end, the RESULTS and PREREG
+  files, and the maps of what was tried ([MAP_local.md](MAP_local.md),
+  [MAP_negative.md](MAP_negative.md)). The status as of 28 Nov, when n = 79 was found, is kept in
+  the git history of this file.
 
 ## The n = 79 counterexample
 
@@ -135,6 +116,12 @@ cover at radius r = rho/(N + 1), rho >= 1, if and only if, for every touched q, 
 some runner (speed w, shift s0 + beta/(N + 1)) and integer J satisfy
 |(x - J)(N + 1) + (w/q) z + beta| <= rho with x = (w/q) k + s0.
 
+**Local criterion in any base** (routes 27-30, proof in the docstring of `lrule.py`): on the base
+b, 2b, ..., bN with delta = 1/(N + 1), base speed q = b j is only ever responsible for the
+residues k with gcd(k, j) = 1, and if for every touched q and such k the helper intervals of the
+runners present at base b..W cover z in [-1, 1], the rule is a closed delta-cover for every
+N >= W/b.
+
 **Endpoint criterion** (`top_q.indep_cover`): finitely many open arcs cover the circle if and
 only if every arc endpoint lies inside some arc. If a point is missed, the uncovered set is
 closed, non-empty and not the whole circle, so it has a boundary point, and that point is an
@@ -148,14 +135,20 @@ decides exactly whether they cover [0, 1].
 
 | file | what it does |
 |---|---|
-| `cover_n079.json`, `verify_cover.py`, `test_cover_n079.py` | the n = 79 counterexample, a stand-alone exact checker, and its re-check by four checkers |
+| `cover_n079.json`, `cover_n080.json`, `cover_n082.json`, `cover_n083.json`, `verify_cover.py`, `test_cover_n079.py` | our four new counterexamples and a stand-alone exact checker |
+| `gen_lean_cover.py`, `lean/`, `LEAN.md`, `LEAN_80.md`, `LEAN_8283.md` | Lean 4 kernel checks of the certificates and their logs |
+| `lrule_s.py`, `test_lrule_s.py`, `fetch_lrule.py`, `PREREG_rules_bj.md` | route 30: 3-smooth local rules in bases 4 and 6 (pre-registered) |
+| `lrule.py`, `test_lrule.py`, `PREREG_rules_bg.md`, `PREREG_rules_bh.md`, `PREREG_rules_bi.md`, `RESULTS_rules_bh.md`, `RESULTS_rules_bh_m.md` | routes 27-29: exact search for Poliakova-type local rules over every speed, bases 2, 3, 4 (graded: undecided), covering-length cuts (queued) |
+| `crossing.py`, `swaps.py`, `rules.py`, `RESULTS_rules_be.md`, `RESULTS_rules_bf.md` | routes 25-26: rule mutations and the exact two-runner crossing analysis of the stalls |
+| `gadget.py`, `chain.py`, `md80.py`, `grow80.py`, `anneal58.py`, `pair58.py` | the searches behind n = 80, 82 and 83 (route 24's `gadget.py` found 82 and 83; see the RESULTS files) |
+| `runs/` | raw records of the runs graded in the RESULTS files |
 | `certs_lp.json`, `test_certs_lp.py` | our n = 55 counterexample and its exact re-check by four checkers |
 | `cover_n063_simple.json`, `test_cover_n063_simple.py` | the smaller n = 63 cover and its exact re-check by four checkers |
 | `test_cover_r64.py` | a third n = 63 cover (route 19d's sanity tier) and its exact re-check |
 | `slr.py` | two independent exact certificate checkers (Fractions sweep; integer endpoint test) and the float search |
 | `test_slr.py` | standard-library tests; every expected value is proved by hand in a comment |
 | `job_slr.py`, `PREREG.md`, `RESULTS_gap.md` | route 1: direct search, n = 18..94 (certified 18-25, 27; not new) |
-| `rules.py`, `rule_search.py`, `test_rules.py`, `job_rules.py`, `PREREG_rules.md` | route 2: Poliakova-type local rules (exact criterion with proof, CP-SAT search) |
+| `rule_search.py`, `test_rules.py`, `job_rules.py`, `PREREG_rules.md` | route 2: Poliakova-type local rules (exact criterion with proof, CP-SAT search) |
 | `rules_m.py`, `rule_search_m.py`, `test_rules_m.py`, `job_rules_m.py`, `PREREG_rules_m.md` | route 3: local rules on a base of multiples of m |
 | `rule_search_s.py`, `test_rules_s.py`, `job_rules_s.py`, `PREREG_rules_s.md`, `RESULTS_rules_s.md` | route 10: local rules at threshold 58 over smooth speeds (graded) |
 | `rule_search_c.py`, `test_rules_c.py`, `job_rules_c.py`, `fetch_deps_c.py`, `PREREG_rules_c.md` | route 11: counterexample-guided exact search for rules on bases of multiples of 3, 4, 6, 12 |
@@ -188,24 +181,25 @@ R <= 1/(n+1) the shifted conjecture fails for v.
 ```
 python verify_cover.py cover_n079.json                                       # stand-alone, standard library
 python -m unittest -v test_cover_n079 test_certs_lp test_cover_n063_simple test_cover_r64
-python -m unittest -v test_slr test_rules test_rules_m test_rules_s test_rules_c test_descent_j test_descent_k test_polish_l test_climb_n test_top_o test_top_p test_top_q test_top_r test_long_run
-pip install ortools && python long_run.py --out out_long --hours 20 --cap 3600 --workers 3
+python -m unittest -v test_slr test_rules test_rules_m test_rules_s test_rules_c test_descent_j test_descent_k test_polish_l test_climb_n test_top_o test_top_p test_top_q test_top_r test_long_run test_lrule
+pip install ortools && python lrule.py --out out_lrule --minutes 30 --only A192s3   # L = 192 for 3-smooth speeds
 ```
 
 ## Credit
 
 The shifted conjecture's first counterexamples and the exact values of gamma_sh(1..n) are
 Blanco, Criado and Santos's. The counterexamples for 18..54 are aadrianvv's, and so are the
-ideas of warm chains, speed changes, grid-cell annealing, an LP polish and rigid time shifts.
-Those for 55, 56 and 57 are tomdif's. The quantity E_n, local rules, their locality proof, the
-9 -> 8 rules and the result for n >= 95 are Poliakova's (F1Justin's MathLab reports a larger
-linear constant, E_n >= floor(n/125)). The question is Zhang's. The m = 2
-rule-search negatives that routes 11 and 12 build on are tomdif's (`rule3.py`, `rule4.py`) and
-aadrianvv's (structured patch, issue 110). The one-runner extension bound for n = 57 and the
-idea of bounding extensions of a fixed cover are F1Justin's (PR 850, PR 1017), and so are the
-first fixed-K finite-menu negatives, at K = 59 and 91..95 (MathLab). The n = 63
-counterexample, the first inside 58..94, and the observation that its menu fails for N = 60..63
-and 65..95 are Xavier Callens's (Zenodo 24051700 and 24132291; CC BY 4.0); routes 15 to 19
-start from his certificate `cert_n063.json`. Route 19's reading of his cover as a rule with a
-top trick, the smaller n = 63 cover read as Poliakova's 9 -> 8 rule at N = 64, and the n = 79
-counterexample are ours.
+ideas of warm chains, speed changes, grid-cell annealing, an LP polish and rigid time shifts,
+the SAT model of local rules with fixed prime sets and the suggestion of bases of multiples of 3
+or 6 (issue 110). Those for 55, 56 and 57 are tomdif's. The quantity E_n, local rules, their
+locality proof, the 9 -> 8 rules, Proposition 4 and the result for n >= 95 are Poliakova's
+(F1Justin's MathLab reports a larger linear constant, E_n >= floor(n/125)). The question is
+Zhang's. The m = 2 rule-search negatives that routes 11 and 12 build on are tomdif's
+(`rule3.py`, `rule4.py`) and aadrianvv's (structured patch, issue 110). The one-runner
+extension bound for n = 57 and the idea of bounding extensions of a fixed cover are F1Justin's
+(PR 850, PR 1017), and so are the first fixed-K finite-menu negatives, at K = 59 and 91..95
+(MathLab). The n = 63 counterexample, the first inside 58..94, and the observation that its menu
+fails for N = 60..63 and 65..95 are Xavier Callens's (Zenodo 24051700 and 24132291; CC BY 4.0);
+routes 15 to 19 start from his certificate `cert_n063.json`. Route 19's reading of his cover as
+a rule with a top trick, the smaller n = 63 cover read as Poliakova's 9 -> 8 rule at N = 64, the
+n = 79, 80, 82 and 83 counterexamples and the two-runner crossing analysis are ours.
