@@ -1,0 +1,33 @@
+{
+ "done": 56,
+ "files": 56,
+ "minutes": 8.2,
+ "sizes_found": [],
+ "version": 1,
+ "workers": [
+  {
+   "done": 14,
+   "error": null,
+   "found": [],
+   "wid": 0
+  },
+  {
+   "done": 14,
+   "error": null,
+   "found": [],
+   "wid": 1
+  },
+  {
+   "done": 14,
+   "error": null,
+   "found": [],
+   "wid": 2
+  },
+  {
+   "done": 14,
+   "error": null,
+   "found": [],
+   "wid": 3
+  }
+ ]
+}

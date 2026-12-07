@@ -1,0 +1,1 @@
+{"anneal58": 3, "args": {"budget": 240.0, "inputs": ["E:\\MV2-Pursuit\\work\\slr-cross\\in\\*.json"], "minutes": 150.0, "nice": true, "out": "E:\\MV2-Pursuit\\work\\slr-cross\\out", "vmax": 400, "workers": 4}, "files": 56, "md80": 1, "phase": "start", "python": "3.11.9", "t": 1796530085.3, "version": 1}

@@ -1,0 +1,38 @@
+﻿Tests started UTC: 2026-12-06T04:07:14Z
+Tests ended UTC: 2026-12-06T04:07:30Z
+Command: python -m unittest -v test_crossing test_swaps (in R/code)
+Exit code: 0
+--- last 40 lines ---
+python.exe : test_symmetric (test_crossing.Arithmetic.test_symmetric) ... ok
+At line:1 char:82
++ ... H:mm:ssZ"); & python -m unittest -v test_crossing test_swaps *> "$R\t ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (test_symmetric ...mmetric) ... ok:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+test_the_two_walls (test_crossing.Arithmetic.test_the_two_walls) ... ok
+test_dinkelbach_finds_the_larger_ratio (test_crossing.Cycles.test_dinkelbach_finds_the_larger_ratio) ... ok
+test_self_loop (test_crossing.Cycles.test_self_loop) ... ok
+test_two_node_cycle (test_crossing.Cycles.test_two_node_cycle) ... ok
+test_order (test_crossing.Files.test_order) ... ok
+test_wall_file_loads (test_crossing.Files.test_wall_file_loads) ... ok
+test_critical_cycle_is_below_gamma (test_crossing.OnTheEighty.test_critical_cycle_is_below_gamma) ... ok
+test_edges_match_anneal58 (test_crossing.OnTheEighty.test_edges_match_anneal58) ... ok
+test_load (test_crossing.OnTheEighty.test_load) ... ok
+test_swaps_keep_the_shape (test_crossing.OnTheEighty.test_swaps_keep_the_shape) ... ok
+test_descent_from_a_rule_never_grows (test_swaps.Diagnosis.test_descent_from_a_rule_never_grows) ... ok
+test_float_E_of_the_83 (test_swaps.Diagnosis.test_float_E_of_the_83) ... ok
+test_gap_detail_adds_up (test_swaps.Diagnosis.test_gap_detail_adds_up) ... ok
+test_wall_profile_is_monotone (test_swaps.Diagnosis.test_wall_profile_is_monotone) ... ok
+test_counts_and_ranges (test_swaps.Shapes.test_counts_and_ranges) ... ok
+test_nearest (test_swaps.Shapes.test_nearest) ... ok
+test_plan (test_swaps.Shapes.test_plan) ... ok
+test_r5_is_the_gadget_shape (test_swaps.Shapes.test_r5_is_the_gadget_shape) ... ok
+test_every_pair_starts (test_swaps.Starts.test_every_pair_starts) ... ok
+test_new_speeds_get_their_start (test_swaps.Starts.test_new_speeds_get_their_start) ... ok
+test_start_83_is_the_cover (test_swaps.Starts.test_start_83_is_the_cover) ... ok
+
+----------------------------------------------------------------------
+Ran 22 tests in 7.565s
+
+OK
