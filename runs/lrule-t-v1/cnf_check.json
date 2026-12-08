@@ -1,0 +1,121 @@
+{
+ "checks": [
+  {
+   "Lmax": 192,
+   "as_expected": true,
+   "base": 2,
+   "budget": 1000000,
+   "build_s": 0.0,
+   "clauses": 4984,
+   "enc_ok": [
+    true,
+    null
+   ],
+   "expect": "SAT",
+   "local_ok": true,
+   "rule": {
+    "added": {
+     "3": [
+      "1/4",
+      "0"
+     ],
+     "9": [
+      "1/4",
+      "0"
+     ]
+    },
+    "removed": [
+     8,
+     32,
+     192
+    ],
+    "rephased": {
+     "12": [
+      "1/2",
+      "1/2"
+     ],
+     "16": [
+      "0",
+      "-1"
+     ],
+     "24": [
+      "1/2",
+      "1/2"
+     ],
+     "48": [
+      "1/2",
+      "1/2"
+     ],
+     "64": [
+      "0",
+      "-1"
+     ],
+     "96": [
+      "1/2",
+      "1/2"
+     ]
+    }
+   },
+   "seconds": 0.0,
+   "smooth": 3,
+   "solver": "g4",
+   "stats": {
+    "conflicts": 0,
+    "decisions": 5,
+    "propagations": 1936,
+    "restarts": 1
+   },
+   "status": "SAT",
+   "tag": "P2_assumed",
+   "vars": 1935
+  },
+  {
+   "Lmax": 192,
+   "as_expected": true,
+   "base": 2,
+   "budget": 5000000,
+   "build_s": 0.0,
+   "clauses": 4761,
+   "expect": "UNSAT",
+   "seconds": 1.5,
+   "smooth": [
+    3,
+    162,
+    2,
+    false
+   ],
+   "solver": "g4",
+   "stats": {
+    "conflicts": 35798,
+    "decisions": 67848,
+    "propagations": 4965556,
+    "restarts": 98
+   },
+   "status": "UNSAT",
+   "tag": "B2_t162",
+   "vars": 1856
+  },
+  {
+   "Lmax": 216,
+   "as_expected": true,
+   "base": 4,
+   "budget": 20000000,
+   "build_s": 0.0,
+   "clauses": 5551,
+   "expect": "UNSAT",
+   "seconds": 4.8,
+   "smooth": 3,
+   "solver": "g4",
+   "stats": {
+    "conflicts": 74484,
+    "decisions": 126871,
+    "propagations": 12219262,
+    "restarts": 112
+   },
+   "status": "UNSAT",
+   "tag": "S4_L216",
+   "vars": 2054
+  }
+ ],
+ "pysat": "1.9.dev26"
+}

@@ -1,0 +1,158 @@
+{
+ "lrule_version": 3,
+ "tiers": [
+  {
+   "D": 4,
+   "Lmax": 384,
+   "base": 4,
+   "beta_den": 2,
+   "beta_max": 2,
+   "family": "T4h_W384",
+   "gain": 1,
+   "hint": "P4",
+   "minimise": false,
+   "minutes": 4,
+   "ratio": 8,
+   "smooth": [
+    3,
+    384,
+    4,
+    true
+   ],
+   "tag": "T4h_W384_t384"
+  },
+  {
+   "D": 4,
+   "Lmax": 288,
+   "base": 4,
+   "beta_den": 2,
+   "beta_max": 2,
+   "family": "T4w288",
+   "gain": 1,
+   "minimise": false,
+   "minutes": 12,
+   "ratio": 8,
+   "smooth": [
+    3,
+    216,
+    4,
+    false
+   ],
+   "tag": "T4w288_t216"
+  },
+  {
+   "D": 4,
+   "Lmax": 288,
+   "base": 4,
+   "beta_den": 2,
+   "beta_max": 2,
+   "family": "T4w288",
+   "gain": 1,
+   "minimise": false,
+   "minutes": 12,
+   "ratio": 8,
+   "smooth": [
+    3,
+    256,
+    4,
+    true
+   ],
+   "tag": "T4w288_t256"
+  },
+  {
+   "D": 4,
+   "Lmax": 288,
+   "base": 4,
+   "beta_den": 2,
+   "beta_max": 2,
+   "family": "T4w288",
+   "gain": 1,
+   "minimise": false,
+   "minutes": 12,
+   "ratio": 8,
+   "smooth": [
+    3,
+    288,
+    4,
+    true
+   ],
+   "tag": "T4w288_t288"
+  },
+  {
+   "D": 4,
+   "Lmax": 324,
+   "base": 4,
+   "beta_den": 2,
+   "beta_max": 2,
+   "family": "T4w324",
+   "gain": 1,
+   "minimise": false,
+   "minutes": 30,
+   "ratio": 8,
+   "smooth": [
+    3,
+    216,
+    4,
+    false
+   ],
+   "tag": "T4w324_t216"
+  },
+  {
+   "D": 4,
+   "Lmax": 324,
+   "base": 4,
+   "beta_den": 2,
+   "beta_max": 2,
+   "family": "T4w324",
+   "gain": 1,
+   "minimise": false,
+   "minutes": 30,
+   "ratio": 8,
+   "smooth": [
+    3,
+    256,
+    4,
+    true
+   ],
+   "tag": "T4w324_t256"
+  },
+  {
+   "D": 4,
+   "Lmax": 324,
+   "base": 4,
+   "beta_den": 2,
+   "beta_max": 2,
+   "family": "T4w324",
+   "gain": 1,
+   "minimise": false,
+   "minutes": 30,
+   "ratio": 8,
+   "smooth": [
+    3,
+    288,
+    4,
+    true
+   ],
+   "tag": "T4w324_t288"
+  },
+  {
+   "D": 4,
+   "Lmax": 324,
+   "base": 4,
+   "beta_den": 2,
+   "beta_max": 2,
+   "family": "T4w324",
+   "gain": 1,
+   "minimise": false,
+   "minutes": 30,
+   "ratio": 8,
+   "smooth": [
+    3,
+    324,
+    4,
+    true
+   ],
+   "tag": "T4w324_t324"
+  }
+ ]
+}

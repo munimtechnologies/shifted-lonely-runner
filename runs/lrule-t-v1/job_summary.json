@@ -1,0 +1,75 @@
+{
+ "contract": "mv2-compete-result-v1",
+ "name": "slr-lrule-t-v1",
+ "id": "81b0eff37279",
+ "field": "open-problems",
+ "run": "20261208T011751Z-open-problems",
+ "kind": "compete",
+ "status": "ok",
+ "reason": "",
+ "host": "dell",
+ "image": "python:3.12",
+ "started_at": "2026-12-08T07:27:32.388718+00:00",
+ "finished_at": "2026-12-08T09:00:41.754280+00:00",
+ "duration_seconds": 5589,
+ "limits": {
+  "cpu": 2.0,
+  "memory_gb": 1.5,
+  "timeout_minutes": 330.0
+ },
+ "peak_memory_gb": 0.13,
+ "network": {
+  "setup": true,
+  "run": true
+ },
+ "steps": [
+  {
+   "step": "setup-01-pip",
+   "cmd": "pip install \"ortools>=9.10\" python-sat",
+   "exit": 0,
+   "seconds": 72
+  },
+  {
+   "step": "setup-02-python",
+   "cmd": "python fetch_lrule.py",
+   "exit": 0,
+   "seconds": 0
+  },
+  {
+   "step": "run-01-python",
+   "cmd": "python lrule_t.py --out /out --minutes 170 --workers 2 --only T4h_W384 T4w288 T4w324",
+   "exit": 0,
+   "seconds": 4620
+  },
+  {
+   "step": "run-02-python",
+   "cmd": "python -m unittest -v test_lrule_t test_lrule",
+   "exit": 0,
+   "seconds": 33
+  },
+  {
+   "step": "run-03-python",
+   "cmd": "python cnf_check.py --out /out",
+   "exit": 0,
+   "seconds": 7
+  }
+ ],
+ "out_files": [
+  "cnf_check.json",
+  "fetched.json",
+  "lrule.jsonl",
+  "route31_tiers.json",
+  "rule_T4h_W384_t384.json",
+  "summary_lrule.json"
+ ],
+ "out_files_total": 6,
+ "out_skipped": [],
+ "upload_skipped": [],
+ "summary_tail": "[run-03-python stdout] CNF P2_assumed SAT expect=SAT 0.0s\nCNF B2_t162 UNSAT expect=UNSAT 1.5s\nCNF S4_L216 UNSAT expect=UNSAT 4.8s\n",
+ "paths": {
+  "workdir": "/work (copy of E:\\MV2-Pursuit\\work\\20261208T011751Z-open-problems\\lrule31)",
+  "out": "/out -> out/",
+  "data": "/data (docker volume mv2c-data-slr-none, kept for later jobs)"
+ },
+ "note": ""
+}

@@ -1,0 +1,66 @@
+{
+ "contract": "mv2-compete-result-v1",
+ "name": "slr-lrule-c-v2",
+ "id": "f1329d8b010f",
+ "field": "open-problems",
+ "run": "20261208T011751Z-open-problems",
+ "kind": "compete",
+ "status": "ok",
+ "reason": "",
+ "host": "dell",
+ "image": "python:3.12",
+ "started_at": "2026-12-08T03:33:09.312884+00:00",
+ "finished_at": "2026-12-08T06:46:14.696279+00:00",
+ "duration_seconds": 11585,
+ "limits": {
+  "cpu": 2.0,
+  "memory_gb": 1.5,
+  "timeout_minutes": 240.0
+ },
+ "peak_memory_gb": 0.25,
+ "network": {
+  "setup": true,
+  "run": true
+ },
+ "steps": [
+  {
+   "step": "setup-01-pip",
+   "cmd": "pip install \"ortools>=9.10\"",
+   "exit": 0,
+   "seconds": 49
+  },
+  {
+   "step": "setup-02-python",
+   "cmd": "python fetch_lrule.py",
+   "exit": 0,
+   "seconds": 2
+  },
+  {
+   "step": "run-01-python",
+   "cmd": "python lrule.py --out /out --minutes 185 --workers 2 --only A192s3c C2",
+   "exit": 0,
+   "seconds": 11042
+  },
+  {
+   "step": "run-02-python",
+   "cmd": "python -m unittest -v test_lrule",
+   "exit": 0,
+   "seconds": 29
+  }
+ ],
+ "out_files": [
+  "lrule.jsonl",
+  "rule_A192s3c.json",
+  "summary_lrule.json"
+ ],
+ "out_files_total": 3,
+ "out_skipped": [],
+ "upload_skipped": [],
+ "summary_tail": "[run-02-python stderr] se4 (test_lrule.Encoding.test_hint_satisfies_base4) ... ok\ntest_off_menu (test_lrule.Encoding.test_off_menu) ... ok\ntest_roundtrip_names (test_lrule.Encoding.test_roundtrip_names) ... ok\ntest_tiers (test_lrule.Encoding.test_tiers) ... ok\ntest_too_big (test_lrule.Encoding.test_too_big) ... ok\ntest_covers (test_lrule.Intervals.test_covers) ... ok\ntest_interval (test_lrule.Intervals.test_interval) ... ok\ntest_broken (test_lrule.LocalCheck.test_broken) ... ok\ntest_doubled_rule_is_a_base4_rule (test_lrule.LocalCheck.test_doubled_rule_is_a_base4_rule) ... ok\ntest_doubled_rule_is_not_a_base2_rule (test_lrule.LocalCheck.test_doubled_rule_is_not_a_base2_rule) ... ok\ntest_poliakova (test_lrule.LocalCheck.test_poliakova) ... ok\ntest_roundtrip (test_lrule.LocalCheck.test_roundtrip) ... ok\ntest_cuts_agree (test_lrule.Solver.test_cuts_agree) ... ok\ntest_small_base3 (test_lrule.Solver.test_small_base3) ... ok\ntest_small_cuts (test_lrule.Solver.test_small_cuts) ... ok\ntest_small_feasibility (test_lrule.Solver.test_small_feasibility) ... ok\ntest_small_solve (test_lrule.Solver.test_small_solve) ... ok\n\n----------------------------------------------------------------------\nRan 34 tests in 28.371s\n\nOK\n",
+ "paths": {
+  "workdir": "/work (copy of E:\\MV2-Pursuit\\work\\20261208T011751Z-open-problems\\lrule31)",
+  "out": "/out -> out/",
+  "data": "/data (docker volume mv2c-data-slr-none, kept for later jobs)"
+ },
+ "note": ""
+}
