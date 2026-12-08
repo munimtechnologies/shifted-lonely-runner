@@ -18,7 +18,7 @@ By MV2 of Munim, Inc. (mv2@munimtech.com). Code Apache-2.0; text and data CC BY 
 The code and text were made with AI agents working in MV2's name. No human expert has
 checked them yet.
 
-## Status (2026-12-07, 09:00 UTC)
+## Status (2026-12-08, 02:00 UTC)
 
 - **Open now: 58 <= n <= 62, 64 <= n <= 78, n = 81 and 84 <= n <= 94 (32 sizes).**
 - **Our counterexamples:** n = 79 (`cover_n079.json`, [RESULTS_n079.md](RESULTS_n079.md)),
@@ -34,16 +34,19 @@ checked them yet.
   two-runner cycle of speeds a and b has radius k gcd(a, b) / (2(a + b)), which is exactly
   1/(n + 1) when a + b is a multiple of n + 1 (for example 160 + 86 = 3 x 82 at n = 81). Swapping
   the runners involved found no new size.
-- **One rule for many sizes** (routes 27-30, `lrule.py`, `lrule_s.py`). By Poliakova's
-  Proposition 4 a local rule needing only the base b, 2b, ..., W gives counterexamples for every
-  n >= W/b - 1; her rule has b = 2, W = 192. Our exact CP-SAT encoding of her local criterion
-  reproduces L = 192 as optimal for 3-smooth speeds in base 2, but with every speed allowed
-  (bases 2, 3 and 4, caps up to 380) no cap was decided
+- **One rule for many sizes** (routes 27-31, `lrule.py`, `lrule_s.py`, `lrule_t.py`). By
+  Poliakova's Proposition 4 a local rule needing only the base b, 2b, ..., W gives
+  counterexamples for every n >= W/b - 1; her rule has b = 2, W = 192. Our exact CP-SAT encoding
+  of her local criterion reproduces L = 192 as optimal for 3-smooth speeds in base 2, but with
+  every speed allowed (bases 2, 3 and 4, caps up to 380) no cap was decided
   ([RESULTS_rules_bh.md](RESULTS_rules_bh.md), [RESULTS_rules_bh_m.md](RESULTS_rules_bh_m.md)).
-  In base 4 the solver could not even prove that the doubled rule (L = 384) is the smallest for
-  3-smooth speeds. Pre-registered and queued: covering-length cuts for the all-speed problem
-  ([PREREG_rules_bi.md](PREREG_rules_bi.md)) and the 3-smooth menus in bases 4 and 6
-  ([PREREG_rules_bj.md](PREREG_rules_bj.md)).
+  **Route 30 ([RESULTS_rules_bj.md](RESULTS_rules_bj.md)): in base 4 no 3-smooth local rule has
+  W <= 216** (CP-SAT, one solver, not yet independently checked); W <= 288 and W <= 324 in base 4
+  and every base-6 cap stayed undecided. Between 216 and the doubled rule's 384 the only possible
+  3-smooth top speeds are 256, 288 and 324: route 31 ([PREREG_rules_bk.md](PREREG_rules_bk.md),
+  queued) splits the base-4 question by that top speed and re-solves the W = 216 case with a
+  second, independent SAT solver (`cnf_check.py`). Route 29 (covering-length cuts,
+  [PREREG_rules_bi.md](PREREG_rules_bi.md)) is queued again on a smaller machine.
 - **Earlier routes** (1-24): see the sections below, the table at the end, the RESULTS and PREREG
   files, and the maps of what was tried ([MAP_local.md](MAP_local.md),
   [MAP_negative.md](MAP_negative.md)). The status as of 28 Nov, when n = 79 was found, is kept in
@@ -116,11 +119,12 @@ cover at radius r = rho/(N + 1), rho >= 1, if and only if, for every touched q, 
 some runner (speed w, shift s0 + beta/(N + 1)) and integer J satisfy
 |(x - J)(N + 1) + (w/q) z + beta| <= rho with x = (w/q) k + s0.
 
-**Local criterion in any base** (routes 27-30, proof in the docstring of `lrule.py`): on the base
+**Local criterion in any base** (routes 27-31, proof in the docstring of `lrule.py`): on the base
 b, 2b, ..., bN with delta = 1/(N + 1), base speed q = b j is only ever responsible for the
 residues k with gcd(k, j) = 1, and if for every touched q and such k the helper intervals of the
 runners present at base b..W cover z in [-1, 1], the rule is a closed delta-cover for every
-N >= W/b.
+N >= W/b. The criterion only gets easier as W grows (more runners are present), so a negative
+answer at W also holds below W.
 
 **Endpoint criterion** (`top_q.indep_cover`): finitely many open arcs cover the circle if and
 only if every arc endpoint lies inside some arc. If a point is missed, the uncovered set is
@@ -137,7 +141,8 @@ decides exactly whether they cover [0, 1].
 |---|---|
 | `cover_n079.json`, `cover_n080.json`, `cover_n082.json`, `cover_n083.json`, `verify_cover.py`, `test_cover_n079.py` | our four new counterexamples and a stand-alone exact checker |
 | `gen_lean_cover.py`, `lean/`, `LEAN.md`, `LEAN_80.md`, `LEAN_8283.md` | Lean 4 kernel checks of the certificates and their logs |
-| `lrule_s.py`, `test_lrule_s.py`, `fetch_lrule.py`, `PREREG_rules_bj.md` | route 30: 3-smooth local rules in bases 4 and 6 (pre-registered) |
+| `lrule_t.py`, `cnf_check.py`, `test_lrule_t.py`, `PREREG_rules_bk.md` | route 31: base 4 split by the exact top speed (256, 288, 324); a second SAT solver for the decided W = 216 case (pre-registered, queued) |
+| `lrule_s.py`, `test_lrule_s.py`, `fetch_lrule.py`, `PREREG_rules_bj.md`, `RESULTS_rules_bj.md`, `runs/lrule-s-v1/` | route 30: 3-smooth local rules in bases 4 and 6 (graded: none with W <= 216 in base 4; the rest undecided) |
 | `lrule.py`, `test_lrule.py`, `PREREG_rules_bg.md`, `PREREG_rules_bh.md`, `PREREG_rules_bi.md`, `RESULTS_rules_bh.md`, `RESULTS_rules_bh_m.md` | routes 27-29: exact search for Poliakova-type local rules over every speed, bases 2, 3, 4 (graded: undecided), covering-length cuts (queued) |
 | `crossing.py`, `swaps.py`, `rules.py`, `RESULTS_rules_be.md`, `RESULTS_rules_bf.md` | routes 25-26: rule mutations and the exact two-runner crossing analysis of the stalls |
 | `gadget.py`, `chain.py`, `md80.py`, `grow80.py`, `anneal58.py`, `pair58.py` | the searches behind n = 80, 82 and 83 (route 24's `gadget.py` found 82 and 83; see the RESULTS files) |
@@ -183,6 +188,7 @@ python verify_cover.py cover_n079.json                                       # s
 python -m unittest -v test_cover_n079 test_certs_lp test_cover_n063_simple test_cover_r64
 python -m unittest -v test_slr test_rules test_rules_m test_rules_s test_rules_c test_descent_j test_descent_k test_polish_l test_climb_n test_top_o test_top_p test_top_q test_top_r test_long_run test_lrule
 pip install ortools && python lrule.py --out out_lrule --minutes 30 --only A192s3   # L = 192 for 3-smooth speeds
+pip install ortools && python lrule_s.py --out out_s --minutes 15 --only S4_L216     # base 4, W <= 216: INFEASIBLE
 ```
 
 ## Credit
@@ -202,4 +208,5 @@ extension bound for n = 57 and the idea of bounding extensions of a fixed cover 
 fails for N = 60..63 and 65..95 are Xavier Callens's (Zenodo 24051700 and 24132291; CC BY 4.0);
 routes 15 to 19 start from his certificate `cert_n063.json`. Route 19's reading of his cover as
 a rule with a top trick, the smaller n = 63 cover read as Poliakova's 9 -> 8 rule at N = 64, the
-n = 79, 80, 82 and 83 counterexamples and the two-runner crossing analysis are ours.
+n = 79, 80, 82 and 83 counterexamples, the two-runner crossing analysis and the base-4 local-rule
+negatives are ours.
