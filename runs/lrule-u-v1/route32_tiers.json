@@ -1,0 +1,157 @@
+{
+ "decided": {
+  "4,3": [
+   216,
+   "S4_L216, RESULTS_rules_bj.md (CP-SAT INFEASIBLE)"
+  ]
+ },
+ "lrule_version": 3,
+ "tiers": [
+  {
+   "D": 4,
+   "Lmax": 384,
+   "base": 4,
+   "beta_den": 2,
+   "beta_max": 2,
+   "family": "U4h_W384",
+   "gain": 1,
+   "hint": "P4",
+   "minimise": false,
+   "minutes": 3,
+   "ratio": 8,
+   "smooth": {
+    "P": 3,
+    "base": 4,
+    "forced": true,
+    "layers": [
+     3,
+     9,
+     27,
+     81
+    ],
+    "top": 384
+   },
+   "tag": "U4h_W384_t384"
+  },
+  {
+   "D": 4,
+   "Lmax": 380,
+   "base": 4,
+   "beta_den": 2,
+   "beta_max": 2,
+   "family": "U4w380",
+   "gain": 1,
+   "minimise": false,
+   "minutes": 32,
+   "ratio": 8,
+   "smooth": {
+    "P": 3,
+    "base": 4,
+    "forced": true,
+    "layers": [
+     3,
+     9,
+     27,
+     81
+    ],
+    "top": 256
+   },
+   "tag": "U4w380_t256"
+  },
+  {
+   "D": 4,
+   "Lmax": 380,
+   "base": 4,
+   "beta_den": 2,
+   "beta_max": 2,
+   "family": "N4w380",
+   "gain": 1,
+   "minimise": false,
+   "minutes": 14,
+   "ratio": 8,
+   "smooth": {
+    "P": 3,
+    "base": 4,
+    "forced": true,
+    "layers": [],
+    "top": 256
+   },
+   "tag": "N4w380_t256"
+  },
+  {
+   "D": 4,
+   "Lmax": 380,
+   "base": 4,
+   "beta_den": 2,
+   "beta_max": 2,
+   "family": "U4w380",
+   "gain": 1,
+   "minimise": false,
+   "minutes": 32,
+   "ratio": 8,
+   "smooth": {
+    "P": 3,
+    "base": 4,
+    "forced": false,
+    "layers": [
+     3,
+     9,
+     27,
+     81
+    ],
+    "top": 216
+   },
+   "tag": "U4w380_t216"
+  },
+  {
+   "D": 4,
+   "Lmax": 380,
+   "base": 4,
+   "beta_den": 2,
+   "beta_max": 2,
+   "family": "U4w380",
+   "gain": 1,
+   "minimise": false,
+   "minutes": 32,
+   "ratio": 8,
+   "smooth": {
+    "P": 3,
+    "base": 4,
+    "forced": true,
+    "layers": [
+     3,
+     9,
+     27,
+     81
+    ],
+    "top": 288
+   },
+   "tag": "U4w380_t288"
+  },
+  {
+   "D": 4,
+   "Lmax": 380,
+   "base": 4,
+   "beta_den": 2,
+   "beta_max": 2,
+   "family": "U4w380",
+   "gain": 1,
+   "minimise": false,
+   "minutes": 32,
+   "ratio": 8,
+   "smooth": {
+    "P": 3,
+    "base": 4,
+    "forced": true,
+    "layers": [
+     3,
+     9,
+     27,
+     81
+    ],
+    "top": 324
+   },
+   "tag": "U4w380_t324"
+  }
+ ]
+}

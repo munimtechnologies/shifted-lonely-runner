@@ -1,0 +1,285 @@
+{
+ "base": 4,
+ "checks": [
+  {
+   "Lmax": 384,
+   "as_expected": true,
+   "assumed_rule_eval": [
+    true,
+    null
+   ],
+   "budget": 2000000,
+   "build_s": 0.0,
+   "clauses": 6808,
+   "duty_classes": 50,
+   "enc_ok": [
+    true,
+    null
+   ],
+   "expect": "SAT",
+   "forced_top": null,
+   "local_ok": true,
+   "odds": 11,
+   "rule": {
+    "added": {
+     "18": [
+      "1/4",
+      "0"
+     ],
+     "6": [
+      "1/4",
+      "0"
+     ]
+    },
+    "removed": [
+     16,
+     64,
+     384
+    ],
+    "rephased": {
+     "128": [
+      "0",
+      "-1"
+     ],
+     "192": [
+      "1/2",
+      "1/2"
+     ],
+     "24": [
+      "1/2",
+      "1/2"
+     ],
+     "32": [
+      "0",
+      "-1"
+     ],
+     "48": [
+      "1/2",
+      "1/2"
+     ],
+     "96": [
+      "1/2",
+      "1/2"
+     ]
+    }
+   },
+   "seconds": 0.0,
+   "smooth": 3,
+   "solver": "g4",
+   "stats": {
+    "conflicts": 0,
+    "decisions": 11,
+    "propagations": 2482,
+    "restarts": 1
+   },
+   "status": "SAT",
+   "tag": "P4_assumed",
+   "touch": 20,
+   "vars": 2481,
+   "wall_s": 0.5
+  },
+  {
+   "Lmax": 380,
+   "as_expected": true,
+   "budget": 15000000,
+   "build_s": 0.0,
+   "clauses": 5822,
+   "duty_classes": 40,
+   "expect": "UNSAT",
+   "forced_top": null,
+   "odds": 11,
+   "seconds": 3.3,
+   "smooth": [
+    3,
+    216,
+    4,
+    false
+   ],
+   "solver": "g4",
+   "stats": {
+    "conflicts": 69813,
+    "decisions": 116964,
+    "propagations": 11360988,
+    "restarts": 116
+   },
+   "status": "UNSAT",
+   "tag": "T4w380_t216",
+   "touch": 16,
+   "vars": 2141,
+   "wall_s": 3.6
+  },
+  {
+   "Lmax": 380,
+   "as_expected": true,
+   "budget": 15000000,
+   "build_s": 0.0,
+   "clauses": 6018,
+   "duty_classes": 42,
+   "expect": "UNSAT",
+   "forced_top": 256,
+   "odds": 11,
+   "seconds": 2.8,
+   "smooth": [
+    3,
+    256,
+    4,
+    true
+   ],
+   "solver": "g4",
+   "stats": {
+    "conflicts": 50934,
+    "decisions": 91745,
+    "propagations": 8760951,
+    "restarts": 126
+   },
+   "status": "UNSAT",
+   "tag": "T4w380_t256",
+   "touch": 17,
+   "vars": 2226,
+   "wall_s": 3.0
+  },
+  {
+   "Lmax": 380,
+   "as_expected": true,
+   "budget": 15000000,
+   "build_s": 0.0,
+   "clauses": 6301,
+   "duty_classes": 44,
+   "expect": "UNSAT",
+   "forced_top": 288,
+   "odds": 11,
+   "seconds": 3.5,
+   "smooth": [
+    3,
+    288,
+    4,
+    true
+   ],
+   "solver": "g4",
+   "stats": {
+    "conflicts": 73171,
+    "decisions": 133125,
+    "propagations": 11697363,
+    "restarts": 140
+   },
+   "status": "UNSAT",
+   "tag": "T4w380_t288",
+   "touch": 18,
+   "vars": 2311,
+   "wall_s": 3.8
+  },
+  {
+   "Lmax": 380,
+   "as_expected": true,
+   "budget": 15000000,
+   "build_s": 0.0,
+   "clauses": 6564,
+   "duty_classes": 48,
+   "expect": "UNSAT",
+   "forced_top": 324,
+   "odds": 11,
+   "seconds": 3.6,
+   "smooth": [
+    3,
+    324,
+    4,
+    true
+   ],
+   "solver": "g4",
+   "stats": {
+    "conflicts": 76028,
+    "decisions": 128160,
+    "propagations": 13049363,
+    "restarts": 141
+   },
+   "status": "UNSAT",
+   "tag": "T4w380_t324",
+   "touch": 19,
+   "vars": 2396,
+   "wall_s": 3.9
+  },
+  {
+   "Lmax": 380,
+   "as_expected": true,
+   "budget": 15000000,
+   "build_s": 0.0,
+   "clauses": 6563,
+   "duty_classes": 48,
+   "expect": "UNSAT",
+   "forced_top": null,
+   "odds": 11,
+   "seconds": 8.3,
+   "smooth": 3,
+   "solver": "g4",
+   "stats": {
+    "conflicts": 130337,
+    "decisions": 218046,
+    "propagations": 23101598,
+    "restarts": 245
+   },
+   "status": "UNSAT",
+   "tag": "T4w380_all",
+   "touch": 19,
+   "vars": 2396,
+   "wall_s": 8.6
+  }
+ ],
+ "fetched": {
+  "files": {
+   "cnf_check.py": {
+    "bytes": 6292,
+    "commit": "5a80dfa33c3b5062a5b589dc674bd77fb3696bc8",
+    "marker_ok": true,
+    "sha256": "71ea0acb69f6a99af4c4b21e5f5d80ee292ece36750afb749632ee36142bfe11"
+   },
+   "cnf_w.py": {
+    "sha256": "aa92706c3d4a9551eee1037bd2393fe249b33cd172a26ebb30c27ff651bccc3c"
+   },
+   "lrule.py": {
+    "bytes": 35580,
+    "commit": "f79a515e6a3731ca1ae016accde07c66202dedbf",
+    "marker_ok": true,
+    "sha256": "7596c6bdd043bfeb0ce5381d44263b613d00a5d3df4d9597b8aae6ebdcc844e2"
+   },
+   "lrule_t.py": {
+    "bytes": 4902,
+    "commit": "5a80dfa33c3b5062a5b589dc674bd77fb3696bc8",
+    "marker_ok": true,
+    "sha256": "0c51d58f4aae9886ebe82270fa234f86198df85ba4aa2d754cab485ebd435d64"
+   },
+   "test_cnf_w.py": {
+    "sha256": "d32d454121de5001e46933dc8d90b6448485671950f3d576ff6a417f95bc60e3"
+   }
+  }
+ },
+ "menu": {
+  "D": 4,
+  "beta_den": 2,
+  "beta_max": 2,
+  "ratio": 8
+ },
+ "pysat": "1.9.dev26",
+ "route": 34,
+ "smooth": 3,
+ "tops_le_380": [
+  4,
+  8,
+  12,
+  16,
+  24,
+  32,
+  36,
+  48,
+  64,
+  72,
+  96,
+  108,
+  128,
+  144,
+  192,
+  216,
+  256,
+  288,
+  324
+ ]
+}

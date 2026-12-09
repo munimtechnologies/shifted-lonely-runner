@@ -1,0 +1,142 @@
+[
+ {
+  "W": 192,
+  "base": 2,
+  "case": "poliakova_base2",
+  "gain": 1,
+  "parts": [
+   {
+    "W_part": 64,
+    "d": 3,
+    "fail": null,
+    "gain_part": -1,
+    "ok": true,
+    "part": "R=[64] S={4:1/2,1/2;8:1/2,1/2;16:1/2,1/2;32:1/2,1/2} A={1:1/4,0;3:1/4,0}"
+   },
+   {
+    "W_part": 20,
+    "d": 9,
+    "fail": null,
+    "gain_part": -1,
+    "ok": true,
+    "part": "R=[] S={} A={1:1/4,0}"
+   },
+   {
+    "W_part": 38,
+    "d": 5,
+    "fail": null,
+    "gain_part": 0,
+    "ok": true,
+    "part": "R=[] S={} A={}"
+   }
+  ],
+  "whole_rule_ok": true
+ },
+ {
+  "W": 384,
+  "base": 4,
+  "case": "poliakova_doubled_base4",
+  "gain": 1,
+  "parts": [
+   {
+    "W_part": 128,
+    "d": 3,
+    "fail": null,
+    "gain_part": -1,
+    "ok": true,
+    "part": "R=[128] S={8:1/2,1/2;16:1/2,1/2;32:1/2,1/2;64:1/2,1/2} A={2:1/4,0;6:1/4,0}"
+   },
+   {
+    "W_part": 40,
+    "d": 9,
+    "fail": null,
+    "gain_part": -1,
+    "ok": true,
+    "part": "R=[] S={} A={2:1/4,0}"
+   },
+   {
+    "W_part": 12,
+    "d": 27,
+    "fail": null,
+    "gain_part": 0,
+    "ok": true,
+    "part": "R=[] S={} A={}"
+   }
+  ],
+  "whole_rule_ok": true
+ },
+ {
+  "W": 960,
+  "base": 2,
+  "case": "poliakova_x5_base2",
+  "gain": 1,
+  "parts": [
+   {
+    "W_part": 320,
+    "d": 3,
+    "fail": null,
+    "gain_part": -1,
+    "ok": true,
+    "part": "R=[320] S={20:1/2,1/2;40:1/2,1/2;80:1/2,1/2;160:1/2,1/2} A={5:1/4,0;15:1/4,0}"
+   },
+   {
+    "W_part": 192,
+    "d": 5,
+    "fail": null,
+    "gain_part": 1,
+    "ok": true,
+    "part": "R=[8, 32, 192] S={12:1/2,1/2;16:0,-1;24:1/2,1/2;48:1/2,1/2;64:0,-1;96:1/2,1/2} A={3:1/4,0;9:1/4,0}"
+   },
+   {
+    "W_part": 64,
+    "d": 15,
+    "fail": null,
+    "gain_part": -1,
+    "ok": true,
+    "part": "R=[64] S={4:1/2,1/2;8:1/2,1/2;16:1/2,1/2;32:1/2,1/2} A={1:1/4,0;3:1/4,0}"
+   },
+   {
+    "W_part": 106,
+    "d": 9,
+    "fail": null,
+    "gain_part": -1,
+    "ok": true,
+    "part": "R=[] S={} A={5:1/4,0}"
+   }
+  ],
+  "whole_rule_ok": true
+ },
+ {
+  "W": 1920,
+  "base": 4,
+  "case": "poliakova_x10_base4",
+  "gain": 1,
+  "parts": [
+   {
+    "W_part": 640,
+    "d": 3,
+    "fail": null,
+    "gain_part": -1,
+    "ok": true,
+    "part": "R=[640] S={40:1/2,1/2;80:1/2,1/2;160:1/2,1/2;320:1/2,1/2} A={10:1/4,0;30:1/4,0}"
+   },
+   {
+    "W_part": 384,
+    "d": 5,
+    "fail": null,
+    "gain_part": 1,
+    "ok": true,
+    "part": "R=[16, 64, 384] S={24:1/2,1/2;32:0,-1;48:1/2,1/2;96:1/2,1/2;128:0,-1;192:1/2,1/2} A={6:1/4,0;18:1/4,0}"
+   },
+   {
+    "W_part": 128,
+    "d": 15,
+    "fail": null,
+    "gain_part": -1,
+    "ok": true,
+    "part": "R=[128] S={8:1/2,1/2;16:1/2,1/2;32:1/2,1/2;64:1/2,1/2} A={2:1/4,0;6:1/4,0}"
+   }
+  ],
+  "whole_rule_ok": true
+ }
+]

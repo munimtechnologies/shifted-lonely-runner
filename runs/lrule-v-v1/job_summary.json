@@ -1,0 +1,68 @@
+{
+ "contract": "mv2-compete-result-v1",
+ "name": "slr-lrule-v-v1",
+ "id": "d8668260adf2",
+ "field": "open-problems",
+ "run": "20261208T094243Z-open-problems",
+ "kind": "compete",
+ "status": "ok",
+ "reason": "",
+ "host": "dell",
+ "image": "python:3.12",
+ "started_at": "2026-12-08T15:03:24.791983+00:00",
+ "finished_at": "2026-12-08T18:57:00.625243+00:00",
+ "duration_seconds": 14015,
+ "limits": {
+  "cpu": 2.0,
+  "memory_gb": 1.5,
+  "timeout_minutes": 300.0
+ },
+ "peak_memory_gb": 0.25,
+ "network": {
+  "setup": true,
+  "run": true
+ },
+ "steps": [
+  {
+   "step": "setup-01-pip",
+   "cmd": "pip install \"ortools>=9.10\"",
+   "exit": 0,
+   "seconds": 50
+  },
+  {
+   "step": "setup-02-python",
+   "cmd": "python fetch_v.py",
+   "exit": 0,
+   "seconds": 0
+  },
+  {
+   "step": "run-01-python",
+   "cmd": "python lrule_v.py --out /out --minutes 225 --workers 2",
+   "exit": 0,
+   "seconds": 13443
+  },
+  {
+   "step": "run-02-python",
+   "cmd": "python -m unittest -v test_lrule_v",
+   "exit": 0,
+   "seconds": 88
+  }
+ ],
+ "out_files": [
+  "bootstrap.json",
+  "fetched.json",
+  "lrule.jsonl",
+  "route33_tiers.json",
+  "summary_lrule.json"
+ ],
+ "out_files_total": 5,
+ "out_skipped": [],
+ "upload_skipped": [],
+ "summary_tail": "[run-02-python stderr] test_no_raise_for_restricted_pieces (test_lrule_v.Bootstrap.test_no_raise_for_restricted_pieces) ... ok\ntest_no_raise_when_not_decided (test_lrule_v.Bootstrap.test_no_raise_when_not_decided) ... ok\ntest_raise_on_infeasible (test_lrule_v.Bootstrap.test_raise_on_infeasible) ... ok\ntest_auto_layers (test_lrule_v.Layers.test_auto_layers) ... ok\ntest_cap_from_route29 (test_lrule_v.Layers.test_cap_from_route29) ... ok\ntest_cut_value (test_lrule_v.Layers.test_cut_value) ... ok\ntest_encoding_gets_every_layer (test_lrule_v.Layers.test_encoding_gets_every_layer) ... ok\ntest_explicit_layers_still_checked (test_lrule_v.Layers.test_explicit_layers_still_checked) ... ok\ntest_poliakova_satisfies_the_cuts (test_lrule_v.Layers.test_poliakova_satisfies_the_cuts) ... ok\ntest_small_cap_with_cuts_finds_nothing (test_lrule_v.Solver.test_small_cap_with_cuts_finds_nothing) ... ok\ntest_patched (test_lrule_v.Tiers.test_patched) ... ok\ntest_route33 (test_lrule_v.Tiers.test_route33) ... ok\n\n----------------------------------------------------------------------\nRan 12 tests in 86.464s\n\nOK\n",
+ "paths": {
+  "workdir": "/work (copy of E:\\MV2-Pursuit\\work\\20261208T094243Z-open-problems\\route33)",
+  "out": "/out -> out/",
+  "data": "/data (docker volume mv2c-data-slr-none, kept for later jobs)"
+ },
+ "note": ""
+}

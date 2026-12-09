@@ -1,0 +1,21 @@
+base,speeds,W,route,solver,pieces,cuts,status,seconds,conflicts,record
+4,3-smooth,216,30,CP-SAT,1,covering,INFEASIBLE,558,3760000,RESULTS_rules_bj.md (conflicts rounded there to 3.76 M)
+4,3-smooth,216,31,Glucose,1,none,UNSAT,4.8,74484,runs/lrule-t-v1/cnf_check.json
+4,3-smooth,324,31,CP-SAT,4,covering,INFEASIBLE,3119.5,16967286,runs/lrule-t-v1/summary_lrule.json (sum of the four W = 324 pieces)
+4,3-smooth,324,33b,Glucose,4,none,UNSAT,12.9,261669,runs/cnf-v-v1/cnf_check.json (sum of the four pieces)
+4,3-smooth,380,32,CP-SAT,4,covering + layer,INFEASIBLE,199.9,1700058,runs/lrule-u-v1/summary_lrule.json (sum of the four U4w380 pieces)
+4,3-smooth,380,32,CP-SAT,1 (top 256 only),covering + layer,INFEASIBLE,12.9,208108,runs/lrule-u-v1/summary_lrule.json (U4w380_t256)
+4,3-smooth,380,32,CP-SAT,1 (top 256 only; twin),covering,INFEASIBLE,142.5,1327873,runs/lrule-u-v1/summary_lrule.json (N4w380_t256)
+4,3-smooth,380,34,Glucose,4,none,UNSAT,13.2,269946,runs/cnf-w-v1/cnf_w.json (sum of the four pieces)
+4,3-smooth,380,34,Glucose,1,none,UNSAT,8.3,130337,runs/cnf-w-v1/cnf_w.json (T4w380_all)
+4,3-smooth,384,32,CP-SAT,1,covering + layer,RULE (Poliakova doubled),0.3,0,runs/lrule-u-v1/rule_U4h_W384_t384.json
+4,3-smooth,384,34,Glucose,1,none,SAT (rule assumed),0.0,0,runs/cnf-w-v1/cnf_w.json (P4_assumed)
+2,all,40,29,CP-SAT,1,covering,INFEASIBLE,85.8,800253,RESULTS_rules_bi.md
+2,all,40,33b,Glucose,1,none,UNSAT,0.5,13910,runs/cnf-v-v1/cnf_check.json
+2,all,48,29,CP-SAT,1,covering,UNKNOWN,2277.0,3615038,RESULTS_rules_bi.md
+2,all,48,33,CP-SAT,1,covering + layer (cap 40),INFEASIBLE,61.0,367782,runs/lrule-v-v1/summary_lrule.json
+2,all,56,33,CP-SAT,1,covering + layer (cap 48),UNKNOWN,2255.0,1693058,runs/lrule-v-v1/summary_lrule.json
+2,all,64,33,CP-SAT,1,covering + layer (cap 48),UNKNOWN,2780.5,2582706,runs/lrule-v-v1/summary_lrule.json
+2,all,80,33,CP-SAT,1,covering + layer (cap 48),UNKNOWN,2920.0,2849724,runs/lrule-v-v1/summary_lrule.json
+2,all,96,33,CP-SAT,1,covering + layer (cap 48),UNKNOWN,2550.3,2514201,runs/lrule-v-v1/summary_lrule.json
+2,all,118,33,CP-SAT,1,covering + layer (cap 48),UNKNOWN,2866.5,3016053,runs/lrule-v-v1/summary_lrule.json

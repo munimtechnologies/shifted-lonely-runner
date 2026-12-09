@@ -1,0 +1,69 @@
+{
+ "contract": "mv2-compete-result-v1",
+ "name": "slr-lrule-u-v1",
+ "id": "bb532b63ca46",
+ "field": "open-problems",
+ "run": "20261208T024821Z-open-problems",
+ "kind": "compete",
+ "status": "ok",
+ "reason": "",
+ "host": "dell",
+ "image": "python:3.12",
+ "started_at": "2026-12-08T20:13:39.943387+00:00",
+ "finished_at": "2026-12-08T20:28:12.332149+00:00",
+ "duration_seconds": 872,
+ "limits": {
+  "cpu": 2.0,
+  "memory_gb": 1.5,
+  "timeout_minutes": 240.0
+ },
+ "peak_memory_gb": 0.1,
+ "network": {
+  "setup": true,
+  "run": true
+ },
+ "steps": [
+  {
+   "step": "setup-01-pip",
+   "cmd": "pip install \"ortools>=9.10\"",
+   "exit": 0,
+   "seconds": 58
+  },
+  {
+   "step": "setup-02-python",
+   "cmd": "python fetch_u.py",
+   "exit": 0,
+   "seconds": 1
+  },
+  {
+   "step": "run-01-python",
+   "cmd": "python lrule_u.py --out /out --minutes 150 --workers 2",
+   "exit": 0,
+   "seconds": 360
+  },
+  {
+   "step": "run-02-python",
+   "cmd": "python -m unittest -v test_lrule_u",
+   "exit": 0,
+   "seconds": 6
+  }
+ ],
+ "out_files": [
+  "fetched.json",
+  "lemma_check.json",
+  "lrule.jsonl",
+  "route32_tiers.json",
+  "rule_U4h_W384_t384.json",
+  "summary_lrule.json"
+ ],
+ "out_files_total": 6,
+ "out_skipped": [],
+ "upload_skipped": [],
+ "summary_tail": "[run-02-python stderr] le_u.Lemma.test_report_all_parts_local) ... ok\ntest_three_part_of_doubled_rule (test_lrule_u.Lemma.test_three_part_of_doubled_rule) ... ok\ntest_three_part_of_poliakova (test_lrule_u.Lemma.test_three_part_of_poliakova) ... ok\ntest_cut_value (test_lrule_u.Patch.test_cut_value) ... ok\ntest_doubled_rule_satisfies_layer_cuts (test_lrule_u.Patch.test_doubled_rule_satisfies_layer_cuts) ... ok\ntest_forced_top_and_no_layers (test_lrule_u.Patch.test_forced_top_and_no_layers) ... ok\ntest_install_idempotent (test_lrule_u.Patch.test_install_idempotent) ... ok\ntest_layer_cut_terms (test_lrule_u.Patch.test_layer_cut_terms) ... ok\ntest_premise (test_lrule_u.Patch.test_premise) ... ok\ntest_smooth (test_lrule_u.Patch.test_smooth) ... ok\ntest_trivial_layer_skipped (test_lrule_u.Patch.test_trivial_layer_skipped) ... ok\ntest_small_with_cuts (test_lrule_u.Solver.test_small_with_cuts) ... ok\ntest_menu_matches_route30 (test_lrule_u.Tiers.test_menu_matches_route30) ... ok\ntest_split_is_exact (test_lrule_u.Tiers.test_split_is_exact) ... ok\ntest_twin_has_no_cuts (test_lrule_u.Tiers.test_twin_has_no_cuts) ... ok\n\n----------------------------------------------------------------------\nRan 17 tests in 5.009s\n\nOK\n",
+ "paths": {
+  "workdir": "/work (copy of E:\\MV2-Pursuit\\work\\20261208T024821Z-open-problems\\layers)",
+  "out": "/out -> out/",
+  "data": "/data (docker volume mv2c-data-slr-none, kept for later jobs)"
+ },
+ "note": ""
+}

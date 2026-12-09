@@ -1,0 +1,16 @@
+{
+ "commit": "f79a515e6a3731ca1ae016accde07c66202dedbf",
+ "files": {
+  "lrule.py": {
+   "bytes": 35580,
+   "sha256": "7596c6bdd043bfeb0ce5381d44263b613d00a5d3df4d9597b8aae6ebdcc844e2"
+  },
+  "lrule_u.py": {
+   "sha256": "2f8346e2e35e4d462fa739a3e43168748bca858ea7a796765e56d17b9b975480"
+  },
+  "test_lrule_u.py": {
+   "sha256": "4b09eb76fe86f26eabcb55e466dfc14bb20a7c356de995d0257b6d6ec07dc3a7"
+  }
+ },
+ "version3": true
+}

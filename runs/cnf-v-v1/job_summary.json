@@ -1,0 +1,58 @@
+{
+ "contract": "mv2-compete-result-v1",
+ "name": "slr-cnf-v-v1",
+ "id": "a61e023aa9ad",
+ "field": "open-problems",
+ "run": "20261208T094243Z-open-problems",
+ "kind": "compete",
+ "status": "ok",
+ "reason": "",
+ "host": "dell",
+ "image": "python:3.12",
+ "started_at": "2026-12-08T21:10:23.033447+00:00",
+ "finished_at": "2026-12-08T21:24:18.859106+00:00",
+ "duration_seconds": 835,
+ "limits": {
+  "cpu": 1.0,
+  "memory_gb": 1.5,
+  "timeout_minutes": 330.0
+ },
+ "peak_memory_gb": null,
+ "network": {
+  "setup": true,
+  "run": true
+ },
+ "steps": [
+  {
+   "step": "setup-01-pip",
+   "cmd": "pip install python-sat",
+   "exit": 0,
+   "seconds": 70
+  },
+  {
+   "step": "setup-02-python",
+   "cmd": "python fetch_v.py",
+   "exit": 0,
+   "seconds": 1
+  },
+  {
+   "step": "run-01-python",
+   "cmd": "python cnf_v.py --out /out",
+   "exit": 0,
+   "seconds": 16
+  }
+ ],
+ "out_files": [
+  "cnf_check.json"
+ ],
+ "out_files_total": 1,
+ "out_skipped": [],
+ "upload_skipped": [],
+ "summary_tail": "[run-01-python stdout] CNF C2_L24 UNSAT expect=UNSAT 0.1s\nCNF C2_L32 UNSAT expect=UNSAT 0.2s\nCNF C2_L40 UNSAT expect=UNSAT 0.5s\nCNF T4w324_t256 UNSAT expect=UNSAT 2.4s\nCNF T4w324_t216 UNSAT expect=UNSAT 3.4s\nCNF T4w324_t288 UNSAT expect=UNSAT 3.5s\nCNF T4w324_t324 UNSAT expect=UNSAT 3.6s\n",
+ "paths": {
+  "workdir": "/work (copy of E:\\MV2-Pursuit\\work\\20261208T094243Z-open-problems\\route33)",
+  "out": "/out -> out/",
+  "data": "/data (docker volume mv2c-data-slr-none, kept for later jobs)"
+ },
+ "note": ""
+}

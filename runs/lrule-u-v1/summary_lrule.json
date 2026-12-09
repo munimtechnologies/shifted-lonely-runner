@@ -1,0 +1,187 @@
+{
+ "tiers": [
+  {
+   "L": 384,
+   "bound": null,
+   "error": null,
+   "rule_fmt": "R=[16, 64, 384] S={24:1/2,1/2;32:0,-1;48:1/2,1/2;96:1/2,1/2;128:0,-1;192:1/2,1/2} A={6:1/4,0;18:1/4,0}",
+   "seconds": 0.3,
+   "solver": {
+    "branches": 0.0,
+    "conflicts": 0.0,
+    "wall": 0.315534137
+   },
+   "stats": {
+    "addable": 11,
+    "build_s": 0.3,
+    "classes": 50,
+    "clauses": 2659,
+    "cut_terms": 888,
+    "cuts": 4,
+    "literals": 109921,
+    "touchable": 20,
+    "vars": 1137
+   },
+   "status": "OPTIMAL",
+   "tag": "U4h_W384_t384",
+   "time_limit": 185.0,
+   "verify": {
+    "W": 384,
+    "base": 4,
+    "direct": [
+     {
+      "N": 96,
+      "n": 95,
+      "ok": true
+     },
+     {
+      "N": 97,
+      "n": 96,
+      "ok": true
+     }
+    ],
+    "direct_all_ok": true,
+    "gain": 1,
+    "local_ok": true,
+    "n_from": 95,
+    "new_sizes": []
+   }
+  },
+  {
+   "L": null,
+   "bound": null,
+   "error": null,
+   "rule_fmt": null,
+   "seconds": 12.9,
+   "solver": {
+    "branches": 918444.0,
+    "conflicts": 208108.0,
+    "wall": 12.862369287
+   },
+   "stats": {
+    "addable": 11,
+    "build_s": 0.3,
+    "classes": 42,
+    "clauses": 2261,
+    "cut_terms": 773,
+    "cuts": 3,
+    "literals": 93205,
+    "touchable": 17,
+    "vars": 1026
+   },
+   "status": "INFEASIBLE",
+   "tag": "U4w380_t256",
+   "time_limit": 2012.2,
+   "verify": null
+  },
+  {
+   "L": null,
+   "bound": null,
+   "error": null,
+   "rule_fmt": null,
+   "seconds": 142.5,
+   "solver": {
+    "branches": 4494356.0,
+    "conflicts": 1327873.0,
+    "wall": 142.492259139
+   },
+   "stats": {
+    "addable": 11,
+    "build_s": 0.3,
+    "classes": 42,
+    "clauses": 2261,
+    "cut_terms": 0,
+    "cuts": 0,
+    "literals": 93205,
+    "touchable": 17,
+    "vars": 1026
+   },
+   "status": "INFEASIBLE",
+   "tag": "N4w380_t256",
+   "time_limit": 1134.7,
+   "verify": null
+  },
+  {
+   "L": null,
+   "bound": null,
+   "error": null,
+   "rule_fmt": null,
+   "seconds": 73.0,
+   "solver": {
+    "branches": 1930833.0,
+    "conflicts": 527178.0,
+    "wall": 72.998555519
+   },
+   "stats": {
+    "addable": 11,
+    "build_s": 0.6,
+    "classes": 40,
+    "clauses": 2196,
+    "cut_terms": 773,
+    "cuts": 3,
+    "literals": 90638,
+    "touchable": 16,
+    "vars": 989
+   },
+   "status": "INFEASIBLE",
+   "tag": "U4w380_t216",
+   "time_limit": 2924.3,
+   "verify": null
+  },
+  {
+   "L": null,
+   "bound": null,
+   "error": null,
+   "rule_fmt": null,
+   "seconds": 49.0,
+   "solver": {
+    "branches": 1644879.0,
+    "conflicts": 411673.0,
+    "wall": 48.989417325000005
+   },
+   "stats": {
+    "addable": 11,
+    "build_s": 0.5,
+    "classes": 44,
+    "clauses": 2413,
+    "cut_terms": 775,
+    "cuts": 3,
+    "literals": 100177,
+    "touchable": 18,
+    "vars": 1063
+   },
+   "status": "INFEASIBLE",
+   "tag": "U4w380_t288",
+   "time_limit": 4349.7,
+   "verify": null
+  },
+  {
+   "L": null,
+   "bound": null,
+   "error": null,
+   "rule_fmt": null,
+   "seconds": 65.0,
+   "solver": {
+    "branches": 2016600.0,
+    "conflicts": 553099.0,
+    "wall": 64.990289113
+   },
+   "stats": {
+    "addable": 11,
+    "build_s": 0.8,
+    "classes": 48,
+    "clauses": 2545,
+    "cut_terms": 887,
+    "cuts": 4,
+    "literals": 105067,
+    "touchable": 19,
+    "vars": 1100
+   },
+   "status": "INFEASIBLE",
+   "tag": "U4w380_t324",
+   "time_limit": 8649.8,
+   "verify": null
+  }
+ ],
+ "version": 3
+}

@@ -1,0 +1,172 @@
+{
+ "checks": [
+  {
+   "Lmax": 24,
+   "as_expected": true,
+   "base": 2,
+   "budget": 5000000,
+   "build_s": 0.0,
+   "clauses": 4321,
+   "expect": "UNSAT",
+   "seconds": 0.1,
+   "smooth": null,
+   "solver": "g4",
+   "stats": {
+    "conflicts": 3797,
+    "decisions": 8846,
+    "propagations": 628517,
+    "restarts": 9
+   },
+   "status": "UNSAT",
+   "tag": "C2_L24",
+   "vars": 1884
+  },
+  {
+   "Lmax": 32,
+   "as_expected": true,
+   "base": 2,
+   "budget": 10000000,
+   "build_s": 0.0,
+   "clauses": 5995,
+   "expect": "UNSAT",
+   "seconds": 0.2,
+   "smooth": null,
+   "solver": "g4",
+   "stats": {
+    "conflicts": 8623,
+    "decisions": 17743,
+    "propagations": 1740527,
+    "restarts": 33
+   },
+   "status": "UNSAT",
+   "tag": "C2_L32",
+   "vars": 2576
+  },
+  {
+   "Lmax": 40,
+   "as_expected": true,
+   "base": 2,
+   "budget": 30000000,
+   "build_s": 0.0,
+   "clauses": 7687,
+   "expect": "UNSAT",
+   "seconds": 0.5,
+   "smooth": null,
+   "solver": "g4",
+   "stats": {
+    "conflicts": 13910,
+    "decisions": 27885,
+    "propagations": 3915468,
+    "restarts": 23
+   },
+   "status": "UNSAT",
+   "tag": "C2_L40",
+   "vars": 3300
+  },
+  {
+   "Lmax": 324,
+   "as_expected": true,
+   "base": 4,
+   "budget": 30000000,
+   "build_s": 0.0,
+   "clauses": 6014,
+   "expect": "UNSAT",
+   "seconds": 2.4,
+   "smooth": [
+    3,
+    256,
+    4,
+    true
+   ],
+   "solver": "g4",
+   "stats": {
+    "conflicts": 50934,
+    "decisions": 91745,
+    "propagations": 8760951,
+    "restarts": 126
+   },
+   "status": "UNSAT",
+   "tag": "T4w324_t256",
+   "vars": 2226
+  },
+  {
+   "Lmax": 324,
+   "as_expected": true,
+   "base": 4,
+   "budget": 30000000,
+   "build_s": 0.0,
+   "clauses": 5818,
+   "expect": "UNSAT",
+   "seconds": 3.4,
+   "smooth": [
+    3,
+    216,
+    4,
+    false
+   ],
+   "solver": "g4",
+   "stats": {
+    "conflicts": 69813,
+    "decisions": 116964,
+    "propagations": 11360988,
+    "restarts": 116
+   },
+   "status": "UNSAT",
+   "tag": "T4w324_t216",
+   "vars": 2141
+  },
+  {
+   "Lmax": 324,
+   "as_expected": true,
+   "base": 4,
+   "budget": 30000000,
+   "build_s": 0.0,
+   "clauses": 6297,
+   "expect": "UNSAT",
+   "seconds": 3.5,
+   "smooth": [
+    3,
+    288,
+    4,
+    true
+   ],
+   "solver": "g4",
+   "stats": {
+    "conflicts": 70615,
+    "decisions": 123465,
+    "propagations": 11833460,
+    "restarts": 131
+   },
+   "status": "UNSAT",
+   "tag": "T4w324_t288",
+   "vars": 2311
+  },
+  {
+   "Lmax": 324,
+   "as_expected": true,
+   "base": 4,
+   "budget": 30000000,
+   "build_s": 0.0,
+   "clauses": 6560,
+   "expect": "UNSAT",
+   "seconds": 3.6,
+   "smooth": [
+    3,
+    324,
+    4,
+    true
+   ],
+   "solver": "g4",
+   "stats": {
+    "conflicts": 70307,
+    "decisions": 124557,
+    "propagations": 11905492,
+    "restarts": 117
+   },
+   "status": "UNSAT",
+   "tag": "T4w324_t324",
+   "vars": 2396
+  }
+ ],
+ "pysat": "1.9.dev26"
+}
