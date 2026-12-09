@@ -1,0 +1,64 @@
+{
+ "contract": "mv2-compete-result-v1",
+ "name": "slr-cnf-x-v1",
+ "id": "1539ea50e51e",
+ "field": "open-problems",
+ "run": "20261209T031742Z-open-problems",
+ "kind": "compete",
+ "status": "ok",
+ "reason": "",
+ "host": "blade",
+ "image": "python:3.12",
+ "started_at": "2026-12-09T11:35:38.354433+00:00",
+ "finished_at": "2026-12-09T11:43:49.163491+00:00",
+ "duration_seconds": 490,
+ "limits": {
+  "cpu": 1.0,
+  "memory_gb": 1.5,
+  "timeout_minutes": 330.0
+ },
+ "peak_memory_gb": null,
+ "network": {
+  "setup": true,
+  "run": true
+ },
+ "steps": [
+  {
+   "step": "setup-01-pip",
+   "cmd": "pip install python-sat",
+   "exit": 0,
+   "seconds": 2
+  },
+  {
+   "step": "setup-02-python",
+   "cmd": "python fetch_x.py",
+   "exit": 0,
+   "seconds": 1
+  },
+  {
+   "step": "run-01-python",
+   "cmd": "python cnf_x.py --out /out",
+   "exit": 0,
+   "seconds": 27
+  },
+  {
+   "step": "run-02-python",
+   "cmd": "python -m unittest -v test_cnf_x",
+   "exit": 0,
+   "seconds": 0
+  }
+ ],
+ "out_files": [
+  "cnf_x.json"
+ ],
+ "out_files_total": 1,
+ "out_skipped": [],
+ "upload_skipped": [],
+ "summary_tail": "[run-02-python stderr] test_base2_tops_cover_every_even_speed_up_to_56 (test_cnf_x.TestRoute35.test_base2_tops_cover_every_even_speed_up_to_56) ... ok\ntest_base6_tops_cover_everything_below_576 (test_cnf_x.TestRoute35.test_base6_tops_cover_everything_below_576) ... ok\ntest_checks_shape (test_cnf_x.TestRoute35.test_checks_shape) ... ok\ntest_cnf_starts_with_true_in_base_6 (test_cnf_x.TestRoute35.test_cnf_starts_with_true_in_base_6) ... ok\ntest_forced_top_is_a_unit_clause_in_base_2_with_every_speed (test_cnf_x.TestRoute35.test_forced_top_is_a_unit_clause_in_base_2_with_every_speed) ... ok\ntest_scaled_rule_keeps_gain_one (test_cnf_x.TestRoute35.test_scaled_rule_keeps_gain_one) ... ok\n\n----------------------------------------------------------------------\nRan 6 tests in 0.208s\n\nOK\n",
+ "paths": {
+  "workdir": "/work (copy of E:\\MV2-Pursuit\\work\\20261209T031742Z-open-problems\\route35)",
+  "out": "/out -> out/",
+  "data": "/data (docker volume mv2c-data-slr-none, kept for later jobs)"
+ },
+ "note": ""
+}

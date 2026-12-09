@@ -14,8 +14,20 @@ base,speeds,W,route,solver,pieces,cuts,status,seconds,conflicts,record
 2,all,40,33b,Glucose,1,none,UNSAT,0.5,13910,runs/cnf-v-v1/cnf_check.json
 2,all,48,29,CP-SAT,1,covering,UNKNOWN,2277.0,3615038,RESULTS_rules_bi.md
 2,all,48,33,CP-SAT,1,covering + layer (cap 40),INFEASIBLE,61.0,367782,runs/lrule-v-v1/summary_lrule.json
+2,all,48,35,Glucose,1,none,UNSAT,1.2,32646,runs/cnf-x-v1/cnf_x.json (C2_L48)
 2,all,56,33,CP-SAT,1,covering + layer (cap 48),UNKNOWN,2255.0,1693058,runs/lrule-v-v1/summary_lrule.json
+2,all,56,35,Glucose,1,none,UNSAT,10.8,191810,runs/cnf-x-v1/cnf_x.json (C2_L56_all)
+2,all,56,35,Glucose,5,none,UNSAT,4.7,134710,runs/cnf-x-v1/cnf_x.json (sum of the five C2_L56 pieces)
 2,all,64,33,CP-SAT,1,covering + layer (cap 48),UNKNOWN,2780.5,2582706,runs/lrule-v-v1/summary_lrule.json
 2,all,80,33,CP-SAT,1,covering + layer (cap 48),UNKNOWN,2920.0,2849724,runs/lrule-v-v1/summary_lrule.json
 2,all,96,33,CP-SAT,1,covering + layer (cap 48),UNKNOWN,2550.3,2514201,runs/lrule-v-v1/summary_lrule.json
 2,all,118,33,CP-SAT,1,covering + layer (cap 48),UNKNOWN,2866.5,3016053,runs/lrule-v-v1/summary_lrule.json
+2,all,192,35,Glucose,1,none,SAT (rule assumed),0.1,0,runs/cnf-x-v1/cnf_x.json (P2all_assumed; Poliakova's rule)
+6,3-smooth,324,30,CP-SAT,1,covering,UNKNOWN,893,4180000,RESULTS_rules_bj.md (S6_L324; conflicts rounded there to 4.18 M)
+6,3-smooth,324,35,Glucose,1,none,UNSAT,0.7,22566,runs/cnf-x-v1/cnf_x.json (S6_L324)
+6,3-smooth,432,30,CP-SAT,1,covering,UNKNOWN,1353,11590000,RESULTS_rules_bj.md (S6_L432; rounded to 11.59 M)
+6,3-smooth,486,30,CP-SAT,1,covering,UNKNOWN,2181,14460000,RESULTS_rules_bj.md (S6_L486; rounded to 14.46 M)
+6,3-smooth,570,35,Glucose,4,none,UNSAT,1.7,53308,runs/cnf-x-v1/cnf_x.json (sum of the four S6w570 pieces)
+6,3-smooth,570,35,Glucose,1,none,UNSAT,1.0,29622,runs/cnf-x-v1/cnf_x.json (S6w570_all)
+6,3-smooth,576,30,CP-SAT,1,covering,RULE (Poliakova tripled),385,4290000,RESULTS_rules_bj.md (A576s3b6; hinted)
+6,3-smooth,576,35,Glucose,1,none,SAT (rule assumed),0.0,0,runs/cnf-x-v1/cnf_x.json (P6_assumed)

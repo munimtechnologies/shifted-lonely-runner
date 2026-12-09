@@ -1,0 +1,630 @@
+{
+ "checks": [
+  {
+   "Lmax": 192,
+   "as_expected": true,
+   "assumed_rule_eval": [
+    true,
+    null
+   ],
+   "base": 2,
+   "budget": 2000000,
+   "build_s": 0.1,
+   "clauses": 52269,
+   "duty_classes": 192,
+   "enc_ok": [
+    true,
+    null
+   ],
+   "expect": "SAT",
+   "forced_top": null,
+   "local_ok": true,
+   "odds": 96,
+   "rule": {
+    "added": {
+     "3": [
+      "1/4",
+      "0"
+     ],
+     "9": [
+      "1/4",
+      "0"
+     ]
+    },
+    "removed": [
+     8,
+     32,
+     192
+    ],
+    "rephased": {
+     "12": [
+      "1/2",
+      "1/2"
+     ],
+     "16": [
+      "0",
+      "-1"
+     ],
+     "24": [
+      "1/2",
+      "1/2"
+     ],
+     "48": [
+      "1/2",
+      "1/2"
+     ],
+     "64": [
+      "0",
+      "-1"
+     ],
+     "96": [
+      "1/2",
+      "1/2"
+     ]
+    }
+   },
+   "seconds": 0.1,
+   "smooth": null,
+   "solver": "g4",
+   "stats": {
+    "conflicts": 0,
+    "decisions": 96,
+    "propagations": 23137,
+    "restarts": 1
+   },
+   "status": "SAT",
+   "tag": "P2all_assumed",
+   "touch": 96,
+   "vars": 23136,
+   "wall_s": 1.9
+  },
+  {
+   "Lmax": 48,
+   "as_expected": true,
+   "base": 2,
+   "budget": 30000000,
+   "build_s": 0.0,
+   "clauses": 9453,
+   "duty_classes": 48,
+   "expect": "UNSAT",
+   "forced_top": null,
+   "odds": 24,
+   "seconds": 1.2,
+   "smooth": null,
+   "solver": "g4",
+   "stats": {
+    "conflicts": 32646,
+    "decisions": 65979,
+    "propagations": 10388152,
+    "restarts": 83
+   },
+   "status": "UNSAT",
+   "tag": "C2_L48",
+   "touch": 24,
+   "vars": 4056,
+   "wall_s": 1.5
+  },
+  {
+   "Lmax": 56,
+   "as_expected": true,
+   "base": 2,
+   "budget": 40000000,
+   "build_s": 0.0,
+   "clauses": 11311,
+   "duty_classes": 56,
+   "expect": "UNSAT",
+   "forced_top": null,
+   "odds": 28,
+   "seconds": 10.8,
+   "smooth": null,
+   "solver": "g4",
+   "stats": {
+    "conflicts": 191810,
+    "decisions": 264723,
+    "propagations": 66303054,
+    "restarts": 197
+   },
+   "status": "UNSAT",
+   "tag": "C2_L56_all",
+   "touch": 28,
+   "vars": 4844,
+   "wall_s": 11.3
+  },
+  {
+   "Lmax": 576,
+   "as_expected": true,
+   "assumed_rule_eval": [
+    true,
+    null
+   ],
+   "base": 6,
+   "budget": 2000000,
+   "build_s": 0.0,
+   "clauses": 7980,
+   "duty_classes": 54,
+   "enc_ok": [
+    true,
+    null
+   ],
+   "expect": "SAT",
+   "forced_top": null,
+   "local_ok": true,
+   "odds": 15,
+   "rule": {
+    "added": {
+     "27": [
+      "1/4",
+      "0"
+     ],
+     "9": [
+      "1/4",
+      "0"
+     ]
+    },
+    "removed": [
+     24,
+     96,
+     576
+    ],
+    "rephased": {
+     "144": [
+      "1/2",
+      "1/2"
+     ],
+     "192": [
+      "0",
+      "-1"
+     ],
+     "288": [
+      "1/2",
+      "1/2"
+     ],
+     "36": [
+      "1/2",
+      "1/2"
+     ],
+     "48": [
+      "0",
+      "-1"
+     ],
+     "72": [
+      "1/2",
+      "1/2"
+     ]
+    }
+   },
+   "seconds": 0.0,
+   "smooth": 3,
+   "solver": "g4",
+   "stats": {
+    "conflicts": 0,
+    "decisions": 15,
+    "propagations": 2846,
+    "restarts": 1
+   },
+   "status": "SAT",
+   "tag": "P6_assumed",
+   "touch": 20,
+   "vars": 2845,
+   "wall_s": 0.5
+  },
+  {
+   "Lmax": 324,
+   "as_expected": true,
+   "base": 6,
+   "budget": 30000000,
+   "build_s": 0.0,
+   "clauses": 6615,
+   "duty_classes": 44,
+   "expect": "UNSAT",
+   "forced_top": null,
+   "odds": 14,
+   "seconds": 0.7,
+   "smooth": 3,
+   "solver": "g4",
+   "stats": {
+    "conflicts": 22566,
+    "decisions": 45728,
+    "propagations": 4156821,
+    "restarts": 79
+   },
+   "status": "UNSAT",
+   "tag": "S6_L324",
+   "touch": 16,
+   "vars": 2402,
+   "wall_s": 1.0
+  },
+  {
+   "Lmax": 570,
+   "as_expected": true,
+   "base": 6,
+   "budget": 20000000,
+   "build_s": 0.0,
+   "clauses": 6860,
+   "duty_classes": 44,
+   "expect": "UNSAT",
+   "forced_top": null,
+   "odds": 15,
+   "seconds": 0.7,
+   "smooth": [
+    3,
+    324,
+    6,
+    false
+   ],
+   "solver": "g4",
+   "stats": {
+    "conflicts": 21020,
+    "decisions": 41680,
+    "propagations": 3732919,
+    "restarts": 32
+   },
+   "status": "UNSAT",
+   "tag": "S6w570_t324",
+   "touch": 16,
+   "vars": 2489,
+   "wall_s": 1.0
+  },
+  {
+   "Lmax": 570,
+   "as_expected": true,
+   "base": 6,
+   "budget": 20000000,
+   "build_s": 0.0,
+   "clauses": 7150,
+   "duty_classes": 48,
+   "expect": "UNSAT",
+   "forced_top": 384,
+   "odds": 15,
+   "seconds": 0.5,
+   "smooth": [
+    3,
+    384,
+    6,
+    true
+   ],
+   "solver": "g4",
+   "stats": {
+    "conflicts": 15889,
+    "decisions": 33899,
+    "propagations": 3275356,
+    "restarts": 57
+   },
+   "status": "UNSAT",
+   "tag": "S6w570_t384",
+   "touch": 17,
+   "vars": 2578,
+   "wall_s": 0.8
+  },
+  {
+   "Lmax": 570,
+   "as_expected": true,
+   "base": 6,
+   "budget": 20000000,
+   "build_s": 0.0,
+   "clauses": 7457,
+   "duty_classes": 50,
+   "expect": "UNSAT",
+   "forced_top": 432,
+   "odds": 15,
+   "seconds": 0.5,
+   "smooth": [
+    3,
+    432,
+    6,
+    true
+   ],
+   "solver": "g4",
+   "stats": {
+    "conflicts": 16200,
+    "decisions": 34148,
+    "propagations": 3209742,
+    "restarts": 43
+   },
+   "status": "UNSAT",
+   "tag": "S6w570_t432",
+   "touch": 18,
+   "vars": 2667,
+   "wall_s": 0.8
+  },
+  {
+   "Lmax": 570,
+   "as_expected": true,
+   "base": 6,
+   "budget": 20000000,
+   "build_s": 0.0,
+   "clauses": 7684,
+   "duty_classes": 52,
+   "expect": "UNSAT",
+   "forced_top": 486,
+   "odds": 15,
+   "seconds": 0.0,
+   "smooth": [
+    3,
+    486,
+    6,
+    true
+   ],
+   "solver": "g4",
+   "stats": {
+    "conflicts": 199,
+    "decisions": 566,
+    "propagations": 18689,
+    "restarts": 1
+   },
+   "status": "UNSAT",
+   "tag": "S6w570_t486",
+   "touch": 19,
+   "vars": 2756,
+   "wall_s": 0.3
+  },
+  {
+   "Lmax": 570,
+   "as_expected": true,
+   "base": 6,
+   "budget": 30000000,
+   "build_s": 0.0,
+   "clauses": 7683,
+   "duty_classes": 52,
+   "expect": "UNSAT",
+   "forced_top": null,
+   "odds": 15,
+   "seconds": 1.0,
+   "smooth": 3,
+   "solver": "g4",
+   "stats": {
+    "conflicts": 29622,
+    "decisions": 59113,
+    "propagations": 5783173,
+    "restarts": 85
+   },
+   "status": "UNSAT",
+   "tag": "S6w570_all",
+   "touch": 19,
+   "vars": 2756,
+   "wall_s": 1.3
+  },
+  {
+   "Lmax": 56,
+   "as_expected": true,
+   "base": 2,
+   "budget": 15000000,
+   "build_s": 0.0,
+   "clauses": 10329,
+   "duty_classes": 48,
+   "expect": "UNSAT",
+   "forced_top": null,
+   "odds": 28,
+   "seconds": 1.6,
+   "smooth": [
+    null,
+    48,
+    2,
+    false
+   ],
+   "solver": "g4",
+   "stats": {
+    "conflicts": 43433,
+    "decisions": 76838,
+    "propagations": 14158726,
+    "restarts": 58
+   },
+   "status": "UNSAT",
+   "tag": "C2_L56_t48",
+   "touch": 24,
+   "vars": 4436,
+   "wall_s": 1.9
+  },
+  {
+   "Lmax": 56,
+   "as_expected": true,
+   "base": 2,
+   "budget": 15000000,
+   "build_s": 0.0,
+   "clauses": 10567,
+   "duty_classes": 50,
+   "expect": "UNSAT",
+   "forced_top": 50,
+   "odds": 28,
+   "seconds": 0.0,
+   "smooth": [
+    null,
+    50,
+    2,
+    true
+   ],
+   "solver": "g4",
+   "stats": {
+    "conflicts": 536,
+    "decisions": 3671,
+    "propagations": 97994,
+    "restarts": 5
+   },
+   "status": "UNSAT",
+   "tag": "C2_L56_t50",
+   "touch": 25,
+   "vars": 4538,
+   "wall_s": 0.4
+  },
+  {
+   "Lmax": 56,
+   "as_expected": true,
+   "base": 2,
+   "budget": 15000000,
+   "build_s": 0.0,
+   "clauses": 10800,
+   "duty_classes": 52,
+   "expect": "UNSAT",
+   "forced_top": 52,
+   "odds": 28,
+   "seconds": 1.8,
+   "smooth": [
+    null,
+    52,
+    2,
+    true
+   ],
+   "solver": "g4",
+   "stats": {
+    "conflicts": 55643,
+    "decisions": 98224,
+    "propagations": 17239486,
+    "restarts": 81
+   },
+   "status": "UNSAT",
+   "tag": "C2_L56_t52",
+   "touch": 26,
+   "vars": 4640,
+   "wall_s": 2.2
+  },
+  {
+   "Lmax": 56,
+   "as_expected": true,
+   "base": 2,
+   "budget": 15000000,
+   "build_s": 0.0,
+   "clauses": 11053,
+   "duty_classes": 54,
+   "expect": "UNSAT",
+   "forced_top": 54,
+   "odds": 28,
+   "seconds": 0.0,
+   "smooth": [
+    null,
+    54,
+    2,
+    true
+   ],
+   "solver": "g4",
+   "stats": {
+    "conflicts": 51,
+    "decisions": 467,
+    "propagations": 11333,
+    "restarts": 1
+   },
+   "status": "UNSAT",
+   "tag": "C2_L56_t54",
+   "touch": 27,
+   "vars": 4742,
+   "wall_s": 0.4
+  },
+  {
+   "Lmax": 56,
+   "as_expected": true,
+   "base": 2,
+   "budget": 15000000,
+   "build_s": 0.0,
+   "clauses": 11312,
+   "duty_classes": 56,
+   "expect": "UNSAT",
+   "forced_top": 56,
+   "odds": 28,
+   "seconds": 1.3,
+   "smooth": [
+    null,
+    56,
+    2,
+    true
+   ],
+   "solver": "g4",
+   "stats": {
+    "conflicts": 35047,
+    "decisions": 63510,
+    "propagations": 10890508,
+    "restarts": 28
+   },
+   "status": "UNSAT",
+   "tag": "C2_L56_t56",
+   "touch": 28,
+   "vars": 4844,
+   "wall_s": 1.7
+  }
+ ],
+ "fetched": {
+  "files": {
+   "cnf_check.py": {
+    "bytes": 6292,
+    "commit": "5a80dfa33c3b5062a5b589dc674bd77fb3696bc8",
+    "marker_ok": true,
+    "sha256": "71ea0acb69f6a99af4c4b21e5f5d80ee292ece36750afb749632ee36142bfe11"
+   },
+   "cnf_x.py": {
+    "sha256": "eb6ab9366ae0de0928d87bbc7fd4c2dc518e2c7760e4c7d12c616eaafb26159f"
+   },
+   "lrule.py": {
+    "bytes": 35580,
+    "commit": "f79a515e6a3731ca1ae016accde07c66202dedbf",
+    "marker_ok": true,
+    "sha256": "7596c6bdd043bfeb0ce5381d44263b613d00a5d3df4d9597b8aae6ebdcc844e2"
+   },
+   "lrule_t.py": {
+    "bytes": 4902,
+    "commit": "5a80dfa33c3b5062a5b589dc674bd77fb3696bc8",
+    "marker_ok": true,
+    "sha256": "0c51d58f4aae9886ebe82270fa234f86198df85ba4aa2d754cab485ebd435d64"
+   },
+   "test_cnf_x.py": {
+    "sha256": "d0eb4bb0d71bc23bfc01b182d246bbf5b8de9a9066ac8d3f65a3573108889b93"
+   }
+  }
+ },
+ "menu": {
+  "D": 4,
+  "beta_den": 2,
+  "beta_max": 2,
+  "ratio": 8
+ },
+ "pysat": "1.9.dev26",
+ "route": 35,
+ "tops2_le_56": [
+  2,
+  4,
+  6,
+  8,
+  10,
+  12,
+  14,
+  16,
+  18,
+  20,
+  22,
+  24,
+  26,
+  28,
+  30,
+  32,
+  34,
+  36,
+  38,
+  40,
+  42,
+  44,
+  46,
+  48,
+  50,
+  52,
+  54,
+  56
+ ],
+ "tops6_le_570": [
+  6,
+  12,
+  18,
+  24,
+  36,
+  48,
+  54,
+  72,
+  96,
+  108,
+  144,
+  162,
+  192,
+  216,
+  288,
+  324,
+  384,
+  432,
+  486
+ ]
+}

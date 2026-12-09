@@ -18,9 +18,15 @@ By MV2 of Munim, Inc. (mv2@munimtech.com). Code Apache-2.0; text and data CC BY 
 The code and text were made with AI agents working in MV2's name. No human expert has
 checked them yet.
 
-## Status (2026-12-09, 04:30 UTC)
+## Status (2026-12-09, 20:00 UTC)
 
-- **Open now: 58 <= n <= 62, 64 <= n <= 78, n = 81 and 84 <= n <= 94 (32 sizes).**
+- **Open now: 58 <= n <= 62, 64 <= n <= 78, n = 81 and 84 <= n <= 94 (32 sizes).** On 9 Dec
+  2026 Zehao Ma reported counterexamples for **n = 64 and 66**
+  ([issue 110](https://github.com/1337isnot1337/solved-conjectures/issues/110),
+  [Zenodo 10.5281/zenodo.25010443](https://doi.org/10.5281/zenodo.25010443)), in the truncated
+  9 -> 8 family of our smaller n = 63 cover with free shifts. Our independent exact check of them,
+  and a search of the same family on the other 30 open sizes, is route 37
+  ([PREREG_rules_bq.md](PREREG_rules_bq.md), queued).
 - **Our counterexamples:** n = 79 (`cover_n079.json`, [RESULTS_n079.md](RESULTS_n079.md)),
   n = 80 (`cover_n080.json`), n = 82 (`cover_n082.json`) and n = 83 (`cover_n083.json`). Each
   is a list of speeds and exact rational shifts whose open arcs of radius 1/(n + 1) cover the
@@ -34,28 +40,32 @@ checked them yet.
   two-runner cycle of speeds a and b has radius k gcd(a, b) / (2(a + b)), which is exactly
   1/(n + 1) when a + b is a multiple of n + 1 (for example 160 + 86 = 3 x 82 at n = 81). Swapping
   the runners involved found no new size.
-- **One rule for many sizes** (routes 27-35, `lrule*.py`, `cnf_*.py`). By Poliakova's
+- **One rule for many sizes** (routes 27-36, `lrule*.py`, `cnf_*.py`). By Poliakova's
   Proposition 4 a local rule needing only the base b, 2b, ..., W gives counterexamples for every
   n >= W/b - 1; her rule has b = 2, W = 192. In our exact encoding of her local criterion
-  (alphas in quarters, betas in halves up to 2, helpers up to 8q, gain >= 1), what is decided:
+  (alphas in quarters, betas in halves up to 2, helpers up to 8q, gain >= 1), these are partial,
+  computational results about this one construction; none of them touches the 32 open sizes
+  directly:
   - **3-smooth speeds, base 2: L = 192 is the smallest** (CP-SAT, route 27; Glucose, route 31),
     in agreement with aadrianvv's earlier SAT negative for the prime set {2, 3} (issue 110).
   - **3-smooth speeds, base 4: Poliakova's rule doubled (W = 384) is the smallest; no rule with
     W <= 380** ([RESULTS_rules_bn.md](RESULTS_rules_bn.md), the whole staircase; CP-SAT in routes
-    30, 31, 32 and Glucose with no cuts in routes 31, 33b, 34; the summary is
-    [runs/staircase/staircase.csv](runs/staircase/staircase.csv)). Write-up:
-    [the smallest 3-smooth base-4 rule](https://www.munimtech.com/research/lonely-runner-local-rules-base-4).
-  - **Every speed, base 2: no rule with W <= 48** (route 33,
-    [RESULTS_rules_bm.md](RESULTS_rules_bm.md), CP-SAT with layer cuts; W <= 40 also by Glucose);
-    56 and above undecided. Route 35 ([PREREG_rules_bo.md](PREREG_rules_bo.md), queued) re-checks
-    48 and tries 56 with Glucose and no cuts, and asks the same of 3-smooth base 6 below the
-    tripled rule's W = 576.
+    30, 31, 32 and Glucose with no cuts in routes 31, 33b, 34).
+  - **3-smooth speeds, base 6: Poliakova's rule tripled (W = 576) is the smallest; no rule with
+    W <= 570** ([RESULTS_rules_bo.md](RESULTS_rules_bo.md), route 35, Glucose with no cuts, split
+    by the top and unsplit; CP-SAT had left W = 324, 432, 486 undecided). One solver so far.
+  - **Every speed, base 2: no rule with W <= 56** (route 35, Glucose with no cuts, split and
+    unsplit; W <= 48 also by CP-SAT with layer cuts, route 33). The summary of every staircase is
+    [runs/staircase/staircase.csv](runs/staircase/staircase.csv).
+  - **Route 36** ([PREREG_rules_bp.md](PREREG_rules_bp.md), queued): the every-speed base-2 climb
+    to W = 64 without cuts and to W = 80, 96, 118, 168 (and 190 if 64 is decided) with layer cuts,
+    base 4 with alphas in eighths, and MiniSat and CaDiCaL on route 35's answers.
   - **The odd-part lemma** ([LEMMA_odd_part.md](LEMMA_odd_part.md), hand proof; a second agent
     found no hole, [VERIFY_lemma_odd_part.md](VERIFY_lemma_odd_part.md); machine-checked on four
     scaled rules, [RESULTS_rules_bl.md](RESULTS_rules_bl.md); not yet checked by a human expert):
     the speeds of a local rule that are multiples of an odd d, divided by d, again form a local
     rule. So each decided cap gives sound "layer cuts" for larger W; they cut the solver's work by
-    a factor 6 to 10 where measured.
+    a factor 6 to 10 where measured. With the cap 56 they hold for every W <= 168 in base 2.
 - **Earlier routes** (1-24): see the sections below, the table at the end, the RESULTS and PREREG
   files, and the maps of what was tried ([MAP_local.md](MAP_local.md),
   [MAP_negative.md](MAP_negative.md)). The status as of 28 Nov, when n = 79 was found, is kept in
@@ -128,7 +138,7 @@ cover at radius r = rho/(N + 1), rho >= 1, if and only if, for every touched q, 
 some runner (speed w, shift s0 + beta/(N + 1)) and integer J satisfy
 |(x - J)(N + 1) + (w/q) z + beta| <= rho with x = (w/q) k + s0.
 
-**Local criterion in any base** (routes 27-35, proof in the docstring of `lrule.py`): on the base
+**Local criterion in any base** (routes 27-36, proof in the docstring of `lrule.py`): on the base
 b, 2b, ..., bN with delta = 1/(N + 1), base speed q = b j is only ever responsible for the
 residues k with gcd(k, j) = 1, and if for every touched q and such k the helper intervals of the
 runners present at base b..W cover z in [-1, 1], the rule is a closed delta-cover for every
@@ -154,7 +164,9 @@ decides exactly whether they cover [0, 1].
 |---|---|
 | `cover_n079.json`, `cover_n080.json`, `cover_n082.json`, `cover_n083.json`, `verify_cover.py`, `test_cover_n079.py` | our four new counterexamples and a stand-alone exact checker |
 | `gen_lean_cover.py`, `lean/`, `LEAN.md`, `LEAN_80.md`, `LEAN_8283.md` | Lean 4 kernel checks of the certificates and their logs |
-| `cnf_x.py`, `test_cnf_x.py`, `fetch_x.py`, `PREREG_rules_bo.md` | route 35: Glucose with no cuts on the all-speed base-2 caps 48 and 56 and on 3-smooth base 6 below W = 576 (pre-registered, queued) |
+| `fam_f.py`, `test_fam_f.py`, `fetch_f.py`, `PREREG_rules_bq.md` | route 37: independent exact check of Ma's n = 64 and 66 certificates, and gadget's descent on their family V_n for the other 30 open sizes (pre-registered, queued) |
+| `cnf_y.py`, `test_cnf_y.py`, `fetch_y.py`, `PREREG_rules_bp.md` | route 36: the every-speed base-2 climb (cut-free to 64; layer cuts to 168, or 190 once 64 is decided), base 4 in eighths, MiniSat and CaDiCaL on route 35 (pre-registered, queued) |
+| `cnf_x.py`, `test_cnf_x.py`, `fetch_x.py`, `PREREG_rules_bo.md`, `RESULTS_rules_bo.md`, `runs/cnf-x-v1/` | route 35: Glucose with no cuts (graded: every-speed base 2 has no rule with W <= 56; 3-smooth base 6 none below the tripled rule's 576) |
 | `cnf_w.py`, `test_cnf_w.py`, `fetch_w.py`, `PREREG_rules_bn.md`, `RESULTS_rules_bn.md`, `runs/cnf-w-v1/`, `runs/staircase/` | route 34: the last base-4 window by Glucose with no cuts (graded: UNSAT in 25 s; the base-4 staircase decided by two solvers) |
 | `lrule_v.py`, `test_lrule_v.py`, `cnf_v.py`, `fetch_v.py`, `PREREG_rules_bm.md`, `RESULTS_rules_bm.md`, `runs/lrule-v-v1/`, `runs/cnf-v-v1/` | routes 33 and 33b: the all-speed base-2 staircase with bootstrapped layer cuts (graded: no rule with W <= 48); Glucose re-checks of the decided cases (graded: all UNSAT) |
 | `LEMMA_odd_part.md`, `VERIFY_lemma_odd_part.md`, `lrule_u.py`, `test_lrule_u.py`, `fetch_u.py`, `PREREG_rules_bl.md`, `RESULTS_rules_bl.md`, `runs/lrule-u-v1/` | the odd-part lemma, a second agent's attempt to break it, and its machine check on four rules; route 32: base 4 at W = 380 with layer cuts (graded: no rule) |
@@ -208,6 +220,7 @@ pip install ortools && python lrule.py --out out_lrule --minutes 30 --only A192s
 pip install ortools && python lrule_s.py --out out_s --minutes 15 --only S4_L216     # base 4, W <= 216: INFEASIBLE
 pip install ortools python-sat && python cnf_check.py --out out_cnf                 # Glucose: B2_t162 and S4_L216 UNSAT
 pip install ortools python-sat && python cnf_w.py --out out_cnf_w                   # Glucose: base 4, W <= 380, UNSAT in about 25 s
+pip install python-sat && python fetch_x.py && python cnf_x.py --out out_cnf_x        # Glucose: base 6 below 576 and every-speed base 2 to 56, about 30 s
 ```
 
 ## Credit
@@ -228,6 +241,6 @@ observation that its menu fails for N = 60..63 and 65..95 are Xavier Callens's (
 and 24132291; CC BY 4.0); routes 15 to 19 start from his certificate `cert_n063.json`. Route
 19's reading of his cover as a rule with a top trick, the smaller n = 63 cover read as
 Poliakova's 9 -> 8 rule at N = 64, the n = 79, 80, 82 and 83 counterexamples, the two-runner
-crossing analysis, the base-4 staircase (Poliakova's rule doubled is the smallest 3-smooth
-base-4 rule in our menu, by two solvers), the all-speed base-2 negatives and the odd-part lemma
-are ours.
+crossing analysis, the base-4 and base-6 staircases (Poliakova's rule doubled and tripled are the
+smallest 3-smooth rules in bases 4 and 6 in our menu), the all-speed base-2 negatives and the
+odd-part lemma are ours.
