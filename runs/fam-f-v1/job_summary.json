@@ -1,0 +1,65 @@
+{
+ "contract": "mv2-compete-result-v1",
+ "name": "slr-fam-f-v1",
+ "id": "18f45f0377b5",
+ "field": "open-problems",
+ "run": "20261209T190152Z-open-problems",
+ "kind": "compete",
+ "status": "ok",
+ "reason": "",
+ "host": "blade",
+ "image": "python:3.12",
+ "started_at": "2026-12-09T20:04:27.578631+00:00",
+ "finished_at": "2026-12-10T01:27:14.378475+00:00",
+ "duration_seconds": 19366,
+ "limits": {
+  "cpu": 4.0,
+  "memory_gb": 2.0,
+  "timeout_minutes": 430.0
+ },
+ "peak_memory_gb": 0.06,
+ "network": {
+  "setup": true,
+  "run": true
+ },
+ "steps": [
+  {
+   "step": "setup-01-python",
+   "cmd": "python fetch_f.py",
+   "exit": 0,
+   "seconds": 3
+  },
+  {
+   "step": "run-01-python",
+   "cmd": "python fam_f.py --out /out --minutes 400 --workers 4",
+   "exit": 0,
+   "seconds": 19219
+  },
+  {
+   "step": "run-02-python",
+   "cmd": "python -m unittest -v test_fam_f",
+   "exit": 0,
+   "seconds": 0
+  }
+ ],
+ "out_files": [
+  "fam_f.json",
+  "found_n065_w0.json",
+  "tmpl_n064.json",
+  "tmpl_n066.json",
+  "w0.jsonl",
+  "w1.jsonl",
+  "w2.jsonl",
+  "w3.jsonl"
+ ],
+ "out_files_total": 8,
+ "out_skipped": [],
+ "upload_skipped": [],
+ "summary_tail": "[run-02-python stderr] test_family_has_n_distinct_speeds_on_every_open_size (test_fam_f.TestRoute37.test_family_has_n_distinct_speeds_on_every_open_size) ... ok\ntest_groups_split_the_open_sizes (test_fam_f.TestRoute37.test_groups_split_the_open_sizes) ... ok\ntest_ma_file_is_the_family (test_fam_f.TestRoute37.test_ma_file_is_the_family) ... ok\ntest_start_config_shifts (test_fam_f.TestRoute37.test_start_config_shifts) ... ok\ntest_to_cert (test_fam_f.TestRoute37.test_to_cert) ... ok\n\n----------------------------------------------------------------------\nRan 5 tests in 0.002s\n\nOK\n",
+ "paths": {
+  "workdir": "/work (copy of E:\\MV2-Pursuit\\work\\20261209T190152Z-open-problems\\route37)",
+  "out": "/out -> out/",
+  "data": "/data (docker volume mv2c-data-slr-none, kept for later jobs)"
+ },
+ "note": ""
+}

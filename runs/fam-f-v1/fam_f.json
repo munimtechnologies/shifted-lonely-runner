@@ -1,0 +1,324 @@
+{
+ "family": {
+  "added": [
+   3,
+   9
+  ],
+  "removed": [
+   8,
+   32,
+   96
+  ]
+ },
+ "fetched": {
+  "files": {
+   "anneal58.py": {
+    "bytes": 50297,
+    "commit": "633f7f5db4bca44d3a9b5466815bdde2c41d755a",
+    "marker_ok": true,
+    "sha256": "902c01ddad754605d13fcc8dd4cfebf167845ee423fa7719bff5ae9d1c670868"
+   },
+   "chain.py": {
+    "bytes": 16913,
+    "commit": "633f7f5db4bca44d3a9b5466815bdde2c41d755a",
+    "marker_ok": true,
+    "sha256": "771561733e7556e551ae4215195073cefbf7a4232a281ecbf515a899de6e022f"
+   },
+   "cover_n080.json": {
+    "bytes": 3492,
+    "commit": "633f7f5db4bca44d3a9b5466815bdde2c41d755a",
+    "marker_ok": true,
+    "sha256": "a1a46a4a8681086a92f499ae273b825f15e6688eaa61e2f19342501beabda5bb"
+   },
+   "fam_f.py": {
+    "sha256": "d9b41d03906a1139bc9bcadd5f16e895e8e3cbb3011e08c7508ba738b62aa94e"
+   },
+   "gadget.py": {
+    "bytes": 14638,
+    "commit": "633f7f5db4bca44d3a9b5466815bdde2c41d755a",
+    "marker_ok": true,
+    "sha256": "bd40f32b4e30dad5b7f53e7d3109741b220fcc139720f181e598274a35fe3ff4"
+   },
+   "grow80.py": {
+    "bytes": 15619,
+    "commit": "633f7f5db4bca44d3a9b5466815bdde2c41d755a",
+    "marker_ok": true,
+    "sha256": "dd23c530ef06e777ae5069100e7237683f00c49d0d651d4d5f10bd9b962be457"
+   },
+   "ma_certs.json": {
+    "bytes": 6775,
+    "licence": "CC BY 4.0, Zehao Ma",
+    "marker_ok": true,
+    "sha256": "ecf8e28e0f087c4fb5ce9ab5e8e70e63640233aa596e337dfee52334e71b8e4c",
+    "url": "https://zenodo.org/api/records/25010443/files/slr_n64_n66_lean4_certs.json/content"
+   },
+   "md80.py": {
+    "bytes": 30028,
+    "commit": "633f7f5db4bca44d3a9b5466815bdde2c41d755a",
+    "marker_ok": true,
+    "sha256": "c3127c9c00b6ec16c49244e699ea7852145878ec648ddedeebba43b31468ac8e"
+   },
+   "pair58.py": {
+    "bytes": 16295,
+    "commit": "633f7f5db4bca44d3a9b5466815bdde2c41d755a",
+    "marker_ok": true,
+    "sha256": "db3e60177660eed01bcc01453f32dc6a8ccc17e0a309c50f68d19cd2301570e7"
+   },
+   "test_fam_f.py": {
+    "sha256": "08d7261b7997630d435778e71c25dae70639cdaf16fe07ac0c0466e482b1eb36"
+   },
+   "verify_cover.py": {
+    "bytes": 3766,
+    "commit": "633f7f5db4bca44d3a9b5466815bdde2c41d755a",
+    "marker_ok": true,
+    "sha256": "eadbdc365d3227117453b55f739c45266ed4bb0bc7bee03ade3a3cf2d647a314"
+   }
+  }
+ },
+ "found": [
+  {
+   "counterexample": true,
+   "facts": {
+    "R_ok": "True",
+    "counterexample": "True",
+    "covers": "True",
+    "distinct": "True",
+    "gap": "None",
+    "n_matches": "True",
+    "positive_integers": "True",
+    "runners": "65"
+   },
+   "file": "found_n065_w0.json",
+   "in_family": false,
+   "n": 65
+  }
+ ],
+ "jobs": [
+  {
+   "sizes": [
+    65,
+    62,
+    61,
+    60,
+    59,
+    58
+   ],
+   "template": "tmpl_n064.json",
+   "wid": 0
+  },
+  {
+   "sizes": [
+    67,
+    70,
+    73,
+    76,
+    81,
+    86,
+    89,
+    92
+   ],
+   "template": "tmpl_n066.json",
+   "wid": 1
+  },
+  {
+   "sizes": [
+    68,
+    71,
+    74,
+    77,
+    84,
+    87,
+    90,
+    93
+   ],
+   "template": "tmpl_n066.json",
+   "wid": 2
+  },
+  {
+   "sizes": [
+    69,
+    72,
+    75,
+    78,
+    85,
+    88,
+    91,
+    94
+   ],
+   "template": "tmpl_n066.json",
+   "wid": 3
+  }
+ ],
+ "ma": [
+  {
+   "E_ok": true,
+   "L": "10213/670000",
+   "L_ok": true,
+   "all_ok": true,
+   "count_ok": true,
+   "counterexample": true,
+   "covers_above_L": true,
+   "covers_at_L": false,
+   "distinct_ok": true,
+   "family_ok": true,
+   "first_gap_at_L": "579959/1340000",
+   "gap_is_a_stated_time": true,
+   "margin_ok": true,
+   "n": 64,
+   "reduced_ok": true,
+   "verify_cover": {
+    "R_ok": "True",
+    "counterexample": "True",
+    "covers": "True",
+    "distinct": "True",
+    "gap": "None",
+    "n_matches": "True",
+    "positive_integers": "True",
+    "runners": "64"
+   }
+  },
+  {
+   "E_ok": true,
+   "L": "10131/680000",
+   "L_ok": true,
+   "all_ok": true,
+   "count_ok": true,
+   "counterexample": true,
+   "covers_above_L": true,
+   "covers_at_L": false,
+   "distinct_ok": true,
+   "family_ok": true,
+   "first_gap_at_L": "629821/1360000",
+   "gap_is_a_stated_time": true,
+   "margin_ok": true,
+   "n": 66,
+   "reduced_ok": true,
+   "verify_cover": {
+    "R_ok": "True",
+    "counterexample": "True",
+    "covers": "True",
+    "distinct": "True",
+    "gap": "None",
+    "n_matches": "True",
+    "positive_integers": "True",
+    "runners": "66"
+   }
+  }
+ ],
+ "minutes": 320.3,
+ "open_before": [
+  58,
+  59,
+  60,
+  61,
+  62,
+  64,
+  65,
+  66,
+  67,
+  68,
+  69,
+  70,
+  71,
+  72,
+  73,
+  74,
+  75,
+  76,
+  77,
+  78,
+  81,
+  84,
+  85,
+  86,
+  87,
+  88,
+  89,
+  90,
+  91,
+  92,
+  93,
+  94
+ ],
+ "route": 37,
+ "sanity": {
+  "64": {
+   "U_at_1/(n+1)": 0,
+   "zero": 1e-13
+  },
+  "66": {
+   "U_at_1/(n+1)": 0,
+   "zero": 1e-13
+  }
+ },
+ "search": [
+  {
+   "best": {
+    "58": 0.00024616178591607696,
+    "59": 3.375812878889106e-06,
+    "60": 0.00020828752354669355,
+    "61": 1.0089835241269829e-06,
+    "62": 0.0004868942969625152,
+    "65": 0.0
+   },
+   "error": null,
+   "found": [
+    {
+     "exact_margin_bound": 0.321,
+     "file": "found_n065_w0.json",
+     "n": 65
+    }
+   ],
+   "wid": 0
+  },
+  {
+   "best": {
+    "67": 1.057899911668242e-06,
+    "70": 5.079483668003065e-06,
+    "73": 3.6576888598205404e-05,
+    "76": 0.006060512981261271,
+    "81": 0.00404265524237273,
+    "86": 0.005004699098027907,
+    "89": 0.008259060795164067,
+    "92": 0.005879384737740228
+   },
+   "error": null,
+   "found": [],
+   "wid": 1
+  },
+  {
+   "best": {
+    "68": 2.9118632245972442e-06,
+    "71": 2.9376346364438227e-06,
+    "74": 6.431558792520387e-07,
+    "77": 5.807823642168392e-07,
+    "84": 0.004055067635773027,
+    "87": 0.00886131035319483,
+    "90": 0.006224866357541421,
+    "93": 0.008985725033561084
+   },
+   "error": null,
+   "found": [],
+   "wid": 2
+  },
+  {
+   "best": {
+    "69": 6.920233418337279e-07,
+    "72": 4.010234336784824e-06,
+    "75": 0.0030845461268596648,
+    "78": 0.002023431234234421,
+    "85": 0.005291841494235722,
+    "88": 0.0058364462107455516,
+    "91": 0.007066454900032975,
+    "94": 0.008162162204351576
+   },
+   "error": null,
+   "found": [],
+   "wid": 3
+  }
+ ],
+ "sizes_found": [
+  65
+ ],
+ "version": 1
+}

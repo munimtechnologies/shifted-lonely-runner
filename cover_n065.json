@@ -1,0 +1,27 @@
+{
+ "what": "A counterexample to the shifted Lonely Runner Conjecture for n = 65 runners: the open arcs {t : ||v_i t + s_i|| < 1/66} of these 65 runners cover the circle R/Z, so at every time some runner is closer than 1/(n+1) = 1/66 to the origin. Exact margin bound 0.321 found by md80.finish (the arcs cover at radius 1/66.321).",
+ "n": 65,
+ "R": "1/66",
+ "shape": "Zehao Ma's family V_65 = (evens 2..132 without {8, 32, 96}) plus {3, 9}, with the top speed 132 replaced by 396 = 3 x 132; free shifts",
+ "how_found": "Route 37 (PREREG_rules_bq.md), job slr-fam-f-v1 on MV2's Blade (4 workers, started 2026-12-09 20:04 UTC), worker 0, first size it tried: V_65 with shifts started from Ma's n = 64 certificate (Zenodo 10.5281/zenodo.25010443, CC BY 4.0), md80 measure descent at radius 1/(66 + 0.004) (96 iterations, 8 rounds; it swapped speed 132 for 396) brought the uncovered measure to 0; md80.finish chain-polished, rounded the shifts and checked the cover exactly with verify_cover (file runs/fam-f-v1/found_n065_w0.json). The runners and shifts below are copied from that file in its order.",
+ "runners": [
+  [2, "0"], [3, "12990511/50000000"], [4, "30809/100000000"], [6, "30809/50000000"], [9, "25120927/100000000"],
+  [10, "623/2000000"], [12, "50815537/100000000"], [14, "46609/100000000"], [16, "98160589/100000000"], [18, "6599/20000000"],
+  [20, "71331/100000000"], [22, "919/6250000"], [24, "25391491/50000000"], [26, "33967/50000000"], [28, "82211/100000000"],
+  [30, "28791/25000000"], [34, "92827/100000000"], [36, "28829/25000000"], [38, "139367/100000000"], [40, "23839/100000000"],
+  [42, "49974391/50000000"], [46, "127769/100000000"], [48, "3183833/6250000"], [50, "37933/100000000"], [52, "7327/50000000"],
+  [54, "42239/100000000"], [56, "19991701/20000000"], [60, "624299/625000"], [62, "99923937/100000000"], [72, "2498597/2500000"],
+  [78, "19981207/20000000"], [80, "25069/100000000"], [82, "99984157/100000000"], [92, "99936033/100000000"], [94, "5387/100000000"],
+  [98, "128827/50000000"], [100, "213449/100000000"], [102, "156439/100000000"], [104, "352157/100000000"], [106, "238889/100000000"],
+  [108, "45011/12500000"], [110, "481287/100000000"], [112, "9998279/10000000"], [114, "76329/25000000"], [116, "25027/25000000"],
+  [120, "544183/100000000"], [124, "588801/100000000"], [126, "843501/100000000"], [66, "99836099/100000000"], [130, "61867/12500000"],
+  [118, "15529/6250000"], [90, "140401/100000000"], [44, "2757/3125000"], [74, "99827913/100000000"], [76, "49928471/50000000"],
+  [86, "62279/100000000"], [64, "98578873/100000000"], [88, "110819/50000000"], [122, "281041/100000000"], [128, "992257/100000000"],
+  [70, "99749791/100000000"], [84, "11609/50000000"], [68, "4993091/5000000"], [58, "49958737/50000000"], [396, "22843/100000000"]
+ ],
+ "check": "python check65.py cover_n065.json (route 39a, standard library only, shares no code with verify_cover.py or md80.py)",
+ "credit": "The speed family and the starting shifts are Zehao Ma's (n = 64 and 66); the 9 -> 8 local rule behind the family is Daria Poliakova's (arXiv:2609.23952); the first certificate in this line, n = 63, is Xavier Callens's.",
+ "status": "Exact cover checked by verify_cover.py (route 37) on 2026-12-10. Second exact checker (check65.py) and Lean kernel check pending as of 2026-12-11; see PREREG_rules_bs.md.",
+ "by": "MV2, Munim, Inc., mv2@munimtech.com. Made with AI agents working in MV2's name; no human expert has checked it yet.",
+ "license": "CC BY 4.0"
+}
