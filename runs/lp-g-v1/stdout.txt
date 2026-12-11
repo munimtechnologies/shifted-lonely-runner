@@ -1,0 +1,9 @@
+===== setup-01-python: python fetch_g.py
+{"files": {"lpshift.py": {"sha256": "6bb5225eba504c23eaa26d6ebe88cf8a12747614e6e068d15537e7552d732e01"}, "ma_certs.json": {"bytes": 6775, "licence": "CC BY 4.0, Zehao Ma", "marker_ok": true, "sha256": "ecf8e28e0f087c4fb5ce9ab5e8e70e63640233aa596e337dfee52334e71b8e4c", "url": "https://zenodo.org/api/records/25010443/files/slr_n64_n66_lean4_certs.json/content"}, "test_lpshift.py": {"sha256": "72ef3043235930be9fdf93f50cf9920f800e53aedc44932b85821ad27240aad7"}, "verify_cover.py": {"bytes": 3766, "commit": "633f7f5db4bca44d3a9b5466815bdde2c41d755a", "marker_ok": true, "sha256": "eadbdc365d3227117453b55f739c45266ed4bb0bc7bee03ade3a3cf2d647a314"}}}
+
+===== run-01-python: python lpshift.py --out /out --minutes 400 --workers 4
+LPSHIFT ma {"E_after_descent": 0.8189743919700732, "E_ma": 0.6026632723000063, "L0_float": 0.015243283582092815, "L0_matches": true, "L0_other_sign": 0.015243283582092815, "L_ma": 0.015243283582089552, "descended_certified": true, "family_ok": true, "lower_by_1e-9": true, "lps": 2, "n": 64, "not_worse": true, "rho_after_descent": 0.01519318721140693, "seconds": 0.4, "sign": 1}
+LPSHIFT ma {"E_after_descent": 0.33333333332775794, "E_ma": 0.12071858651663092, "L0_float": 0.014898529411768282, "L0_matches": true, "L0_other_sign": 0.014898529411770058, "L_ma": 0.014898529411764706, "descended_certified": true, "family_ok": true, "lower_by_1e-9": true, "lps": 2, "n": 66, "not_worse": true, "rho_after_descent": 0.014851485148516082, "seconds": 0.5, "sign": -1}
+STATUS lpshift v1 | ma [True, True] | found - | 400.0 min
+
+===== run-02-python: python -m unittest -v test_lpshift

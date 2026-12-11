@@ -1,0 +1,58 @@
+{
+ "contract": "mv2-compete-result-v1",
+ "name": "slr-chk65-v1",
+ "id": "b6fe538d03e2",
+ "field": "open-problems",
+ "run": "20261210T235724Z-open-problems",
+ "kind": "compete",
+ "status": "ok",
+ "reason": "",
+ "host": "blade",
+ "image": "python:3.12",
+ "started_at": "2026-12-11T12:17:35.850049+00:00",
+ "finished_at": "2026-12-11T12:35:14.182779+00:00",
+ "duration_seconds": 1058,
+ "limits": {
+  "cpu": 1.0,
+  "memory_gb": 1.0,
+  "timeout_minutes": 120.0
+ },
+ "peak_memory_gb": null,
+ "network": {
+  "setup": true,
+  "run": true
+ },
+ "steps": [
+  {
+   "step": "setup-01-python",
+   "cmd": "python fetch_h.py --soft",
+   "exit": 0,
+   "seconds": 3
+  },
+  {
+   "step": "run-01-python",
+   "cmd": "python check65.py cover_n065.json --out /out",
+   "exit": 0,
+   "seconds": 21
+  },
+  {
+   "step": "run-02-python",
+   "cmd": "python -m unittest -v test_check65",
+   "exit": 0,
+   "seconds": 1
+  }
+ ],
+ "out_files": [
+  "check65.json"
+ ],
+ "out_files_total": 1,
+ "out_skipped": [],
+ "upload_skipped": [],
+ "summary_tail": "[run-02-python stderr] test_check_flags (test_check65.TestCheck65.test_check_flags) ... ok\ntest_compare (test_check65.TestCheck65.test_compare) ... ok\ntest_cover_file_shape (test_check65.TestCheck65.test_cover_file_shape) ... /work/test_check65.py:67: ResourceWarning: unclosed file <_io.TextIOWrapper name='/work/cover_n065.json' mode='r' encoding='utf-8'>\n  n, R, v, s = K.load_runners(json.load(open(os.path.join(HERE, \"cover_n065.json\"), encoding=\"utf-8\")))\nResourceWarning: Enable tracemalloc to get the object allocation traceback\nok\ntest_load_both_formats (test_check65.TestCheck65.test_load_both_formats) ... ok\ntest_main_writes_json (test_check65.TestCheck65.test_main_writes_json) ... ok\ntest_margin_bisection (test_check65.TestCheck65.test_margin_bisection) ... ok\ntest_one_runner_never_covers (test_check65.TestCheck65.test_one_runner_never_covers) ... ok\ntest_speeds_one_to_m (test_check65.TestCheck65.test_speeds_one_to_m) ... ok\ntest_two_runner_cover (test_check65.TestCheck65.test_two_runner_cover) ... ok\ntest_two_runner_gap (test_check65.TestCheck65.test_two_runner_gap) ... ok\n\n----------------------------------------------------------------------\nRan 10 tests in 0.108s\n\nOK\n[run-02-python stdout] CHECK65 main n=2 counterexample=False margin=None\nSTATUS check65 v1 | n=2 counterexample=False | e in [None, None] | found_file not fetched | controls [None, None, None, None, None] | negative True | 0.00 min\n",
+ "paths": {
+  "workdir": "/work (copy of E:\\MV2-Pursuit\\work\\20261210T235724Z-open-problems\\route39)",
+  "out": "/out -> out/",
+  "data": "/data (docker volume mv2c-data-slr-none, kept for later jobs)"
+ },
+ "note": ""
+}

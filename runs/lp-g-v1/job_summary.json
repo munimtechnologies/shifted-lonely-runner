@@ -1,0 +1,94 @@
+{
+ "contract": "mv2-compete-result-v1",
+ "name": "slr-lp-g-v1",
+ "id": "cd3246fe7d99",
+ "field": "open-problems",
+ "run": "20261210T005912Z-open-problems",
+ "kind": "compete",
+ "status": "ok",
+ "reason": "",
+ "host": "blade",
+ "image": "python:3.12",
+ "started_at": "2026-12-10T19:55:08.547033+00:00",
+ "finished_at": "2026-12-11T02:50:23.524121+00:00",
+ "duration_seconds": 24914,
+ "limits": {
+  "cpu": 4.0,
+  "memory_gb": 1.5,
+  "timeout_minutes": 440.0
+ },
+ "peak_memory_gb": 0.05,
+ "network": {
+  "setup": true,
+  "run": true
+ },
+ "steps": [
+  {
+   "step": "setup-01-python",
+   "cmd": "python fetch_g.py",
+   "exit": 0,
+   "seconds": 1
+  },
+  {
+   "step": "run-01-python",
+   "cmd": "python lpshift.py --out /out --minutes 400 --workers 4",
+   "exit": 0,
+   "seconds": 24000
+  },
+  {
+   "step": "run-02-python",
+   "cmd": "python -m unittest -v test_lpshift",
+   "exit": 0,
+   "seconds": 1
+  }
+ ],
+ "out_files": [
+  "best_n058.json",
+  "best_n059.json",
+  "best_n060.json",
+  "best_n061.json",
+  "best_n062.json",
+  "best_n065.json",
+  "best_n067.json",
+  "best_n068.json",
+  "best_n069.json",
+  "best_n070.json",
+  "best_n071.json",
+  "best_n072.json",
+  "best_n073.json",
+  "best_n074.json",
+  "best_n075.json",
+  "best_n076.json",
+  "best_n077.json",
+  "best_n078.json",
+  "best_n081.json",
+  "best_n084.json",
+  "best_n085.json",
+  "best_n086.json",
+  "best_n087.json",
+  "best_n088.json",
+  "best_n089.json",
+  "best_n090.json",
+  "best_n091.json",
+  "best_n092.json",
+  "best_n093.json",
+  "best_n094.json",
+  "descended_n064.json",
+  "descended_n066.json",
+  "lpshift.json",
+  "w0.jsonl",
+  "w1.jsonl",
+  "w2.jsonl",
+  "w3.jsonl"
+ ],
+ "out_files_total": 37,
+ "out_skipped": [],
+ "upload_skipped": [],
+ "summary_tail": "[run-02-python stderr] test_certify_refuses_two_runners (test_lpshift.TestRoute38.test_certify_refuses_two_runners) ... ok\ntest_family (test_lpshift.TestRoute38.test_family) ... ok\ntest_kick_returns_a_covering_radius (test_lpshift.TestRoute38.test_kick_returns_a_covering_radius) ... ok\ntest_lp_step_on_the_family (test_lpshift.TestRoute38.test_lp_step_on_the_family) ... ok\ntest_ma_file_is_the_family (test_lpshift.TestRoute38.test_ma_file_is_the_family) ... ok\ntest_one_runner (test_lpshift.TestRoute38.test_one_runner) ... ok\ntest_start_shifts (test_lpshift.TestRoute38.test_start_shifts) ... ok\ntest_template_sign (test_lpshift.TestRoute38.test_template_sign) ... ok\ntest_two_runners_chain_and_lp (test_lpshift.TestRoute38.test_two_runners_chain_and_lp) ... ok\ntest_two_runners_descent_respects_the_bound (test_lpshift.TestRoute38.test_two_runners_descent_respects_the_bound) ... ok\ntest_two_runners_loneliness (test_lpshift.TestRoute38.test_two_runners_loneliness) ... ok\n\n----------------------------------------------------------------------\nRan 11 tests in 0.566s\n\nOK\n",
+ "paths": {
+  "workdir": "/work (copy of E:\\MV2-Pursuit\\work\\20261210T005912Z-open-problems\\route38)",
+  "out": "/out -> out/",
+  "data": "/data (docker volume mv2c-data-slr-none, kept for later jobs)"
+ },
+ "note": ""
+}
