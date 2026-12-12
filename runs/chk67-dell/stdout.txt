@@ -1,0 +1,2 @@
+CHK67 main n=67 counterexample=True margin={'e_lo': '82287757/1073741824', 'e_hi': '41143879/536870912', 'e_lo_float': 0.07663644570857286, 'e_hi_float': 0.07663644663989544, 'gap_at_e_hi': '185033802128207573/4385803907400000000'}
+STATUS chk67 v1 | n=67 counterexample=True | e in [0.07663644570857286, 0.07663644663989544] | converted same True | control65 True | negative True | sha_ok True | 0.09 min
