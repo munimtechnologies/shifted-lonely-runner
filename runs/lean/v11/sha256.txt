@@ -1,0 +1,7 @@
+403839f329833140b0fa9c15dfef2d2729cea0cb2102212b21c563652e71c2af  /home/sheehan/mv2-lean/slrproof/SLR067K.lean
+efb602eadc124358cf6e9ad03118200360982159c819de69e3edfb5a889ab525  /home/sheehan/mv2-lean/v11/cover_n067.json
+19b95022dcc21f735dc1855df46d9ca2f7d0eb8cc548f8f857b3e8bf687f5c0d  /home/sheehan/mv2-lean/v11/found_n067_w1.json
+029d799b6b27307bb99a5c9bc75955597661a29c03fdde272d9e6462c48c109a  /home/sheehan/mv2-lean/v11/gen_lean_cover.py
+96ed2798a998e719cf92cc61276b341dc63444937c58203b754f3483b7f26df2  /home/sheehan/mv2-lean/v11/run67k.sh
+20ef362f6c689b86626668271f74de0c7a420bc930e164ebec5270e2a69ed144  /home/sheehan/mv2-lean/v11/SLRCover.lean
+72a58d8f0795e529fdf592cf506b148b2a24f17f38c49347d658e9b6d026cbee  /home/sheehan/mv2-lean/v11/SLRSharp.lean

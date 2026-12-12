@@ -1,0 +1,27 @@
+Running as unit: run-p389664-i4581534.scope; invocation ID: e03864a8233740b086072d3c4f5dd43a
+'SLR067K.not_shifted_lonely' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SLR067K.exact_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+	Command being timed: "timeout 8h systemd-run --user --scope -p CPUWeight=1 -p MemoryMax=11G /home/sheehan/.elan/bin/lake env lean SLR067K.lean"
+	User time (seconds): 347.84
+	System time (seconds): 49.69
+	Percent of CPU this job got: 67%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 9:52.97
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 7501792
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 8394
+	Minor (reclaiming a frame) page faults: 1052753
+	Voluntary context switches: 27952
+	Involuntary context switches: 100982
+	Swaps: 0
+	File system inputs: 916360
+	File system outputs: 16
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+lean_exit=0

@@ -20,10 +20,10 @@ By MV2 of Munim, Inc. (mv2@munimtech.com). Code Apache-2.0; text and data CC BY 
 The code and text were made with AI agents working in MV2's name. No human expert has
 checked them yet.
 
-## Status (2026-12-11, 22:00 UTC)
+## Status (2026-12-12, 01:00 UTC)
 
 - **Open now: 58 <= n <= 62, 68 <= n <= 78, n = 81 and 84 <= n <= 94 (28 sizes), plus one
-  candidate, n = 67.**
+  candidate, n = 67, that has passed the Lean kernel.**
 - **n = 65 is a counterexample** ([cover_n065.json](cover_n065.json),
   [RESULTS_rules_bs.md](RESULTS_rules_bs.md), [LEAN_65.md](LEAN_65.md)). Zehao Ma's family
   V_65 (the even speeds 2..132 without 8, 32, 96, plus 3 and 9) with its top speed 132 replaced by
@@ -32,12 +32,19 @@ checked them yet.
   `check65.py` (written from the definition; the open arcs still cover at radius 1/(66 + e) for
   every e up to 0.3282) and the Lean kernel (Lean 4.37.0-rc1, `decide +kernel`, axioms propext,
   Classical.choice and Quot.sound only, 5 min 23 s, 7.4 GB).
-- **n = 67 is a candidate** ([runs/fam-g-v1/found_n067_w1.json](runs/fam-g-v1/found_n067_w1.json)):
+- **n = 67 is a candidate that has passed the Lean kernel**
+  ([runs/fam-g-v1/found_n067_w1.json](runs/fam-g-v1/found_n067_w1.json), [LEAN_67.md](LEAN_67.md)):
   Ma's V_67 with its top speed 136 replaced by 340 = 5 x 68; found by route 39b from the n = 65
-  shape. `verify_cover.py` and `check65.first_uncovered` both accepted it inside the search job; the
-  standalone re-check and the Lean kernel check are route 40
-  ([PREREG_rules_bt.md](PREREG_rules_bt.md), queued). Until they pass it is not called a
+  shape. `verify_cover.py` and `check65.first_uncovered` accepted it inside the search job, and on
+  12 Dec 2026 the kernel-only Lean proof passed (`SLR067K.not_shifted_lonely`, exact loneliest gap
+  23870157/1625000000 = 0.014689 < 1/68, axioms propext, Classical.choice, Quot.sound only, 9 min
+  53 s, 7.5 GB; PREREG_rules_bt.md BT-4 held). The standalone run of `check65.py` on the published
+  file (`chk67.py`, BT-1 to BT-3) is still queued; until it passes, 67 is not called a
   counterexample.
+- **Route 41** ([PREREG_rules_bu.md](PREREG_rules_bu.md), `fam_k.py`, `boot_k.py`, queued): the
+  search started from the n = 67 shape itself, the top speed at 5(n + 1), on the ten closest open
+  sizes. Route 40b (`fam_g.py` from the n = 67 shifts, top at 6(n + 1), all 28 open sizes) is also
+  queued.
 - **Our counterexamples:** n = 65 (`cover_n065.json`), n = 79 (`cover_n079.json`,
   [RESULTS_n079.md](RESULTS_n079.md)), n = 80 (`cover_n080.json`), n = 82 (`cover_n082.json`) and
   n = 83 (`cover_n083.json`). Each is a list of speeds and exact rational shifts whose open arcs of
@@ -59,9 +66,9 @@ checked them yet.
   two-runner cycle of speeds a and b has radius k gcd(a, b) / (2(a + b)), which is exactly
   1/(n + 1) when a + b is a multiple of n + 1 (for example 160 + 86 = 3 x 82 at n = 81). Swapping
   the runners involved found no new size. What did work for 65 and 67 was moving the **top speed**
-  to a multiple (396 = 3 x 132, 340 = 5 x 68): a runner of speed 3w with shift 3x is close to the
-  origin whenever (w, x) is within a third of the radius, so the top runner trades its arcs for
-  three times as many arcs a third as wide.
+  to a multiple of n + 1 (396 = 6 x 66, 340 = 5 x 68): a runner of speed 3w with shift 3x is close
+  to the origin whenever (w, x) is within a third of the radius, so the top runner trades its arcs
+  for three times as many arcs a third as wide.
 - **One rule for many sizes** (routes 27-36, `lrule*.py`, `cnf_*.py`). By Poliakova's
   Proposition 4 a local rule needing only the base b, 2b, ..., W gives counterexamples for every
   n >= W/b - 1; her rule has b = 2, W = 192. In our exact encoding of her local criterion
@@ -101,6 +108,15 @@ denominator at most 10^8, read off [cover_n065.json](cover_n065.json). Their ope
 radius 1/66 cover the circle, with room to spare (they still cover at radius 1/66.328). The shape
 and the starting shifts come from Zehao Ma's n = 64 certificate; the 9 -> 8 rule behind the family
 is Poliakova's.
+
+## The n = 67 candidate
+
+Speeds: the even numbers 2, 4, ..., 134 except 8, 32 and 96 (64 speeds), plus 3, 9 and 340 (67
+runners; Ma's V_67 would have 136 where this has 340). Shifts are exact rationals with denominator
+at most 10^8, read off [runs/fam-g-v1/found_n067_w1.json](runs/fam-g-v1/found_n067_w1.json) (key
+`cert`; the same data in the generator's format is
+[runs/lean/v11/cover_n067.json](runs/lean/v11/cover_n067.json)). Lean proves their open arcs of
+radius 1/68 cover the circle; the loneliest moment is exactly 23870157/1625000000, about 1/68.08.
 
 ## The n = 79 counterexample
 
@@ -194,9 +210,11 @@ sorting these and sweeping from 0 decides exactly whether they cover [0, 1].
 
 | file | what it does |
 |---|---|
+| `PREREG_rules_bu.md`, `fam_k.py`, `boot_k.py` | route 41: the search from the n = 67 shape with the top at 5(n + 1), ten closest open sizes (pre-registered, queued) |
+| `LEAN_67.md`, `runs/lean/v11/` | route 40c: the kernel-only Lean check of the n = 67 candidate (passed; BT-4 held) |
 | `cover_n065.json`, `check65.py`, `test_check65.py`, `PREREG_rules_bs.md`, `RESULTS_rules_bs.md`, `LEAN_65.md`, `run65k.sh`, `runs/chk65-v1/`, `runs/lean/v10/` | route 39: the n = 65 counterexample, its second exact checker (written from the definition), the Lean kernel log, and the grades (all nine predictions held) |
 | `fam_g.py`, `test_fam_g.py`, `fetch_h.py`, `runs/fam-g-v1/` | route 39b: the search from the n = 65 shape; found the n = 67 candidate (`found_n067_w1.json`) |
-| `PREREG_rules_bt.md`, `chk67.py`, `boot_h.py`, `run67k.sh` | route 40: standalone re-check and Lean check of n = 67, and the search from the n = 67 shape (pre-registered, queued) |
+| `PREREG_rules_bt.md`, `chk67.py`, `boot_h.py`, `run67k.sh` | route 40: standalone re-check and Lean check of n = 67, and the search from the n = 67 shape (pre-registered; Lean passed, the rest queued) |
 | `lpshift.py`, `test_lpshift.py`, `PREREG_rules_br.md`, `RESULTS_rules_br.md`, `runs/lp-g-v1/` | route 38: exact-for-the-chain LP shift optimiser on Ma's family (graded: no new size; Ma's 64 and 66 tightened) |
 | `fam_f.py`, `test_fam_f.py`, `fetch_f.py`, `PREREG_rules_bq.md`, `RESULTS_rules_bq.md`, `runs/fam-f-v1/` | route 37: independent exact check of Ma's n = 64 and 66 certificates (passed), and gadget's descent on his family V_n; found n = 65 |
 | `cover_n079.json`, `cover_n080.json`, `cover_n082.json`, `cover_n083.json`, `verify_cover.py`, `test_cover_n079.py` | our earlier four counterexamples and a stand-alone exact checker |
