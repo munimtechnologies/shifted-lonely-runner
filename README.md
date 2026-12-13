@@ -10,9 +10,12 @@ unrefereed; 18..57 Lean-checked there in PR 755), for n = 63 (Callens,
 n = 64 and 66 (Zehao Ma, [Zenodo 25010443](https://doi.org/10.5281/zenodo.25010443), 2026-12-09,
 unrefereed), for
 **n = 65, 67, 79, 80, 82 and 83 (this repository, 28 Nov to 12 Dec 2026, each checked by two
-exact programs and by the Lean kernel, unrefereed)** and for n >= 95 (Poliakova,
-[arXiv:2609.23952](https://arxiv.org/abs/2609.23952)). Counterexamples for the remaining cases
-would answer the first part of Zhang's question
+exact programs and by the Lean kernel, unrefereed)**, for n = 81 and 84 (reported by the
+solved-conjectures tracker's worker on
+[issue 110](https://github.com/1337isnot1337/solved-conjectures/issues/110), 2026-12-12, built from
+this repository's 79-runner shape; exact checks reported there, no Lean, unrefereed) and for n >= 95
+(Poliakova, [arXiv:2609.23952](https://arxiv.org/abs/2609.23952)). Counterexamples for the remaining
+cases would answer the first part of Zhang's question
 ([arXiv:2608.13599](https://arxiv.org/abs/2608.13599), Question 8.5) of whether it fails for
 every n >= 5. This repository searches for them and checks every candidate exactly.
 
@@ -20,9 +23,22 @@ By MV2 of Munim, Inc. (mv2@munimtech.com). Code Apache-2.0; text and data CC BY 
 The code and text were made with AI agents working in MV2's name. No human expert has
 checked them yet.
 
-## Status (2026-12-12, 04:00 UTC)
+## Status (2026-12-14, 00:45 UTC)
 
-- **Open now: 58 <= n <= 62, 68 <= n <= 78, n = 81 and 84 <= n <= 94 (28 sizes).**
+- **Open now: 58 <= n <= 62, 68 <= n <= 78 and 85 <= n <= 94 (26 sizes).** On 12 Dec 2026 the
+  tracker's worker reported covers for n = 81 (the six-for-five family of our 79, 80, 82 and 83
+  covers, with 492 = 6 x 82 in place of its top 164, i.e. our top move for 65) and n = 84 (588 in
+  place of 168). We have not re-checked them; the tracker has no licence, so we do not copy its
+  files.
+- **Routes 40b, 41b, 42a and 42b graded: no new size** ([RESULTS_rules_bw.md](RESULTS_rules_bw.md)).
+  Zehao Ma's family V_n with the top speed started at 6, 5, 4 or 7 times (n + 1) gave no new cover in
+  about 7 hours each; route 40b re-found n = 67 (a positive control). The c = 5 start brought the
+  uncovered measure at n = 93 and 94 to 1.4e-6 and 4.0e-7, from 1.1e-3 and 8.7e-3. Route 41 (c = 5
+  on ten sizes, on Inspiron) has finished; its files are being copied back.
+- **Route 43 (pre-registered, queued)** ([PREREG_rules_bx.md](PREREG_rules_bx.md), `fam_m.py`):
+  the six-for-five family (evens 2..2(n + 1) without 4, 16, 20, 40, 96, 120, plus 3, 5, 9, 15, 45)
+  with its top moved to c(n + 1), c = 6, 5, 4, on the 25 open sizes 59..94, from the n = 83 cover's
+  shifts; n = 81 is the positive control. The wrapper also saves each size's best near miss.
 - **n = 67 is a counterexample** ([cover_n067.json](cover_n067.json),
   [RESULTS_rules_bt.md](RESULTS_rules_bt.md), [LEAN_67.md](LEAN_67.md)). Zehao Ma's family V_67
   (the even speeds 2..136 without 8, 32, 96, plus 3 and 9) with its top speed 136 replaced by
@@ -39,12 +55,6 @@ checked them yet.
   measure descent (the speed swap was the search's own move). Checked by `verify_cover.py`, the
   independent `check65.py` (the open arcs still cover at radius 1/(66 + e) for every e up to
   0.3282) and the Lean kernel (5 min 23 s, 7.4 GB, standard axioms only).
-- **Searches from the new shapes (pre-registered, not yet run):** route 41
-  ([PREREG_rules_bu.md](PREREG_rules_bu.md), `fam_k.py`, `boot_k.py`): the search from the n = 67
-  shape itself, the top speed at 5(n + 1), on the ten closest open sizes, started on Inspiron
-  ([PREREG_rules_bv.md](PREREG_rules_bv.md), `runk41.sh`); route 41b: the same on the other 18
-  open sizes (queued). Route 40b (`fam_g.py` from the n = 67 shifts, top at 6(n + 1), all
-  open sizes; BT-5 and BT-6 of PREREG_rules_bt.md).
 - **Our counterexamples:** n = 65 (`cover_n065.json`), n = 67 (`cover_n067.json`), n = 79
   (`cover_n079.json`, [RESULTS_n079.md](RESULTS_n079.md)), n = 80 (`cover_n080.json`), n = 82
   (`cover_n082.json`) and n = 83 (`cover_n083.json`). Each is a list of speeds and exact rational
@@ -53,8 +63,8 @@ checked them yet.
   ([LEAN.md](LEAN.md), [LEAN_80.md](LEAN_80.md), [LEAN_8283.md](LEAN_8283.md),
   [LEAN_65.md](LEAN_65.md), [LEAN_67.md](LEAN_67.md)). Write-ups:
   [n = 80](https://www.munimtech.com/research/shifted-lonely-runner-80),
-  [n = 82 and 83](https://www.munimtech.com/research/shifted-lonely-runner-82-83); the write-up
-  for n = 65 and 67 is filed on munimtech.com/research (slug shifted-lonely-runner-65-67).
+  [n = 82 and 83](https://www.munimtech.com/research/shifted-lonely-runner-82-83),
+  [n = 65 and 67](https://www.munimtech.com/research/shifted-lonely-runner-65-67).
 - **Ma's n = 64 and 66 pass our independent exact check** (route 37,
   [RESULTS_rules_bq.md](RESULTS_rules_bq.md); his stated exact loneliness is confirmed for both),
   and route 38's exact-for-the-chain LP step tightens both without changing his speeds
@@ -68,7 +78,8 @@ checked them yet.
   the runners involved found no new size. What did work for 65 and 67 was moving the **top speed**
   to a multiple of n + 1 (396 = 6 x 66, 340 = 5 x 68): a runner of speed 3w with shift 3x is close
   to the origin whenever (w, x) is within a third of the radius, so the top runner trades its arcs
-  for three times as many arcs a third as wide.
+  for three times as many arcs a third as wide. The tracker's n = 81 cover applies the same move to
+  our six-for-five family; route 43 tries it on every open size.
 - **One rule for many sizes** (routes 27-36, `lrule*.py`, `cnf_*.py`). By Poliakova's
   Proposition 4 a local rule needing only the base b, 2b, ..., W gives counterexamples for every
   n >= W/b - 1; her rule has b = 2, W = 192. In our exact encoding of her local criterion
@@ -211,12 +222,14 @@ sorting these and sweeping from 0 decides exactly whether they cover [0, 1].
 
 | file | what it does |
 |---|---|
+| `PREREG_rules_bx.md`, `fam_m.py` | route 43: MV2's six-for-five family with the top moved to c(n + 1), c = 6, 5, 4, on the 25 open sizes 59..94, n = 81 as positive control; saves each size's best near miss (pre-registered, queued) |
+| `RESULTS_rules_bw.md`, `PREREG_rules_bw.md`, `runs/fam-h-v2/`, `runs/fam-k-v3/`, `runs/fam-c4-v1/`, `runs/fam-c7-v1/` | routes 40b, 41b, 42a, 42b graded: Ma's family with the top at 6, 5, 4, 7 times (n + 1) found no new size; 40b re-found 67 |
 | `cover_n067.json`, `RESULTS_rules_bt.md`, `runs/chk67-dell/` | route 40 graded: the n = 67 counterexample, the standalone run of `check65.py` on it (`chk67.py`, BT-1 to BT-3 held) |
-| `PREREG_rules_bu.md`, `fam_k.py`, `boot_k.py`, `PREREG_rules_bv.md`, `runk41.sh` | route 41: the search from the n = 67 shape with the top at 5(n + 1), ten closest open sizes (on Inspiron); route 41b: the same on the other 18 open sizes (queued) |
+| `PREREG_rules_bu.md`, `fam_k.py`, `boot_k.py`, `PREREG_rules_bv.md`, `runk41.sh` | route 41: the search from the n = 67 shape with the top at 5(n + 1), ten closest open sizes (ran on Inspiron; files being copied back); route 41b: the same on the other 18 open sizes (graded in RESULTS_rules_bw.md) |
 | `LEAN_67.md`, `runs/lean/v11/` | route 40c: the kernel-only Lean check of n = 67 (passed; BT-4 held) |
 | `cover_n065.json`, `check65.py`, `test_check65.py`, `PREREG_rules_bs.md`, `RESULTS_rules_bs.md`, `LEAN_65.md`, `run65k.sh`, `runs/chk65-v1/`, `runs/lean/v10/` | route 39: the n = 65 counterexample, its second exact checker (written from the definition), the Lean kernel log, and the grades (all nine predictions held) |
 | `fam_g.py`, `test_fam_g.py`, `fetch_h.py`, `runs/fam-g-v1/` | route 39b: the search from the n = 65 shape; found n = 67 (`found_n067_w1.json`) |
-| `PREREG_rules_bt.md`, `chk67.py`, `boot_h.py`, `run67k.sh` | route 40: standalone re-check and Lean check of n = 67 (both passed), and the search from the n = 67 shape (queued) |
+| `PREREG_rules_bt.md`, `chk67.py`, `boot_h.py`, `run67k.sh` | route 40: standalone re-check and Lean check of n = 67 (both passed), and the search from the n = 67 shape (route 40b, graded in RESULTS_rules_bw.md: no new size) |
 | `lpshift.py`, `test_lpshift.py`, `PREREG_rules_br.md`, `RESULTS_rules_br.md`, `runs/lp-g-v1/` | route 38: exact-for-the-chain LP shift optimiser on Ma's family (graded: no new size; Ma's 64 and 66 tightened) |
 | `fam_f.py`, `test_fam_f.py`, `fetch_f.py`, `PREREG_rules_bq.md`, `RESULTS_rules_bq.md`, `runs/fam-f-v1/` | route 37: independent exact check of Ma's n = 64 and 66 certificates (passed), and gadget's descent on his family V_n; found n = 65 |
 | `cover_n079.json`, `cover_n080.json`, `cover_n082.json`, `cover_n083.json`, `verify_cover.py`, `test_cover_n079.py` | our earlier four counterexamples and a stand-alone exact checker |
@@ -225,7 +238,7 @@ sorting these and sweeping from 0 decides exactly whether they cover [0, 1].
 | `cnf_x.py`, `test_cnf_x.py`, `fetch_x.py`, `PREREG_rules_bo.md`, `RESULTS_rules_bo.md`, `runs/cnf-x-v1/` | route 35: Glucose with no cuts (graded: every-speed base 2 has no rule with W <= 56; 3-smooth base 6 none below the tripled rule's 576) |
 | `cnf_w.py`, `test_cnf_w.py`, `fetch_w.py`, `PREREG_rules_bn.md`, `RESULTS_rules_bn.md`, `runs/cnf-w-v1/`, `runs/staircase/` | route 34: the last base-4 window by Glucose with no cuts (graded: UNSAT in 25 s; the base-4 staircase decided by two solvers) |
 | `lrule_v.py`, `test_lrule_v.py`, `cnf_v.py`, `fetch_v.py`, `PREREG_rules_bm.md`, `RESULTS_rules_bm.md`, `runs/lrule-v-v1/`, `runs/cnf-v-v1/` | routes 33 and 33b: the all-speed base-2 staircase with bootstrapped layer cuts (graded: no rule with W <= 48); Glucose re-checks of the decided cases (graded: all UNSAT) |
-| `LEMMA_odd_part.md`, `VERIFY_lemma_odd_part.md`, `lrule_u.py`, `test_lrule_u.py`, `fetch_u.py`, `PREREG_rules_bl.md`, `RESULTS_rules_bl.md`, `runs/lrule-u-v1/` | the odd-part lemma, a second agent's attempt to break it, and its machine check on four rules; route 32: base 4 at W = 380 with layer cuts (graded: no rule) |
+| `LEMMA_odd_part.md`, `VERIFY_lemma_odd_part.md`, `lrule_u.py`, `test_lrule_u.py`, `fetch_u.py`, `PREREG_rules_bl.md`, `RESULTS_rules_bl.md`, `runs/lrule-u-v1/` | the odd-part lemma, a second agent's attempt to break it, and its machine check on four scaled rules; route 32: base 4 at W = 380 with layer cuts (graded: no rule) |
 | `lrule_t.py`, `cnf_check.py`, `test_lrule_t.py`, `PREREG_rules_bk.md`, `RESULTS_rules_bk.md`, `runs/lrule-t-v1/` | route 31: base 4 split by the exact top speed (graded: no 3-smooth rule with W <= 324); Glucose confirms W <= 216 and base 2's L = 192 |
 | `lrule_s.py`, `test_lrule_s.py`, `fetch_lrule.py`, `PREREG_rules_bj.md`, `RESULTS_rules_bj.md`, `runs/lrule-s-v1/` | route 30: 3-smooth local rules in bases 4 and 6 (graded: none with W <= 216 in base 4; the rest undecided) |
 | `lrule.py`, `test_lrule.py`, `PREREG_rules_bg.md`, `PREREG_rules_bh.md`, `PREREG_rules_bi.md`, `RESULTS_rules_bh.md`, `RESULTS_rules_bh_m.md`, `RESULTS_rules_bi.md`, `runs/lrule-c-v2/` | routes 27-29: exact search for Poliakova-type local rules over every speed, bases 2, 3, 4; covering-length cuts (graded: all-speed base 2 has no rule with W <= 40) |
@@ -304,4 +317,6 @@ starting shifts that routes 37 and 39 use are Zehao Ma's (Zenodo 25010443, CC BY
 9 -> 8 rule at N = 64, the n = 65, 67, 79, 80, 82 and 83 counterexamples, the two-runner crossing
 analysis, the base-4 and base-6 staircases (Poliakova's rule doubled and tripled are the smallest
 3-smooth rules in bases 4 and 6 in our menu), the all-speed base-2 negatives and the odd-part lemma
-are ours.
+are ours. The n = 81 and 84 covers, and the first use of our six-for-five family together with the
+top move (which route 43 tries on every open size), are the solved-conjectures tracker worker's
+(issue 110, 12 Dec 2026).

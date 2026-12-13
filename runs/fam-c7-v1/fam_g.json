@@ -1,0 +1,209 @@
+{
+ "fetched": {
+  "controls": {
+   "cover_n063_simple.json": {
+    "bytes": 1911,
+    "sha256": "eaf943644ee84a14bdf0d3c660c79acd3aeb942497db028a199d374cc769702e",
+    "url": "https://raw.githubusercontent.com/munimtechnologies/shifted-lonely-runner/main/cover_n063_simple.json"
+   },
+   "cover_n079.json": {
+    "bytes": 2394,
+    "sha256": "9ba5b7fec9f975e1d3b701e4e516749eae2d5b6281868f31ed52946bde5cd390",
+    "url": "https://raw.githubusercontent.com/munimtechnologies/shifted-lonely-runner/main/cover_n079.json"
+   },
+   "cover_n080.json": {
+    "bytes": 3492,
+    "sha256": "a1a46a4a8681086a92f499ae273b825f15e6688eaa61e2f19342501beabda5bb",
+    "url": "https://raw.githubusercontent.com/munimtechnologies/shifted-lonely-runner/main/cover_n080.json"
+   },
+   "cover_n082.json": {
+    "bytes": 3748,
+    "sha256": "df13e2468480bbfd41220475925fd39a9dbe79b02231a71559cc8f87f4f5c51c",
+    "url": "https://raw.githubusercontent.com/munimtechnologies/shifted-lonely-runner/main/cover_n082.json"
+   },
+   "cover_n083.json": {
+    "bytes": 3685,
+    "sha256": "0346f9d1487ae8dd3c57fc0825521f26a70a1a050138140beba66f2ff1d3314b",
+    "url": "https://raw.githubusercontent.com/munimtechnologies/shifted-lonely-runner/main/cover_n083.json"
+   },
+   "ma_certs.json": {
+    "bytes": 6775,
+    "licence": "CC BY 4.0, Zehao Ma",
+    "sha256": "ecf8e28e0f087c4fb5ce9ab5e8e70e63640233aa596e337dfee52334e71b8e4c",
+    "url": "https://zenodo.org/api/records/25010443/files/slr_n64_n66_lean4_certs.json/content"
+   },
+   "runs/fam-f-v1/found_n065_w0.json": {
+    "bytes": 3110,
+    "sha256": "487c9ee2961c51cc52a9865da2e0b98ed2ae662d09ee6542c66829c2ff7f7a33",
+    "url": "https://raw.githubusercontent.com/munimtechnologies/shifted-lonely-runner/main/runs/fam-f-v1/found_n065_w0.json"
+   }
+  },
+  "required": {
+   "anneal58.py": {
+    "bytes": 50297,
+    "commit": "633f7f5db4bca44d3a9b5466815bdde2c41d755a",
+    "marker_ok": true,
+    "sha256": "902c01ddad754605d13fcc8dd4cfebf167845ee423fa7719bff5ae9d1c670868"
+   },
+   "chain.py": {
+    "bytes": 16913,
+    "commit": "633f7f5db4bca44d3a9b5466815bdde2c41d755a",
+    "marker_ok": true,
+    "sha256": "771561733e7556e551ae4215195073cefbf7a4232a281ecbf515a899de6e022f"
+   },
+   "check65.py": {
+    "local": true,
+    "sha256": "22351b1ab09aa2b803a542ce337980bbc2df57f12e8cef623bfbdf1d65ec996f"
+   },
+   "cover_n065.json": {
+    "local": true,
+    "sha256": "c6f0f240458ba0506c1e0c420504f57e068ca51dee217b67558ab112f5987ca6"
+   },
+   "cover_n080.json": {
+    "bytes": 3492,
+    "commit": "633f7f5db4bca44d3a9b5466815bdde2c41d755a",
+    "marker_ok": true,
+    "sha256": "a1a46a4a8681086a92f499ae273b825f15e6688eaa61e2f19342501beabda5bb"
+   },
+   "fam_f.py": {
+    "bytes": 10137,
+    "commit": "087408587e98ac64e7fbaad6b6bc4ba745b2bad9",
+    "marker_ok": true,
+    "sha256": "d9b41d03906a1139bc9bcadd5f16e895e8e3cbb3011e08c7508ba738b62aa94e"
+   },
+   "fam_g.py": {
+    "local": true,
+    "sha256": "d4575aca5f660f4c17b756f51d33be3b9e1fba22ecee55823878bd41ff87140c"
+   },
+   "gadget.py": {
+    "bytes": 14638,
+    "commit": "633f7f5db4bca44d3a9b5466815bdde2c41d755a",
+    "marker_ok": true,
+    "sha256": "bd40f32b4e30dad5b7f53e7d3109741b220fcc139720f181e598274a35fe3ff4"
+   },
+   "grow80.py": {
+    "bytes": 15619,
+    "commit": "633f7f5db4bca44d3a9b5466815bdde2c41d755a",
+    "marker_ok": true,
+    "sha256": "dd23c530ef06e777ae5069100e7237683f00c49d0d651d4d5f10bd9b962be457"
+   },
+   "md80.py": {
+    "bytes": 30028,
+    "commit": "633f7f5db4bca44d3a9b5466815bdde2c41d755a",
+    "marker_ok": true,
+    "sha256": "c3127c9c00b6ec16c49244e699ea7852145878ec648ddedeebba43b31468ac8e"
+   },
+   "pair58.py": {
+    "bytes": 16295,
+    "commit": "633f7f5db4bca44d3a9b5466815bdde2c41d755a",
+    "marker_ok": true,
+    "sha256": "db3e60177660eed01bcc01453f32dc6a8ccc17e0a309c50f68d19cd2301570e7"
+   },
+   "verify_cover.py": {
+    "bytes": 3766,
+    "commit": "633f7f5db4bca44d3a9b5466815bdde2c41d755a",
+    "marker_ok": true,
+    "sha256": "eadbdc365d3227117453b55f739c45266ed4bb0bc7bee03ade3a3cf2d647a314"
+   }
+  }
+ },
+ "found": [],
+ "groups": [
+  [
+   69,
+   73,
+   61,
+   77,
+   62,
+   59,
+   58,
+   78,
+   60
+  ],
+  [
+   71,
+   74,
+   68,
+   70,
+   72,
+   81,
+   75,
+   76,
+   84
+  ]
+ ],
+ "jobs": [
+  {
+   "sizes": [
+    69,
+    73,
+    61,
+    77,
+    62,
+    59,
+    58,
+    78,
+    60
+   ],
+   "wid": 0
+  },
+  {
+   "sizes": [
+    71,
+    74,
+    68,
+    70,
+    72,
+    81,
+    75,
+    76,
+    84
+   ],
+   "wid": 1
+  }
+ ],
+ "minutes": 420.0,
+ "route": "39b",
+ "sanity": {
+  "G65_equals_cover_speeds": false,
+  "U_at_1/66": 0.0007543835194895529,
+  "zero": 1e-13
+ },
+ "search": [
+  {
+   "best": {
+    "58": 0.00040080382873397893,
+    "59": 1.2010380565783546e-05,
+    "60": 0.0008907291188322789,
+    "61": 0.0043505721689018895,
+    "62": 1.5875748315043875e-06,
+    "69": 5.732786514806021e-07,
+    "73": 2.8460911927277732e-06,
+    "77": 1.4911061453140584e-06,
+    "78": 5.318122675757389e-06
+   },
+   "error": null,
+   "found": [],
+   "wid": 0
+  },
+  {
+   "best": {
+    "68": 2.9378638770477528e-06,
+    "70": 3.686299718285574e-05,
+    "71": 2.5160999983717125e-06,
+    "72": 5.342620368508841e-05,
+    "74": 5.069865862596806e-07,
+    "75": 3.218961765448676e-06,
+    "76": 2.0238141094790912e-05,
+    "81": 0.0001322668269619319,
+    "84": 3.608578674187124e-06
+   },
+   "error": null,
+   "found": [],
+   "wid": 1
+  }
+ ],
+ "sizes_found": [],
+ "version": 1,
+ "vmax": 600
+}
