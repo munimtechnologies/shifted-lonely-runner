@@ -1,0 +1,12 @@
+===== setup-01-python: python boot44.py 90
+boot44: lpnear.py fetched, 23744 bytes, round 1
+fetched verify_cover.py 3766
+fetched lpshift.py 22189
+fetched cover_n083.json 3685
+near round 1: 78 of 78 present
+FETCH44 code=3 near=78 missing=0
+boot44: lpnear --fetch exit=0
+
+===== run-01-python: python lpnear.py --out /out --groups 81,61,76,73/62,74,60,59/89,71,91/85,86,69 --minutes 420 --slice 900 --seed 44
+LPNEAR C1 {"cover_n083_accepted": true, "facts": {"own_check_gap": null, "verify_cover": {"R_ok": "True", "counterexample": "True", "covers": "True", "distinct": "True", "gap": "None", "n_matches": "True", "positive_integers": "True", "runners": "83"}}, "negative_gap": "1/84", "pass": true, "speeds_1_to_n_rejected": true}
+LPNEAR v1 groups=[[81, 61, 76, 73], [62, 74, 60, 59], [89, 71, 91], [85, 86, 69]] minutes=420.0 slice=900.0
