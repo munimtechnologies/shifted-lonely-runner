@@ -23,22 +23,30 @@ By MV2 of Munim, Inc. (mv2@munimtech.com). Code Apache-2.0; text and data CC BY 
 The code and text were made with AI agents working in MV2's name. No human expert has
 checked them yet.
 
-## Status (2026-12-14, 00:45 UTC)
+## Status (2026-12-15, 08:45 UTC)
 
 - **Open now: 58 <= n <= 62, 68 <= n <= 78 and 85 <= n <= 94 (26 sizes).** On 12 Dec 2026 the
   tracker's worker reported covers for n = 81 (the six-for-five family of our 79, 80, 82 and 83
   covers, with 492 = 6 x 82 in place of its top 164, i.e. our top move for 65) and n = 84 (588 in
-  place of 168). We have not re-checked them; the tracker has no licence, so we do not copy its
-  files.
-- **Routes 40b, 41b, 42a and 42b graded: no new size** ([RESULTS_rules_bw.md](RESULTS_rules_bw.md)).
-  Zehao Ma's family V_n with the top speed started at 6, 5, 4 or 7 times (n + 1) gave no new cover in
-  about 7 hours each; route 40b re-found n = 67 (a positive control). The c = 5 start brought the
-  uncovered measure at n = 93 and 94 to 1.4e-6 and 4.0e-7, from 1.1e-3 and 8.7e-3. Route 41 (c = 5
-  on ten sizes, on Inspiron) has finished; its files are being copied back.
-- **Route 43 (pre-registered, queued)** ([PREREG_rules_bx.md](PREREG_rules_bx.md), `fam_m.py`):
-  the six-for-five family (evens 2..2(n + 1) without 4, 16, 20, 40, 96, 120, plus 3, 5, 9, 15, 45)
-  with its top moved to c(n + 1), c = 6, 5, 4, on the 25 open sizes 59..94, from the n = 83 cover's
-  shifts; n = 81 is the positive control. The wrapper also saves each size's best near miss.
+  place of 168). We have not re-checked their files; the tracker has no licence, so we do not copy
+  them. Our route 43a, searching the same speed family on purpose as its pre-registered positive
+  control, found its own exact n = 81 cover with its own shifts
+  ([runs/fam-m6-v1/found_n081_w0.json](runs/fam-m6-v1/found_n081_w0.json); two exact checks, no
+  Lean). It adds no size.
+- **Routes 41 and 43 graded: no new size** ([RESULTS_rules_bx.md](RESULTS_rules_bx.md)). Route 43
+  ran the six-for-five family with its top at 6, 5 or 4 times (n + 1). It re-found n = 81 on its
+  first scan at c = 6 and lowered the best uncovered measure on 12 of the 25 open sizes, by one to
+  three orders of magnitude on 85..92. At c = 5 and 4 the descent moved n = 81's top back to 164 and
+  stopped at the rigid 160 + 86 pair (U = 5.3176e-9 in both runs). Route 41 (Ma's family at c = 5 on
+  Inspiron) was too slow there to compete (3 to 18 iterations per slice).
+- **Route 44 (pre-registered, queued)** ([PREREG_rules_by.md](PREREG_rules_by.md), `lpnear.py`):
+  an exact finisher. It starts from route 43's 75 saved near misses
+  (`runs/fam-m{6,5,4}-v1/near_nNNN.json`) and alternates route 38's chain + LP shift optimiser with
+  speed moves aimed at the binding cycle. Every candidate needs two exact checks at 1/(n + 1).
+  Controls: a perturbed n = 83 cover, and n = 81 from the stalled starts.
+- **Routes 40b, 41b, 42a and 42b: no new size** ([RESULTS_rules_bw.md](RESULTS_rules_bw.md)).
+  Zehao Ma's family V_n with the top speed started at 6, 5, 4 or 7 times (n + 1); route 40b re-found
+  n = 67. The c = 5 start brought n = 93 and 94 to 1.4e-6 and 4.0e-7.
 - **n = 67 is a counterexample** ([cover_n067.json](cover_n067.json),
   [RESULTS_rules_bt.md](RESULTS_rules_bt.md), [LEAN_67.md](LEAN_67.md)). Zehao Ma's family V_67
   (the even speeds 2..136 without 8, 32, 96, plus 3 and 9) with its top speed 136 replaced by
@@ -79,7 +87,7 @@ checked them yet.
   to a multiple of n + 1 (396 = 6 x 66, 340 = 5 x 68): a runner of speed 3w with shift 3x is close
   to the origin whenever (w, x) is within a third of the radius, so the top runner trades its arcs
   for three times as many arcs a third as wide. The tracker's n = 81 cover applies the same move to
-  our six-for-five family; route 43 tries it on every open size.
+  our six-for-five family; route 43 tried it on every open size.
 - **One rule for many sizes** (routes 27-36, `lrule*.py`, `cnf_*.py`). By Poliakova's
   Proposition 4 a local rule needing only the base b, 2b, ..., W gives counterexamples for every
   n >= W/b - 1; her rule has b = 2, W = 192. In our exact encoding of her local criterion
@@ -185,7 +193,8 @@ Runner i, lift k covers ((k - s_i - R)/v_i, (k - s_i + R)/v_i). With x_i = s_i /
 overlaps of consecutive chain arcs A, B are c1 - x_A + x_B and c2 - x_B + x_A with c1, c2
 independent of the shifts, so "every overlap >= eps" is a system of difference constraints;
 the largest eps is the minimum cycle mean of the weights c. (Route 38's `lpshift.py` solves the
-radius version, a maximum-ratio cycle, after every search move.)
+radius version, a maximum-ratio cycle, after every search move; route 44's `lpnear.py` adds speed
+moves on the binding cycle.)
 
 **Rigid pairs** (route 18). If runners of speeds a and b meet twice in a chain (A_k before B_m,
 and B_m' before A_k'), the sum of the two overlaps is 2R(a + b)/(ab) + (b(k - k') +
@@ -216,16 +225,19 @@ arc endpoint.
 
 **Interval sweep** (`verify_cover.py`, and `check65.py` written separately): runner i is closer
 than R to the integer j exactly for t in the open interval ((j - s_i - R)/v_i, (j - s_i + R)/v_i);
-sorting these and sweeping from 0 decides exactly whether they cover [0, 1].
+sorting these and sweeping from 0 decides exactly whether they cover [0, 1]. `lpnear.own_check`
+decides the same by counting coverage at every endpoint and on every segment between endpoints.
 
 ## What is here
 
 | file | what it does |
 |---|---|
-| `PREREG_rules_bx.md`, `fam_m.py` | route 43: MV2's six-for-five family with the top moved to c(n + 1), c = 6, 5, 4, on the 25 open sizes 59..94, n = 81 as positive control; saves each size's best near miss (pre-registered, queued) |
+| `PREREG_rules_by.md`, `lpnear.py` | route 44: exact finisher (chain + LP with speed moves on the binding cycle) from route 43's 75 near misses; two exact checks per candidate; controls perturbed n = 83 and n = 81 from stalled starts (pre-registered, queued) |
+| `RESULTS_rules_bx.md`, `runs/fam-m6-v1/`, `runs/fam-m5-v1/`, `runs/fam-m4-v1/`, `runs/fam-k-insp/` | routes 41 and 43 graded: no new size; route 43a re-found n = 81; 12 of 25 sizes lowered; every size's near miss saved (`near_nNNN.json`) |
+| `PREREG_rules_bx.md`, `fam_m.py` | route 43: MV2's six-for-five family with the top moved to c(n + 1), c = 6, 5, 4, on the 25 open sizes 59..94, n = 81 as positive control |
 | `RESULTS_rules_bw.md`, `PREREG_rules_bw.md`, `runs/fam-h-v2/`, `runs/fam-k-v3/`, `runs/fam-c4-v1/`, `runs/fam-c7-v1/` | routes 40b, 41b, 42a, 42b graded: Ma's family with the top at 6, 5, 4, 7 times (n + 1) found no new size; 40b re-found 67 |
 | `cover_n067.json`, `RESULTS_rules_bt.md`, `runs/chk67-dell/` | route 40 graded: the n = 67 counterexample, the standalone run of `check65.py` on it (`chk67.py`, BT-1 to BT-3 held) |
-| `PREREG_rules_bu.md`, `fam_k.py`, `boot_k.py`, `PREREG_rules_bv.md`, `runk41.sh` | route 41: the search from the n = 67 shape with the top at 5(n + 1), ten closest open sizes (ran on Inspiron; files being copied back); route 41b: the same on the other 18 open sizes (graded in RESULTS_rules_bw.md) |
+| `PREREG_rules_bu.md`, `fam_k.py`, `boot_k.py`, `PREREG_rules_bv.md`, `runk41.sh` | route 41: the search from the n = 67 shape with the top at 5(n + 1), ten closest open sizes, on Inspiron (graded in RESULTS_rules_bx.md); route 41b: the same on the other 18 open sizes (graded in RESULTS_rules_bw.md) |
 | `LEAN_67.md`, `runs/lean/v11/` | route 40c: the kernel-only Lean check of n = 67 (passed; BT-4 held) |
 | `cover_n065.json`, `check65.py`, `test_check65.py`, `PREREG_rules_bs.md`, `RESULTS_rules_bs.md`, `LEAN_65.md`, `run65k.sh`, `runs/chk65-v1/`, `runs/lean/v10/` | route 39: the n = 65 counterexample, its second exact checker (written from the definition), the Lean kernel log, and the grades (all nine predictions held) |
 | `fam_g.py`, `test_fam_g.py`, `fetch_h.py`, `runs/fam-g-v1/` | route 39b: the search from the n = 65 shape; found n = 67 (`found_n067_w1.json`) |
@@ -292,6 +304,7 @@ pip install ortools && python lrule_s.py --out out_s --minutes 15 --only S4_L216
 pip install ortools python-sat && python cnf_check.py --out out_cnf                 # Glucose: B2_t162 and S4_L216 UNSAT
 pip install ortools python-sat && python cnf_w.py --out out_cnf_w                   # Glucose: base 4, W <= 380, UNSAT in about 25 s
 pip install python-sat && python fetch_x.py && python cnf_x.py --out out_cnf_x        # Glucose: base 6 below 576 and every-speed base 2 to 56, about 30 s
+python lpnear.py --fetch --wait 0 && python lpnear.py --out out_lpnear --groups 89 --minutes 30   # route 44 on one size
 ```
 
 ## Credit
@@ -317,6 +330,7 @@ starting shifts that routes 37 and 39 use are Zehao Ma's (Zenodo 25010443, CC BY
 9 -> 8 rule at N = 64, the n = 65, 67, 79, 80, 82 and 83 counterexamples, the two-runner crossing
 analysis, the base-4 and base-6 staircases (Poliakova's rule doubled and tripled are the smallest
 3-smooth rules in bases 4 and 6 in our menu), the all-speed base-2 negatives and the odd-part lemma
-are ours. The n = 81 and 84 covers, and the first use of our six-for-five family together with the
-top move (which route 43 tries on every open size), are the solved-conjectures tracker worker's
-(issue 110, 12 Dec 2026).
+are ours. The n = 81 and 84 covers, the first use of our six-for-five family together with the
+top move (which route 43 tried on every open size), and the exact difference-constraint method with
+variable overlaps that found them are the solved-conjectures tracker worker's (issue 110, 12 Dec
+2026).
